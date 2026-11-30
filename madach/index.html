@@ -1,0 +1,1358 @@
+<title>Gyakorló</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap">
+<style>
+/* Layout: sticky header with a scrollable row of section tabs; every view is one centred column (max 800px).
+   Flip cards keep the earlier project's look: ruled paper (front) and ink (back). Years are amber, correct is teal, wrong is red. */
+:root {
+  --bg: #EDF0F6;
+  --surface: #FFFFFF;
+  --ink: #141C33;
+  --muted: #566080;
+  --line: #D3D9E7;
+  --accent: #3552D4;
+  --soft: #E3E8F5;
+  --year-bg: #FCE7C8;
+  --year-fg: #8A3F05;
+  --ok-bg: #CDEEE8;
+  --ok-fg: #0B5750;
+  --ok-line: #5BB8AA;
+  --bad-bg: #F9DAD6;
+  --bad-fg: #8C2018;
+  --bad-line: #E08C82;
+  --face-de-bg: #FFFFFF;
+  --face-de-line: #EBEEF6;
+  --face-hu-bg: #17224A;
+  --face-hu-fg: #F1F3FA;
+  --shadow: 0 1px 2px rgba(20, 28, 51, .08), 0 14px 32px -14px rgba(20, 28, 51, .3);
+  --display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --body: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C1224; --surface: #151D36; --ink: #EAEEF9; --muted: #9AA5C4; --line: #28335A; --accent: #8DA2FB; --soft: #1D2748;
+    --year-bg: #4A2F0C; --year-fg: #FAD9A8; --ok-bg: #0F3B37; --ok-fg: #A7EADF; --ok-line: #2F7F75;
+    --bad-bg: #4A1D19; --bad-fg: #F7C3BD; --bad-line: #9B4A41;
+    --face-de-bg: #18213D; --face-de-line: #212B4E; --face-hu-bg: #E9EDF8; --face-hu-fg: #141C33;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 32px -14px rgba(0, 0, 0, .65);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C1224; --surface: #151D36; --ink: #EAEEF9; --muted: #9AA5C4; --line: #28335A; --accent: #8DA2FB; --soft: #1D2748;
+  --year-bg: #4A2F0C; --year-fg: #FAD9A8; --ok-bg: #0F3B37; --ok-fg: #A7EADF; --ok-line: #2F7F75;
+  --bad-bg: #4A1D19; --bad-fg: #F7C3BD; --bad-line: #9B4A41;
+  --face-de-bg: #18213D; --face-de-line: #212B4E; --face-hu-bg: #E9EDF8; --face-hu-fg: #141C33;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 32px -14px rgba(0, 0, 0, .65);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 16px; line-height: 1.5;
+  padding-block: 0 64px;
+  padding-left: 0; padding-right: 0;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 30; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(1.7rem, 6.2vw, 2.4rem); }
+h2 { font-size: clamp(1.3rem, 4.6vw, 1.6rem); }
+h3 { font-size: 1.08rem; }
+p { margin: 0; }
+a { color: var(--accent); }
+b, strong { font-weight: 700; }
+
+/* Header */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.top-in { max-width: 800px; margin: 0 auto; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
+.brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--display); font-weight: 700; font-size: 1.1rem; }
+.brand span { font-family: var(--body); font-weight: 400; font-size: .85rem; color: var(--muted); }
+.tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-top: 6px; padding-bottom: 0; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex: 0 0 auto; border: 0; background: transparent; padding: 10px 12px; min-height: 44px; font-weight: 700; color: var(--muted); border-bottom: 3px solid transparent; text-decoration: none; display: inline-flex; align-items: center; }
+.tab[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+
+.wrap { max-width: 800px; margin: 0 auto; padding: 22px max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 20px; }
+.wrap > * { min-width: 0; }
+.lead { color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.sp { flex: 1; }
+
+/* Generic bits */
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+.box > h2, .box > h3 { margin-bottom: 10px; }
+.lbl { font-size: .76rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); }
+.chip[aria-pressed="true"], .chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chip .n { color: var(--muted); font-size: .85em; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] .n { color: inherit; opacity: .75; }
+.btn { min-height: 46px; padding: 8px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-weight: 700; }
+.btn.pri { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.sm { min-height: 38px; padding: 4px 12px; font-size: .92rem; }
+.btn[disabled] { opacity: .45; cursor: default; }
+.bar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .3s; }
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .04em; padding: 2px 9px; border-radius: 99px; background: var(--soft); color: var(--muted); white-space: nowrap; }
+.tag.x { background: transparent; border: 1px dashed var(--line); }
+.yr { display: inline-block; font-family: var(--display); font-weight: 700; padding: 2px 10px; border-radius: 8px; background: var(--year-bg); color: var(--year-fg); font-variant-numeric: tabular-nums; }
+.note { color: var(--muted); font-size: .92rem; }
+select, input[type="text"], input[type="number"], input[type="search"], textarea { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-height: 46px; width: 100%; }
+textarea { min-height: 180px; resize: vertical; line-height: 1.5; }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 4px; gap: 4px; }
+.seg button { min-height: 42px; border: 0; border-radius: 9px; background: transparent; font-weight: 700; padding: 4px 10px; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+/* Home */
+.hero h1 { margin-bottom: 8px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.tile { text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ink); min-height: 92px; }
+.tile b { font-family: var(--display); font-size: 1.08rem; }
+.tile span { color: var(--muted); font-size: .92rem; }
+.tile:hover { border-color: var(--accent); }
+.steps { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+.tlist { display: flex; flex-direction: column; gap: 8px; }
+.trow { display: grid; grid-template-columns: 2rem 1fr auto; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; text-align: left; width: 100%; }
+.trow .num { font-family: var(--display); font-weight: 700; color: var(--accent); font-size: 1.2rem; }
+.trow .pg { width: 70px; }
+
+/* Notes */
+.notes { display: flex; flex-direction: column; gap: 14px; }
+.sec { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+.sec h3 { margin-bottom: 8px; }
+ul.nl { margin: 0; padding-left: 1.15em; display: flex; flex-direction: column; gap: 6px; }
+ul.nl ul { margin-top: 6px; padding-left: 1.1em; display: flex; flex-direction: column; gap: 4px; }
+ul.nl li::marker { color: var(--accent); }
+li.x { color: var(--muted); font-style: italic; }
+li.x .tag { margin-left: 6px; font-style: normal; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: baseline; }
+.gl { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.gl div { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 4px 14px; }
+.gl dt { font-weight: 700; }
+.gl dd { margin: 0; color: var(--muted); }
+@media (max-width: 560px) { .gl div { grid-template-columns: 1fr; } }
+.res-i { width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; display: flex; flex-direction: column; gap: 2px; }
+.hl { background: var(--year-bg); color: var(--year-fg); border-radius: 3px; }
+
+/* Figures */
+.pyr-wrap { max-width: 520px; margin: 6px auto 0; }
+.pyr { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(8, minmax(34px, auto)); clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%); gap: 2px; }
+.pyr div { display: flex; align-items: center; justify-content: center; text-align: center; padding: 4px 6px; font-size: .74rem; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; hyphens: auto; }
+.pyr .l { background: var(--year-bg); color: var(--year-fg); }
+.pyr .r { background: var(--soft); color: var(--ink); }
+.pyr-cap { display: flex; justify-content: space-between; margin-top: 8px; font-size: .8rem; color: var(--muted); }
+.mon { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 10px; }
+.mon > div { border-radius: 14px; padding: 12px; font-size: .9rem; display: flex; flex-direction: column; gap: 4px; }
+.mon h4 { font-size: .98rem; }
+.mon .a { background: var(--soft); }
+.mon .c { background: var(--ink); color: var(--bg); }
+.mon .h { background: var(--year-bg); color: var(--year-fg); }
+.mon ul { margin: 0; padding-left: 1.1em; }
+@media (max-width: 600px) { .mon { grid-template-columns: 1fr; } }
+.chain { display: flex; flex-direction: column; gap: 0; }
+.chain > div { display: grid; grid-template-columns: 4.2rem 1fr; gap: 12px; padding: 8px 0 8px 0; border-top: 1px dashed var(--line); }
+.chain > div:first-child { border-top: 0; }
+
+/* Timeline */
+.tl { display: flex; flex-direction: column; gap: 8px; }
+.tli { display: grid; grid-template-columns: 4.6rem 1fr; gap: 12px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; text-align: left; width: 100%; }
+.tli .t { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.tli .d { color: var(--muted); font-size: .92rem; }
+.tli .cv { color: var(--muted); font-style: italic; }
+.tli.hid { cursor: pointer; }
+
+/* Flip card */
+.stage { perspective: 1400px; }
+.card { height: 340px; position: relative; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; border-radius: 20px; }
+@media (min-width: 560px) { .card { height: 380px; } }
+.inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.3, .7, .2, 1); }
+.inner.is-flipped { transform: rotateY(180deg); }
+.inner.no-anim { transition: none; }
+.face { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: safe center; align-items: center; gap: 14px; padding: 44px 22px 24px; border-radius: 20px; text-align: center; box-shadow: var(--shadow); overflow: auto; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.face.back { transform: rotateY(180deg); }
+.face.de { background-color: var(--face-de-bg); background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, var(--face-de-line) 31px, var(--face-de-line) 32px); border: 1px solid var(--line); }
+.face.hu { background: var(--face-hu-bg); color: var(--face-hu-fg); }
+.face-label { position: absolute; top: 16px; left: 20px; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .65; }
+.face .big { font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 6.4vw, 2.3rem); line-height: 1.12; text-wrap: balance; overflow-wrap: anywhere; }
+.face .med { font-size: clamp(1.05rem, 4.2vw, 1.3rem); line-height: 1.4; text-wrap: pretty; }
+.nav { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 10px; }
+.nav button { min-height: 52px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-weight: 700; }
+.nav button.pri { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.rate { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rate button { min-height: 52px; border-radius: 12px; font-weight: 700; border: 1px solid var(--line); }
+.rate .yes { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-line); }
+.rate .no { background: var(--bad-bg); color: var(--bad-fg); border-color: var(--bad-line); }
+
+/* Quiz */
+.qh { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: .9rem; color: var(--muted); }
+.qh b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.q { font-family: var(--display); font-weight: 500; font-size: clamp(1.25rem, 4.8vw, 1.6rem); line-height: 1.25; text-wrap: pretty; }
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt { text-align: left; min-height: 54px; padding: 12px 16px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface); display: flex; gap: 12px; align-items: center; width: 100%; }
+.opt .k { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 8px; background: var(--soft); display: grid; place-items: center; font-weight: 700; font-size: .85rem; }
+.opt.sel { border-color: var(--accent); }
+.opt.ok { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-line); }
+.opt.bad { background: var(--bad-bg); color: var(--bad-fg); border-color: var(--bad-line); }
+.opt[disabled] { cursor: default; }
+.yin { display: flex; gap: 10px; flex-wrap: wrap; }
+.yin input { max-width: 180px; font-size: 1.3rem; font-family: var(--display); font-variant-numeric: tabular-nums; }
+.fb { border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.fb.ok { background: var(--ok-bg); color: var(--ok-fg); }
+.fb.bad { background: var(--bad-bg); color: var(--bad-fg); }
+.score { font-family: var(--display); font-weight: 700; font-size: clamp(2.4rem, 12vw, 3.6rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.miss { border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 4px; }
+.miss:first-child { border-top: 0; padding-top: 0; }
+.tbl { display: flex; flex-direction: column; }
+.tbl > div { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 70px; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); align-items: center; font-size: .92rem; }
+.tbl > div:first-child { border-top: 0; }
+.tbl .hd { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* Games */
+.ord { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ord li { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; padding: 8px 8px 8px 14px; }
+.ord li.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-fg); }
+.ord li.bad { background: var(--bad-bg); border-color: var(--bad-line); color: var(--bad-fg); }
+.ord .mv { display: flex; gap: 6px; }
+.ord .mv button { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); font-size: 1rem; }
+.mat { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mat > div { display: flex; flex-direction: column; gap: 8px; }
+.mbtn { min-height: 56px; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); text-align: left; font-size: .94rem; line-height: 1.25; overflow-wrap: anywhere; }
+.mbtn.sel { border-color: var(--accent); background: var(--soft); }
+.mbtn.done { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-line); cursor: default; }
+.mbtn.shake { background: var(--bad-bg); border-color: var(--bad-line); color: var(--bad-fg); }
+.clz { display: flex; flex-direction: column; gap: 10px; }
+.cl { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; line-height: 2.1; }
+.blank { display: inline-block; min-width: 7.5em; min-height: 36px; padding: 2px 10px; border-radius: 10px; border: 2px dashed var(--line); background: var(--bg); vertical-align: middle; text-align: center; line-height: 1.7; }
+.blank.f { border-style: solid; border-color: var(--accent); font-weight: 700; }
+.blank.ok { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-line); }
+.blank.bad { background: var(--bad-bg); color: var(--bad-fg); border-color: var(--bad-line); }
+.bank { position: sticky; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 10px; box-shadow: var(--shadow); }
+.bank .chip.used { opacity: .35; }
+
+/* Essay */
+.pt { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; padding: 8px 0; border-top: 1px solid var(--line); }
+.pt:first-child { border-top: 0; }
+.pt input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--accent); min-height: 0; padding: 0; }
+.pt label { cursor: pointer; }
+
+/* Test */
+.timer { font-family: var(--display); font-weight: 700; font-variant-numeric: tabular-nums; }
+.dots { display: flex; flex-wrap: wrap; gap: 6px; }
+.dot { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); font-size: .82rem; font-weight: 700; padding: 0; font-variant-numeric: tabular-nums; }
+.dot.ans { background: var(--soft); }
+.dot.cur { border-color: var(--accent); border-width: 2px; }
+.grade { display: inline-grid; place-items: center; width: 84px; height: 84px; border-radius: 22px; background: var(--year-bg); color: var(--year-fg); font-family: var(--display); font-weight: 700; font-size: 3rem; }
+
+.foot { color: var(--muted); font-size: .85rem; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .inner, .bar i { transition: none; } }
+i.x { color: var(--muted); font-style: italic; }
+mark.hl { background: rgba(245,158,11,.35); color: inherit; border-radius: 3px; padding: 0 2px; }
+</style>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#kezdolap"><span id="brandname" style="font:inherit;color:inherit"></span> <span id="brandsub"></span></a>
+    <nav class="tabs" id="tabs" aria-label="Szakaszok"></nav>
+  </div>
+</header>
+<main class="wrap" id="app" aria-live="off"></main>
+<script>
+/* Madách Imre: Az ember tragédiája (1–6. szín) – tartalomfájl a gyakorlóoldal-sablonhoz */
+var META = {
+  title: 'Az ember tragédiája',
+  sub: 'Madách Imre · 1–6. szín',
+  key: 'madach-az-ember-tragediaja-gyakorlo',
+  hero: 'Madách Imre: Az ember tragédiája (1–6. szín)',
+  lead: 'Gyakorlóoldal a füzetvázlat alapján: tananyag, kártyák, kvíz, játékok, dolgozat.'
+};
+
+var TOPICS = [
+  { id: 'bev', t: 'Madách és a mű', y: '1859–1862', b: 'Ki volt Madách, milyen műfajú az Ember tragédiája, és milyen nagy kérdéseket vet fel?' },
+  { id: 's1', t: 'Első szín: A mennyország', y: 'A teremtés után', b: 'Az Úr a teremtés után önelégülten nézi művét, Lucifer pedig fellázad ellene.' },
+  { id: 's2', t: 'Második szín: A Paradicsom', y: 'A bűnbeesés', b: 'Lucifer a gondolkodás és az önállóság ígéretével megnyeri az első emberpárt.' },
+  { id: 's3', t: 'Harmadik szín: Az önálló élet kezdete', y: 'Paradicsomon kívül', b: 'Ádám és Éva önálló életet kezd, Ádám pedig látni akarja a jövőt.' },
+  { id: 's4', t: 'Negyedik szín: Egyiptom', y: 'Az első álomszín', b: 'Ádám fáraóként piramist építtet, majd szembesül a rabszolgák szenvedésével.' },
+  { id: 's5', t: 'Ötödik szín: Athén', y: 'A demokrácia csődje', b: 'Miltiádészt a demagógok által félrevezetett nép halálra ítéli.' },
+  { id: 's6', t: 'Hatodik szín: Róma', y: 'A dekadencia', b: 'A hedonizmus és a nihilizmus kora; a szín végén megjelenik a kereszténység.' }
+];
+
+var NOTES = {
+  bev: { secs: [
+    { h: 'A szerző és a mű', l: [
+      'Madách Imre a magyar irodalom és drámaköltészet kiemelkedő alakja.',
+      'Fő műve: <b>Az ember tragédiája</b> (1859–60).',
+      'Egy csüggedés-korszak végén és egy új korszak hajnalán alkotta meg.',
+      '+ Madách Imre 1823-ban született, és 1864-ben halt meg.',
+      '+ A mű tizenöt színből áll.',
+      '+ Az első színpadi előadására 1883-ban került sor a Nemzeti Színházban.'
+    ] },
+    { h: 'A mű műfaja', l: [
+      'Műfaja: <b>drámai költemény</b>.',
+      'Típusát tekintve romantikus műfaj (kevert, lirizált).',
+      '(Eredetileg) nem színpadi előadásra szánt mű.',
+      'Gondolati, bölcseleti tartalma miatt inkább olvasásra alkalmas.',
+      'A drámai cselekmény háttérbe kerül.',
+      'A főhősök képletes, <b>allegorikus</b> alakok.',
+      'Létfilozófiai kérdéseket vet fel.'
+    ] },
+    { h: 'Előzmények és kiadás', l: [
+      'Előzmények: <b>Goethe: Faust</b> és <b>Byron: Káin</b>.',
+      { s: 'Arany János az első színek után gyenge Faust-utánzatnak tartotta a művet.', l: ['Amikor elolvasta az egész művet, elismerően szólt róla.'] },
+      'Először <b>1862</b>-ben adták ki, Arany János javításaival.'
+    ] },
+    { h: 'A mű nagy kérdései', l: [
+      'Van-e célja, mi a célja az emberi életnek?',
+      'Hogyan alakul az emberiség története során a férfi és a nő viszonya?',
+      'Van-e fejlődés és haladás a történelemben?',
+      'Hogyan határozható meg az egyén és a tömeg általános viszonya, szerepe?',
+      'Szabad akarat vagy determinizmus szerint működik a világ?'
+    ] }
+  ] },
+  s1: { secs: [
+    { h: 'Szereplők és helyzet', l: [
+      'Szereplők: az Úr, az angyalok kara, a főangyalok, Lucifer.',
+      'A világteremtés után az angyalok kara dicséri az Istent.',
+      'Az Úr kissé „mesterember-önelégültséggel” tekint végig alkotásán.',
+      '„Be van fejezve a nagy mű, igen. A gép forog, az alkotó pihen. Évmilliókig eljár tengelyén, míg egy kerékfogát újítni kell.”'
+    ] },
+    { h: 'A főangyalok', l: [
+      '<b>Gábor</b> főangyal: az Úr ereje, aki megteremtette az anyagot.',
+      '<b>Mihály</b> főangyal: az Úr az erő, amely az anyagot az ellentétes erők által hajtja.',
+      '<b>Ráfael</b> főangyal: az Úr a jóság, aki az anyagot a szellemmel, azaz az értelemmel hozza kapcsolatba.'
+    ] },
+    { h: 'Lucifer lázadása', l: [
+      'Lucifer a főangyalok közé tartozik; nevének jelentése: <b>fényhozó</b>.',
+      'Nem dicséri alázattal a tökéletes világot, szembeszáll az Úrral, fellázad ellene.',
+      { s: 'Kétségbe vonja az egész teremtés értelmét.', l: ['A cél és az értelem hiányát kifogásolja.'] },
+      'Lucifer: a <b>tagadás szelleme</b>.',
+      'Lucifer részt követel a világból.',
+      'Az Úr elűzi őt a mennyekből, de mintegy elismerve Lucifer követelésének jogosságát, az Édenben lévő megtiltott fát, a <b>tudás és a halhatatlanság fáját</b> átengedi neki.',
+      'Lucifer célja egyértelmű: az Úr világának megdöntése.'
+    ] }
+  ] },
+  s2: { secs: [
+    { h: 'A szín alapja', l: [
+      'A bibliai <b>Genezisre</b> épül, az első emberpár <b>bűnbeesésére</b>.',
+      'Éva az élet szépségének, édességének örül.'
+    ] },
+    { h: 'Lucifer és az emberpár', l: [
+      'Mikor Éva a gyümölcsből enni akar, megszólal az Úr, és szülői óvással inti a fa kerülésére.',
+      'Éva kérdése arra utal, hogy a gondolkodás, a kételkedés képessége már benne van az emberben; Lucifer csak kihasználja ezt.',
+      'Mielőtt megjelenne, Lucifer egy pillanatra megtorpan: érzi, hogy az Ádámot és Évát összekapcsoló érzelem erősebb lehet az értelemnél.',
+      'Lucifer ellenfele: az Éva által érzett <b>szerelem</b>.',
+      'Évát dicsérettel, Ádámot az emberi hiúságra alapozva akarja megnyerni.',
+      'A gondolkodás képességét, és ezáltal az önállóságot ígéri az emberpárnak.',
+      'A halhatatlanságot is ígéri.',
+      'Ádám kimondja: „Legyünk tudók, mint Isten.”'
+    ] },
+    { h: 'A fordulat', l: [
+      'Eddig az Úr (a <b>hit</b>) irányította az embert, mostantól Lucifer (a <b>kételkedés</b>) irányítja.',
+      'Ádám elindul az önállóság felé.'
+    ] }
+  ] },
+  s3: { secs: [
+    { h: 'Az önálló élet kezdete', l: [
+      'Elkezdődik az emberpár önálló élete.',
+      'Ádám és Éva dolgozik, hogy fenntartsák magukat.',
+      'Ádám szembesül azzal, hogy a világban hatalmas erők munkálnak, és ezekhez képest az ember gyenge lény.',
+      'Ádám szeretné látni a jövőt.',
+      'Lucifer álmot bocsát rájuk.',
+      '+ Innen kezdve Ádám álmában, történelmi színekben látja az emberiség jövőjét (álomszínek).'
+    ] }
+  ] },
+  s4: { secs: [
+    { h: 'Szereplők', l: [
+      'Ádám mint <b>fáraó</b>, fiatalon, trónon ülve.',
+      'Lucifer mint <b>miniszter</b>.',
+      'Éva egy <b>rabszolga felesége</b>.'
+    ] },
+    { h: 'Cselekmény', l: [
+      { s: 'Rabszolgák sírt építenek (piramis) Ádámnak.', l: ['Hírnevével túlszárnyalja a múló földi időt.', 'Legyőzné a halandóságot.'] },
+      'Önhittségében elégedetten szemléli művét: „Erősebb lett az ember, mint az Isten.”',
+      'Lelkében mégis „mondhatatlan űrt” érez; az alkotás (piramis) mégsem képes teljesen betölteni a lelket.',
+      'Lucifer feltárja a jövőt: évezredek múlva por fedi majd a piramist, s vele hírét és nevét.',
+      'A trón magasából nem hallja a nép fájdalmas sikolyát.',
+      'Egy rabszolga: „Milliók egy miatt” – a rabszolga meghal.',
+      'A fáraó magához emeli Évát.',
+      { s: 'Éva felébred benne az együttérzés a rabszolgatársak iránt.', l: ['Ádám lemond zsarnoki hatalmáról, felszabadítja a népet.'] },
+      'A szín végén Ádámban megszületik a <b>szabadságeszme</b>: egy olyan szabad államról álmodik, ahol minden ember egyenlő.',
+      'A lelkében tátongó űrt Éva sem képes betölteni: a magához emelt rabszolganő nem szellemi társ, így Ádám méltó társ és teljes értékű szerelmi kapcsolat nélkül marad.'
+    ] },
+    { h: 'Tézis – antitézis – szintézis', l: [
+      '<b>Tézis:</b> „Erősebb lett az ember, mint az Isten.”',
+      '<b>Antitézis:</b> „Milliók egy miatt.” A piramisokat elpusztítja az idő.',
+      '<b>Szintézis:</b> „Enyészszen az egyén, ha él a faj.” (demokrácia)'
+    ] }
+  ] },
+  s5: { secs: [
+    { h: 'Szereplők', l: [
+      'Ádám mint <b>Miltiádész</b>, hadvezér.',
+      'Miltiádész fia: <b>Kimon</b>.',
+      'Miltiádész hazájáért harcol.',
+      'A feleség (Éva) félti a férjét, mert az nagyravágyó.'
+    ] },
+    { h: 'A demagógia', l: [
+      'Az egyes ember formailag szabad, de valójában lelkileg mégsem az: gyáva és jellemtelen demagógok irányítják.',
+      { s: 'A demagógia jelentése: népámító, féktelenül izgató, lázító.', l: ['Részigazságokon, irreális elképzeléseken alapuló, de az érzelmekre és előítéletekre ható kommunikációra mondják.'] },
+      'A demagógok által félrevezetett tömeg nem bírja elviselni, hogy valaki különb legyen nála.'
+    ] },
+    { h: 'Miltiádész sorsa', l: [
+      'A nép halálra ítéli hazája legnagyobb fiát, szabadsága védelmezőjét, Miltiádészt.',
+      { s: 'Egy pillanatra Éva is megkérdőjelezi férje tisztességét.', l: ['Végül kitart mellette, és megátkozza a megvezetett népet.'] },
+      'Ebben a színben jelenik meg először a nagy ember és az izgatott, szolgává süllyesztett tömeg ellentéte.',
+      'A nép tömeggé alakulva befolyásolhatóvá válik, és elárulja hősét, megmentőjét.',
+      'Ebben a színben férfi és nő egyenrangú társak.'
+    ] },
+    { h: 'Tézis – antitézis – szintézis', l: [
+      '<b>Tézis:</b> Szabadság, demokrácia.',
+      '<b>Antitézis:</b> A nép manipulálható, nem érett a szabadságra.',
+      { s: '<b>Szintézis:</b> Ádám lemond az eszmékről, csak magának akar élni, az élvezeteknek.', l: ['Új hit: hedonizmus, nihilizmus.'] }
+    ] }
+  ] },
+  s6: { secs: [
+    { h: 'Szereplők', l: [
+      'Ádám mint <b>Sergiolus</b>.',
+      'Lucifer mint <b>Milo</b>.',
+      'Éva mint <b>Júlia</b>.'
+    ] },
+    { h: 'A dekadencia', l: [
+      'A római szín a dekadens korok jellemzőit mutatja be.',
+      { s: 'A dekadencia átmeneti korokra jellemző tünet:', l: ['amikor a régi értékrend már széthullott,', 'és még nincs új hite az embereknek.'] },
+      'A római szín nem egy eszmének, hanem egy életformának a csődjét ábrázolja.',
+      'A dekadencia a túlérett civilizációk jellemzője is, például a hanyatló Rómáé.',
+      'Az emberek keresnek valami újat, amiben hinni lehet; felerősödik a hit utáni nosztalgia.'
+    ] },
+    { h: 'Hedonizmus és nihilizmus', l: [
+      'Ádám a hedonizmust és a nihilizmust hirdette meg életcélként, vagyis a nemes eszme nélküli létet.',
+      '<b>Nihilista:</b> semmilyen eszmébe nem hisz.',
+      '<b>Hedonista:</b> az élvezeteket hajszolja.',
+      'Éva ebben a színben Ádám szeretője, a kéj puszta tárgya, akire fogadni lehet egy ló ellenében.',
+      'Ez a puszta szexualitás nem elégíti ki Ádámot, ezért tudja Éva felébreszteni benne megint a morális tudatot azzal, hogy a paradicsomi ártatlanságra emlékezteti őt.',
+      { s: 'Később maga Ádám mondja ki a nihilizmus kritikáját:', l: ['a testi kielégülés kevés,', 'az embernek lelki táplálékra is szüksége van.'] }
+    ] },
+    { h: 'A kereszténység', l: [
+      'Ezért tud sikeres lenni egy olyan ideológia, amely világnézeti kapaszkodókat ígér a széthullott világban.',
+      'Itt lép fel az új erő, a <b>kereszténység</b>, amelynek értékrendjét <b>Péter apostol</b> hirdette a szín végén, és amelyet kiútként Ádám elfogad.'
+    ] },
+    { h: 'Tézis – antitézis – szintézis', l: [
+      '<b>Tézis:</b> nihilizmus.',
+      '<b>Antitézis:</b> az embereknek hiányzik a hit, a lelki táplálék.',
+      '<b>Szintézis:</b> kereszténység.'
+    ] }
+  ] }
+};
+
+var TL = [
+  [1823, 'Madách Imre születése', 'bev', 0, '+ Alsósztregován született.'],
+  [1859, 'Madách megkezdi Az ember tragédiája megírását', 'bev', 1, 'A mű keletkezése: 1859–60.'],
+  [1862, 'Az ember tragédiája első kiadása', 'bev', 1, 'Arany János javításaival adták ki.'],
+  [1864, 'Madách Imre halála', 'bev', 0, '+ Madách 1864-ben halt meg.'],
+  [1883, 'Az ember tragédiája első színpadi előadása', 'bev', 0, '+ Nemzeti Színház; a mű eredetileg nem színpadra készült.']
+];
+
+var GL = [
+  ['bev', 'Madách Imre', 'A magyar irodalom és drámaköltészet kiemelkedő alakja; fő műve Az ember tragédiája.'],
+  ['bev', 'Az ember tragédiája', 'Madách fő műve (1859–60), drámai költemény.'],
+  ['bev', 'Drámai költemény', 'A mű műfaja: gondolati, bölcseleti tartalma miatt inkább olvasásra alkalmas, eredetileg nem színpadi előadásra szánt mű.'],
+  ['bev', 'Lirizált', 'Lírai elemekkel átszőtt; a mű típusában romantikus, kevert, lirizált műfaj.'],
+  ['bev', 'Allegória', 'Képes, jelképes ábrázolás; a mű főhősei (Ádám, Éva, Lucifer) allegorikus alakok.'],
+  ['bev', 'Létfilozófiai kérdés', 'Az emberi lét értelmére, céljára vonatkozó alapkérdés (pl. van-e célja az emberi életnek?).'],
+  ['bev', 'Faust', 'Goethe műve, Az ember tragédiájának egyik előzménye.'],
+  ['bev', 'Káin', 'Byron műve, Az ember tragédiájának másik előzménye.'],
+  ['bev', 'Arany János', 'Az első színek után gyenge Faust-utánzatnak tartotta a művet, később elismerően szólt róla; javításaival adták ki 1862-ben.'],
+  ['bev', 'Szabad akarat', 'Az ember önálló döntésének képessége; a determinizmus ellentéte.'],
+  ['bev', 'Determinizmus', 'Az a felfogás, hogy a világ előre meghatározott törvények szerint működik.'],
+  ['s1', 'Az Úr', 'A teremtő; a világteremtés után kissé „mesterember-önelégültséggel” tekint művére.'],
+  ['s1', 'Angyalok kara', 'A világteremtés után dicséri az Istent.'],
+  ['s1', 'Gábor főangyal', 'Az Úr erejét dicséri, aki megteremtette az anyagot.'],
+  ['s1', 'Mihály főangyal', 'Az Urat mint az erőt dicséri, amely az anyagot az ellentétes erők által hajtja.'],
+  ['s1', 'Ráfael főangyal', 'Az Urat mint a jóságot dicséri; az anyag és a szellem, az értelem kapcsolata.'],
+  ['s1', 'Lucifer', 'A főangyalok közé tartozó lázadó; neve jelentése fényhozó, jelzője a tagadás szelleme.'],
+  ['s1', 'Fényhozó', 'A Lucifer név jelentése.'],
+  ['s1', 'A tagadás szelleme', 'Lucifer jelzője: szembeszáll az Úrral, kétségbe vonja a teremtés értelmét.'],
+  ['s1', 'A tudás és a halhatatlanság fája', 'Az Édenben lévő megtiltott fa; az Úr átengedi Lucifernek.'],
+  ['s1', 'Lucifer célja', 'Az Úr világának megdöntése.'],
+  ['s2', 'Genezis', 'A teremtés bibliai könyve; a második szín erre épül.'],
+  ['s2', 'Bűnbeesés', 'Az első emberpár vétke a Paradicsomban, a második szín témája.'],
+  ['s2', 'Éva kérdése', 'Arra utal, hogy a gondolkodás, a kételkedés képessége már benne van az emberben.'],
+  ['s2', 'Szerelem', 'Lucifer ellenfele a színben: az Éva által érzett szerelem.'],
+  ['s2', 'Hiúság', 'Az emberi gyengeség, amelyre Lucifer Ádám megnyerését alapozza.'],
+  ['s2', 'Lucifer ígérete', 'A gondolkodás képessége, az önállóság és a halhatatlanság.'],
+  ['s2', '„Legyünk tudók, mint Isten”', 'Ádám kijelentése a szín végén.'],
+  ['s2', 'Hit és kételkedés', 'Eddig az Úr (hit) irányította az embert, mostantól Lucifer (kételkedés).'],
+  ['s2', 'Önállóság', 'Ádám a szín végén elindul az önállóság felé.'],
+  ['s3', 'Önálló élet', 'A harmadik színben elkezdődik az emberpár önálló élete.'],
+  ['s3', 'Hatalmas erők', 'Ádám szembesül azzal, hogy a világban hatalmas erők munkálnak.'],
+  ['s3', 'Gyenge lény', 'Ádám felismerése: ezekhez az erőkhöz képest az ember gyenge lény.'],
+  ['s3', 'A jövő látása', 'Ádám szeretné látni a jövőt.'],
+  ['s3', 'Álom', 'Lucifer álmot bocsát az emberpárra.'],
+  ['s3', 'Álomszínek', 'A negyedik színtől kezdve Ádám álmában látja a történelmi színeket.'],
+  ['s4', 'Fáraó', 'Ádám alakja az egyiptomi színben: fiatal uralkodó, trónon ülve.'],
+  ['s4', 'Miniszter', 'Lucifer alakja az egyiptomi színben.'],
+  ['s4', 'Rabszolga felesége', 'Éva alakja az egyiptomi színben.'],
+  ['s4', 'Piramis', 'A fáraó sírja, amelyet rabszolgák építenek; hírnevével akarja túlszárnyalni a múló időt.'],
+  ['s4', 'Mondhatatlan űr', 'Ádám lelkében marad, a piramis sem tudja betölteni.'],
+  ['s4', '„Erősebb lett az ember, mint az Isten”', 'Ádám önhitt kijelentése; a szín tézise.'],
+  ['s4', '„Milliók egy miatt”', 'A meghaló rabszolga szavai; a szín antitézise.'],
+  ['s4', 'Szabadságeszme', 'A szín végén Ádámban megszületik: szabad államról álmodik, ahol minden ember egyenlő.'],
+  ['s4', '„Enyészszen az egyén, ha él a faj”', 'A szín szintézise (demokrácia).'],
+  ['s4', 'Tézis', 'A szín alapállítása; a színek tézis–antitézis–szintézis szerint épülnek fel.'],
+  ['s4', 'Antitézis', 'A tézissel szembeállított ellenvetés.'],
+  ['s4', 'Szintézis', 'A tézis és az antitézis összegzése; Ádám ebből jut tovább a következő színbe.'],
+  ['s5', 'Miltiádész', 'Ádám alakja az athéni színben: hadvezér, aki hazájáért harcol.'],
+  ['s5', 'Kimon', 'Miltiádész fia.'],
+  ['s5', 'Demagógia', 'Népámító, féktelenül izgató, lázító beszéd; részigazságokra, irreális elképzelésekre épül, az érzelmekre és előítéletekre hat.'],
+  ['s5', 'Demagóg', 'Aki a tömeget érzelmekre és előítéletekre ható kommunikációval félrevezeti.'],
+  ['s5', 'Formális szabadság', 'Az egyes ember formailag szabad, de lelkileg mégsem az: demagógok irányítják.'],
+  ['s5', 'Tömeg', 'A félrevezetett tömeg nem bírja elviselni, hogy valaki különb legyen nála.'],
+  ['s5', 'Nagy ember és tömeg', 'Az athéni színben jelenik meg először a nagy ember és az izgatott, szolgává süllyesztett tömeg ellentéte.'],
+  ['s5', 'Demokrácia', 'Az athéni szín tézise: szabadság, demokrácia.'],
+  ['s5', 'Manipulálható nép', 'Az athéni szín antitézise: a nép nem érett a szabadságra.'],
+  ['s5', 'Hedonizmus', 'Az élvezetek hajszolása; az athéni szín szintézisének új hite (a nihilizmus mellett).'],
+  ['s6', 'Sergiolus', 'Ádám alakja a római színben.'],
+  ['s6', 'Milo', 'Lucifer alakja a római színben.'],
+  ['s6', 'Júlia', 'Éva alakja a római színben.'],
+  ['s6', 'Dekadencia', 'Átmeneti korokra, túlérett civilizációkra jellemző tünet: a régi értékrend széthullott, új hit még nincs.'],
+  ['s6', 'Nihilizmus', 'Semmilyen eszmében nem hisz; a római szín tézise.'],
+  ['s6', 'Nihilista', 'Aki semmilyen eszmébe nem hisz.'],
+  ['s6', 'Hedonista', 'Aki az élvezeteket hajszolja.'],
+  ['s6', 'Hit utáni nosztalgia', 'A dekadens korban az emberek új hitet keresnek, felerősödik a hit utáni vágy.'],
+  ['s6', 'Paradicsomi ártatlanság', 'Éva ezzel emlékezteti Ádámot, így ébreszti fel benne a morális tudatot.'],
+  ['s6', 'Lelki táplálék', 'A nihilizmus kritikája szerint a testi kielégülés kevés, az embernek erre is szüksége van.'],
+  ['s6', 'Péter apostol', 'A kereszténység értékrendjét hirdeti a szín végén.'],
+  ['s6', 'Kereszténység', 'A római szín szintézise; Ádám kiútként elfogadja.']
+];
+
+var QB = [];
+(function () {
+  var cnt = {};
+  function id(t) { cnt[t] = (cnt[t] || 0) + 1; return t + '-' + cnt[t]; }
+  function mc(t, q, opts, exp) { QB.push({ id: id(t), t: t, k: 'mc', q: q, opts: opts, exp: exp || '' }); }
+  function tf(t, q, val, exp) { QB.push({ id: id(t), t: t, k: 'tf', q: q, val: val, exp: exp || '' }); }
+  function yr(t, q, a, exp) { QB.push({ id: id(t), t: t, k: 'y', q: q, a: a, exp: exp || '' }); }
+
+  /* Madách és a mű */
+  mc('bev', 'Melyik időszakban írta Madách Az ember tragédiáját?', ['1859–60', '1848–49', '1867–68', '1823–24'], 'A füzet szerint a mű 1859–60-ban keletkezett.');
+  mc('bev', 'Mi Az ember tragédiájának műfaja?', ['Drámai költemény', 'Regény', 'Elbeszélő költemény', 'Vígjáték'], 'A mű drámai költemény.');
+  mc('bev', 'Melyik mű Az ember tragédiájának egyik előzménye?', ['Goethe: Faust', 'Katona József: Bánk bán', 'Jókai Mór: Az arany ember', 'Petőfi: János vitéz'], 'Az előzmények: Goethe Faustja és Byron Káinja.');
+  mc('bev', 'Melyik Byron-mű szerepel a füzetben előzményként?', ['Káin', 'Don Juan', 'Childe Harold', 'Manfréd'], 'A füzet Byron művei közül a Káint említi.');
+  mc('bev', 'Mit gondolt Arany János az első színek után?', ['Gyenge Faust-utánzatnak tartotta', 'Azonnal remekműnek tartotta', 'Nem tartotta irodalmi műnek', 'Színpadra akarta alkalmazni'], 'Később, az egész mű elolvasása után elismerően szólt róla.');
+  mc('bev', 'Miért alkalmas inkább olvasásra a mű?', ['Gondolati, bölcseleti tartalma miatt', 'Mert nagyon rövid', 'Mert prózában íródott', 'Mert nincsenek benne szereplők'], 'A mű eredetileg sem színpadi előadásra készült.');
+  mc('bev', 'Mi történik a mű drámai cselekményével?', ['Háttérbe kerül', 'Minden szín egyetlen cselekményt visz végig', 'Gyors, izgalmas eseményeket mutat', 'Bűnügyi szálat követ'], 'A gondolati tartalom a fontosabb.');
+  mc('bev', 'Milyen alakok a mű főhősei?', ['Képletes, allegorikus alakok', 'Valósághű, egyéni jellemek', 'Kizárólag történelmi személyek', 'Állatok'], 'Ádám, Éva és Lucifer allegorikus alakok.');
+  mc('bev', 'Melyik kérdés szerepel a mű által felvetett kérdések között?', ['Van-e fejlődés és haladás a történelemben?', 'Melyik a legjobb államforma?', 'Hogyan kell drámát írni?', 'Miért szükséges a tanulás?'], 'Létfilozófiai kérdéseket vet fel a mű.');
+  mc('bev', 'Melyik ellentétpárról szól a mű egyik nagy kérdése?', ['Szabad akarat – determinizmus', 'Jó – rossz szomszéd', 'Város – falu', 'Tavasz – tél'], 'A mű azt kérdezi, szabad akarat vagy determinizmus szerint működik-e a világ.');
+  tf('bev', 'Az ember tragédiája eredetileg színpadi előadásra készült.', false, 'Eredetileg nem színpadi előadásra szánták.');
+  tf('bev', 'A mű típusában romantikus, kevert, lirizált műfaj.', true, 'Így írja le a füzet.');
+  tf('bev', 'A mű felveti az egyén és a tömeg viszonyának kérdését.', true, 'Ez is az egyik nagy kérdés.');
+  yr('bev', 'Melyik évben adták ki először a művet Arany János javításaival?', 1862, 'Az első kiadás 1862-ben jelent meg.');
+  yr('bev', 'Melyik évben kezdődik a mű keletkezésének időszaka (1859–60)?', 1859, 'A mű 1859–60-ban született.');
+
+  /* Első szín */
+  mc('s1', 'Mit tesz az angyalok kara a világteremtés után?', ['Dicséri az Istent', 'Fellázad az Úr ellen', 'Új világot teremt', 'Elhallgat'], 'Az angyalok kara dicséri az Istent.');
+  mc('s1', 'Hogyan tekint az Úr az alkotására?', ['Kissé mesterember-önelégültséggel', 'Kétségbeesetten', 'Közönyösen', 'Haragosan'], 'Ezt írja a füzet.');
+  mc('s1', 'Mit jelent a Lucifer név?', ['Fényhozó', 'Éjszaka ura', 'Pusztító', 'Hírnök'], 'A Lucifer név jelentése fényhozó.');
+  mc('s1', 'Mi Lucifer jelzője a színben?', ['A tagadás szelleme', 'A hit szelleme', 'A teremtés ura', 'Az értelem őrzője'], 'Lucifer a tagadás szelleme.');
+  mc('s1', 'Melyik főangyal dicséri az Urat mint az anyag megteremtőjét?', ['Gábor', 'Mihály', 'Ráfael', 'Lucifer'], 'Gábor főangyal: az Úr ereje, aki megteremtette az anyagot.');
+  mc('s1', 'Mit követel Lucifer a világból?', ['Részt', 'Az összes anyagot', 'Új teremtést', 'Az angyalok kara feletti vezetést'], 'Lucifer részt követel a világból.');
+  mc('s1', 'Mit enged át az Úr Lucifernek?', ['Az Édenben lévő tudás és halhatatlanság fáját', 'A főangyali rangot', 'Egy új világot', 'A tudás könyvét'], 'Mintegy elismeri követelése jogosságát.');
+  mc('s1', 'Mi Lucifer célja?', ['Az Úr világának megdöntése', 'Az Úr dicsérete', 'Az emberek megvédése', 'A teremtés befejezése'], 'Lucifer célja egyértelmű: az Úr világának megdöntése.');
+  mc('s1', 'Mit kifogásol Lucifer a teremtésben?', ['A cél és az értelem hiányát', 'Hogy túl nagy', 'Hogy az angyalok énekelnek', 'Hogy túl gyorsan készült el'], 'Kétségbe vonja az egész teremtés értelmét.');
+  mc('s1', 'Mit tesz az Úr Luciferrel?', ['Elűzi a mennyekből', 'Megbünteti az angyalokat', 'Megöli', 'Új főangyallá nevezi ki'], 'Az Úr elűzi őt a mennyekből.');
+  tf('s1', 'Lucifer alázattal dicséri a tökéletes világot.', false, 'Szembeszáll az Úrral, fellázad ellene.');
+  tf('s1', 'Az Úr kissé önelégültséggel tekint művére.', true, 'A füzet „mesterember-önelégültséget” említ.');
+  tf('s1', 'Lucifer nem követel semmit a világból.', false, 'Részt követel a világból.');
+
+  /* Második szín */
+  mc('s2', 'Melyik bibliai történetre épül a második szín?', ['A Genezisre, az első emberpár bűnbeesésére', 'Az Exodusra', 'Noé bárkájára', 'A Jelenések könyvére'], 'A második szín a bűnbeesés története.');
+  mc('s2', 'Mit akar tenni Éva, amikor megszólal az Úr?', ['Enni a gyümölcsből', 'Elmenekülni', 'Imádkozni', 'Lucifert elűzni'], 'Éva a gyümölcsből akar enni.');
+  mc('s2', 'Mire utal Éva kérdése?', ['Arra, hogy a gondolkodás, kételkedés képessége már benne van az emberben', 'Arra, hogy fél az Úrtól', 'Arra, hogy az Úr gyenge', 'Arra, hogy nem szereti Ádámot'], 'Lucifer csak kihasználja ezt.');
+  mc('s2', 'Mi Lucifer ellenfele a színben?', ['Az Éva által érzett szerelem', 'Az Úr szava', 'Gábor főangyal', 'Ádám értelme'], 'Lucifer érzi, hogy az érzelem erősebb lehet az értelemnél.');
+  mc('s2', 'Mire alapozva akarja megnyerni Lucifer Ádámot?', ['Az emberi hiúságra', 'Az engedelmességre', 'A félelemre', 'A szerelemre'], 'Évát dicsérettel, Ádámot a hiúságára építve akarja megnyerni.');
+  mc('s2', 'Hogyan akarja megnyerni Lucifer Évát?', ['Dicsérettel', 'Fenyegetéssel', 'Ajándékokkal', 'Titkokkal'], 'Évát dicsérettel akarja megnyerni.');
+  mc('s2', 'Mit ígér Lucifer az emberpárnak?', ['A gondolkodás képességét és az önállóságot', 'Gazdagságot', 'Hatalmat az angyalok felett', 'Új világot'], 'A halhatatlanságot is ígéri.');
+  mc('s2', 'Melyik mondat hangzik el Ádám szájából a szín végén?', ['„Legyünk tudók, mint Isten.”', '„Legyünk szabadok.”', '„Erősebb lett az ember, mint az Isten.”', '„Milliók egy miatt.”'], 'Ádám kimondja: „Legyünk tudók, mint Isten.”');
+  mc('s2', 'Ki irányítja az embert a bűnbeesés előtt és után?', ['Előtte az Úr (hit), utána Lucifer (kételkedés)', 'Előtte Lucifer, utána az Úr', 'Végig az Úr', 'Végig Lucifer'], 'Ádám elindul az önállóság felé.');
+  mc('s2', 'Miért torpan meg Lucifer egy pillanatra a megjelenése előtt?', ['Érzi, hogy a szerelem erősebb lehet az értelemnél', 'Fél az Úrtól', 'Nem tudja a tervet', 'Éva elűzi'], 'Az Ádámot és Évát összekapcsoló érzelem akadályt jelenthet.');
+  tf('s2', 'A második szín a bibliai Genezisre épül.', true, 'Az első emberpár bűnbeesését mutatja be.');
+  tf('s2', 'Lucifer nem ígéri a halhatatlanságot.', false, 'A halhatatlanságot is ígéri.');
+  tf('s2', 'Éva kérdése azt mutatja, hogy a kételkedés képessége már az emberben van.', true, 'Lucifer csak kihasználja.');
+
+  /* Harmadik szín */
+  mc('s3', 'Mi kezdődik el a harmadik színben?', ['Az emberpár önálló élete', 'A paradicsomi boldogság', 'A teremtés', 'Az utolsó ítélet'], 'Elkezdődik az emberpár önálló élete.');
+  mc('s3', 'Mivel szembesül Ádám?', ['A világban hatalmas erők munkálnak, az ember gyenge', 'Mindenható az ember', 'Éva elhagyta', 'A világ céltalan'], 'Ezekhez az erőkhöz képest az ember gyenge lény.');
+  mc('s3', 'Mit szeretne látni Ádám?', ['A jövőt', 'A múltat', 'Az Urat', 'A mennyet'], 'Ádám szeretné látni a jövőt.');
+  mc('s3', 'Mit bocsát Lucifer az emberpárra?', ['Álmot', 'Éhséget', 'Vihart', 'Vakságot'], 'Lucifer álmot bocsát rájuk.');
+  mc('s3', 'Milyen lénynek érzi magát Ádám a világ erőihez képest?', ['Gyenge lénynek', 'Erős lénynek', 'Egyenrangúnak', 'Mindenhatónak'], 'Az ember gyenge lény a hatalmas erőkhöz képest.');
+  mc('s3', 'Mi következik a harmadik szín után?', ['Az álomszínek', 'A teremtés', 'A mennyei jelenet', 'Az utolsó ítélet'], 'A negyedik színnel az álomszínek elkezdődnek.');
+  tf('s3', 'Lucifer a harmadik színben álmot küld az emberpárra.', true, 'Ádám látni akarja a jövőt.');
+  tf('s3', 'Ádám úgy érzi, hogy az ember erősebb a világ erőinél.', false, 'Az embert gyenge lénynek látja.');
+
+  /* Negyedik szín */
+  mc('s4', 'Ki Ádám az egyiptomi színben?', ['Fáraó', 'Rabszolga', 'Miniszter', 'Hadvezér'], 'Ádám fiatal fáraó, trónon ülve.');
+  mc('s4', 'Ki Lucifer ebben a színben?', ['Miniszter', 'Fáraó', 'Rabszolga', 'Főpap'], 'Lucifer a miniszter.');
+  mc('s4', 'Ki Éva az egyiptomi színben?', ['Egy rabszolga felesége', 'A fáraó nővére', 'Egy papnő', 'Királynő'], 'Éva egy rabszolga felesége.');
+  mc('s4', 'Mit építenek a rabszolgák Ádámnak?', ['Sírt, azaz piramist', 'Palotát', 'Templomot', 'Várfalat'], 'A piramis a fáraó sírja.');
+  mc('s4', 'Mit remél Ádám a piramistól?', ['Hogy hírnevével túlszárnyalja a múló földi időt', 'Hogy megvédi a népet', 'Hogy meggazdagszik', 'Hogy az Úr megbocsát neki'], 'Hírnevével legyőzné a halandóságot.');
+  mc('s4', 'Melyik a negyedik szín tézise?', ['„Erősebb lett az ember, mint az Isten.”', '„Milliók egy miatt.”', '„Enyészszen az egyén, ha él a faj.”', '„Legyünk tudók, mint Isten.”'], 'Ez Ádám önhitt kijelentése.');
+  mc('s4', 'Melyik a negyedik szín antitézise?', ['„Milliók egy miatt.”', '„Erősebb lett az ember, mint az Isten.”', '„Enyészszen az egyén, ha él a faj.”', '„Legyünk tudók, mint Isten.”'], 'A piramist elpusztítja az idő, a rabszolgák szenvednek.');
+  mc('s4', 'Mit érez Ádám a lelkében önhittsége ellenére?', ['Mondhatatlan űrt', 'Teljes elégedettséget', 'Haragot', 'Félelmet a rabszolgáktól'], 'A piramis sem képes betölteni a lelket.');
+  mc('s4', 'Mit tár fel Lucifer a jövőből?', ['Évezredek múlva por fedi a piramist, hírével és nevével együtt', 'Hogy a piramis örökké fennmarad', 'Hogy a nép fellázad', 'Hogy Éva meghal'], 'A piramis sem biztosít halhatatlanságot.');
+  mc('s4', 'Mit tesz Ádám a szín végén?', ['Lemond zsarnoki hatalmáról, felszabadítja a népet', 'Új piramist építtet', 'Elűzi Lucifert', 'Megöli a rabszolgát'], 'Megszületik benne a szabadságeszme.');
+  mc('s4', 'Mi a negyedik szín szintézise?', ['„Enyészszen az egyén, ha él a faj.” (demokrácia)', 'A kereszténység', 'A nihilizmus', 'A fáraó győzelme'], 'Ez vezet tovább a demokrácia (Athén) felé.');
+  mc('s4', 'Mi történik a „Milliók egy miatt” szavakat mondó rabszolgával?', ['Meghal', 'Szabadon engedik', 'Fáraó lesz', 'Elmenekül'], 'A rabszolga meghal.');
+  tf('s4', 'A fáraó a trón magasából meghallja a nép fájdalmas sikolyát.', false, 'A trón magasából nem hallja.');
+  tf('s4', 'Éva sem képes betölteni Ádám lelkének űrjét.', true, 'Nem szellemi társ, így Ádám méltó társ nélkül marad.');
+
+  /* Ötödik szín */
+  mc('s5', 'Ki Ádám az athéni színben?', ['Miltiádész, hadvezér', 'Szókratész', 'Periklész', 'Kleon'], 'Ádám Miltiádész.');
+  mc('s5', 'Ki Miltiádész fia?', ['Kimon', 'Kleon', 'Szolón', 'Themisztoklész'], 'A füzet szerint Kimon.');
+  mc('s5', 'Mit jelent a demagógia?', ['Népámító, féktelenül izgató, lázító beszédet', 'Hazafias beszédet', 'Bölcs tanácsadást', 'Törvényalkotást'], 'Részigazságokra, irreális elképzelésekre épül.');
+  mc('s5', 'Mire hat a demagóg kommunikáció?', ['Az érzelmekre és az előítéletekre', 'A józan érvelésre', 'A törvényekre', 'A hadseregre'], 'Érzelmekre és előítéletekre épít.');
+  mc('s5', 'Mit nem bír elviselni a demagógok által félrevezetett tömeg?', ['Hogy valaki különb legyen nála', 'Az adókat', 'A háborút', 'A csendet'], 'Ezért fordul Miltiádész ellen.');
+  mc('s5', 'Mi lesz Miltiádész sorsa?', ['A nép halálra ítéli', 'A nép királlyá választja', 'Száműzik Egyiptomba', 'Megkegyelmeznek neki'], 'Hazája legnagyobb fiát, szabadsága védelmezőjét ítéli halálra.');
+  mc('s5', 'Mit tesz Éva egy pillanatra?', ['Megkérdőjelezi férje tisztességét', 'Elhagyja férjét', 'Lucifert követi', 'Elmenekül Athénből'], 'Végül mellette áll, és megátkozza a megvezetett népet.');
+  mc('s5', 'Melyik az athéni szín tézise?', ['Szabadság, demokrácia', 'Erősebb lett az ember, mint az Isten', 'Hedonizmus', 'Hit'], 'A szín a demokrácia csődjét mutatja.');
+  mc('s5', 'Melyik az athéni szín antitézise?', ['A nép manipulálható, nem érett a szabadságra', 'Milliók egy miatt', 'Az embereknek hiányzik a hit', 'Enyészszen az egyén'], 'A demagógok könnyen félrevezetik a népet.');
+  mc('s5', 'Mi az athéni szín szintézise?', ['Ádám lemond az eszmékről, csak magának akar élni, az élvezeteknek', 'Ádám a kereszténységet választja', 'Ádám a hatalmat választja', 'Ádám visszatér a Paradicsomba'], 'Új hit: hedonizmus, nihilizmus.');
+  mc('s5', 'Hogyan szabad az egyes ember a demagógiától uralt Athénban?', ['Formailag szabad, lelkileg mégsem', 'Teljesen szabad', 'Teljesen rabszolga', 'Csak a nemesek szabadok'], 'Gyáva és jellemtelen demagógok irányítják.');
+  tf('s5', 'Miltiádész hazájáért harcol.', true, 'A hadvezér harcol hazájáért.');
+  tf('s5', 'A demagógok által félrevezetett tömeg örömmel elfogadja, hogy valaki különb nála.', false, 'Nem bírja elviselni.');
+  tf('s5', 'Az athéni színben férfi és nő egyenrangú társak.', true, 'A füzet szerint ebben a színben egyenrangú társak.');
+
+  /* Hatodik szín */
+  mc('s6', 'Ki Ádám a római színben?', ['Sergiolus', 'Milo', 'Júlia', 'Péter'], 'Ádám Sergiolus.');
+  mc('s6', 'Ki Lucifer a római színben?', ['Milo', 'Sergiolus', 'Júlia', 'Péter'], 'Lucifer Milo.');
+  mc('s6', 'Ki Éva a római színben?', ['Júlia', 'Milo', 'Sergiolus', 'Kimon'], 'Éva Júlia.');
+  mc('s6', 'Mit mutat be a római szín?', ['A dekadens korok jellemzőit', 'A hit diadalát', 'A szabadság győzelmét', 'Az ókori tudományt'], 'A római szín a dekadencia színe.');
+  mc('s6', 'Mi a dekadencia?', ['Átmeneti korokra jellemző tünet: a régi értékrend széthullott, új hit még nincs', 'Új értékrend születése', 'A tudomány fellendülése', 'Egy háború utáni újjáépítés'], 'Túlérett civilizációk (pl. a hanyatló Róma) jellemzője is.');
+  mc('s6', 'Mit hirdet meg Ádám életcélként Rómában?', ['A hedonizmust és a nihilizmust', 'A szabadságot', 'A hitet', 'A hírnevet'], 'Nemes eszme nélküli létet.');
+  mc('s6', 'Mit jelent a nihilizmus?', ['Semmilyen eszmében nem hisz', 'Az élvezetek hajszolása', 'Az eszmék imádata', 'A tudomány hite'], 'A nihilista semmilyen eszmébe nem hisz.');
+  mc('s6', 'Mit jelent a hedonizmus?', ['Az élvezetek hajszolása', 'Semmilyen eszmében nem hisz', 'Önmegtartóztató élet', 'A tudás szeretete'], 'A hedonista az élvezeteket hajszolja.');
+  mc('s6', 'Ki Éva Ádám számára a római színben?', ['Szeretője, a kéj puszta tárgya', 'Felesége', 'Lánya', 'Tanítója'], 'Akire fogadni lehet egy ló ellenében.');
+  mc('s6', 'Mire emlékezteti Éva Ádámot?', ['A paradicsomi ártatlanságra', 'A fáraói hatalomra', 'Athénra', 'Lucifer ígéretére'], 'Így ébreszti fel benne a morális tudatot.');
+  mc('s6', 'Mi a római szín tézise?', ['Nihilizmus', 'Kereszténység', 'Demokrácia', 'Szabadság'], 'A szín tézise a nihilizmus.');
+  mc('s6', 'Mi a római szín antitézise?', ['Az embereknek hiányzik a hit, a lelki táplálék', 'Milliók egy miatt', 'A nép manipulálható', 'Enyészszen az egyén, ha él a faj'], 'Az embernek lelki táplálékra is szüksége van.');
+  mc('s6', 'Mi a római szín szintézise?', ['Kereszténység', 'Hedonizmus', 'Szabadság', 'Hírnév'], 'Ádám kiútként elfogadja.');
+  mc('s6', 'Ki hirdeti a kereszténység értékrendjét a füzet szerint?', ['Péter apostol', 'Pál apostol', 'János apostol', 'Mózes'], 'Péter apostol hirdeti a szín végén.');
+  tf('s6', 'A római szín egy életforma csődjét ábrázolja.', true, 'Nem egy eszme, hanem egy életforma csődjét mutatja.');
+  tf('s6', 'Ádám a szín végén elfogadja a kereszténységet kiútként.', true, 'A szintézis a kereszténység.');
+})();
+
+var MATCH = [
+  { id: 'm1', t: 'Ki kicsoda a színekben?', p: [
+    ['Ádám Egyiptomban', 'Fáraó'], ['Lucifer Egyiptomban', 'Miniszter'], ['Éva Egyiptomban', 'Rabszolga felesége'],
+    ['Ádám Athénban', 'Miltiádész'], ['Ádám Rómában', 'Sergiolus'], ['Lucifer Rómában', 'Milo'], ['Éva Rómában', 'Júlia'] ] },
+  { id: 'm2', t: 'Tézis és antitézis', p: [
+    ['Egyiptom – tézis', '„Erősebb lett az ember, mint az Isten”'],
+    ['Egyiptom – antitézis', '„Milliók egy miatt”'],
+    ['Athén – tézis', 'Szabadság, demokrácia'],
+    ['Athén – antitézis', 'A nép manipulálható, nem érett a szabadságra'],
+    ['Róma – tézis', 'Nihilizmus'],
+    ['Róma – antitézis', 'Az embereknek hiányzik a hit, a lelki táplálék'] ] },
+  { id: 'm3', t: 'Ki mondja, mit mond?', p: [
+    ['„Legyünk tudók, mint Isten”', 'Ádám (2. szín)'],
+    ['„Milliók egy miatt”', 'Rabszolga (4. szín)'],
+    ['„Erősebb lett az ember, mint az Isten”', 'Ádám mint fáraó'],
+    ['„Be van fejezve a nagy mű”', 'Az Úr'],
+    ['„Enyészszen az egyén, ha él a faj”', 'Az egyiptomi szín szintézise'],
+    ['A tagadás szelleme', 'Lucifer'] ] },
+  { id: 'm4', t: 'Fogalmak', p: [
+    ['Dekadencia', 'A régi értékrend széthull, új hit még nincs'],
+    ['Demagógia', 'Népámító, lázító beszéd'],
+    ['Hedonizmus', 'Az élvezetek hajszolása'],
+    ['Nihilizmus', 'Semmilyen eszmében nem hisz'],
+    ['Allegória', 'Képes, jelképes alak'],
+    ['Determinizmus', 'A világ előre meghatározott törvények szerint működik'] ] },
+  { id: 'm5', t: 'Mű, szerző, szereplő', p: [
+    ['Goethe', 'Faust'], ['Byron', 'Káin'], ['Madách', 'Az ember tragédiája'],
+    ['Arany János', 'Javításaival adták ki a művet'],
+    ['Péter apostol', 'A kereszténység értékrendjét hirdeti'],
+    ['Miltiádész fia', 'Kimon'] ] }
+];
+
+var ORD = [
+  { id: 'o1', t: 'A színek sorrendje', items: ['Első szín: a mennyország (Lucifer lázadása)', 'Második szín: a Paradicsom (bűnbeesés)', 'Harmadik szín: az önálló élet kezdete', 'Negyedik szín: Egyiptom', 'Ötödik szín: Athén', 'Hatodik szín: Róma'] },
+  { id: 'o2', t: 'Ádám útja az egyiptomi színben', items: ['Rabszolgák sírt (piramist) építenek Ádámnak', 'Ádám önhitten kijelenti: erősebb lett az ember, mint az Isten', 'A rabszolga „Milliók egy miatt” szavakkal meghal', 'Ádám lemond zsarnoki hatalmáról', 'Ádámban megszületik a szabadságeszme'] },
+  { id: 'o3', t: 'Ádám útja a szintézisek mentén', items: ['Egyiptom: a faj felé fordul (demokrácia)', 'Athén: a demokrácia csődje, hedonizmus és nihilizmus felé fordul', 'Róma: a nihilizmus csődje', 'A kereszténység elfogadása'] },
+  { id: 'o4', t: 'A mű története', items: ['A mű megírása kezdődik', 'Első kiadás Arany János javításaival', 'Első színpadi előadás'], years: [1859, 1862, 1883] }
+];
+
+var CLOZE = [
+  ['Madách Imre fő műve Az ember ___.', 'tragédiája'],
+  ['A mű műfaja: ___ költemény.', 'drámai'],
+  ['A főhősök képletes, ___ alakok.', 'allegorikus'],
+  ['Goethe műve, a tragédia egyik előzménye: ___.', 'Faust'],
+  ['Byron műve, amely szintén előzmény: ___.', 'Káin'],
+  ['A művet ___ János javításaival adták ki először.', 'Arany'],
+  ['A Lucifer név jelentése: ___.', 'fényhozó'],
+  ['Lucifer: a ___ szelleme.', 'tagadás'],
+  ['Az Úr az Édenben lévő megtiltott fát, a tudás és a ___ fáját engedi át Lucifernek.', 'halhatatlanság'],
+  ['Ádám a második színben kimondja: „Legyünk tudók, mint ___.”', 'Isten'],
+  ['Lucifer ellenfele az Éva által érzett ___.', 'szerelem'],
+  ['A negyedik színben Ádám ___.', 'fáraó'],
+  ['A fáraó sírja a ___.', 'piramis'],
+  ['Ádám önhitten kijelenti: „___ lett az ember, mint az Isten.”', 'Erősebb'],
+  ['Az athéni színben Ádám ___, a hadvezér.', 'Miltiádész'],
+  ['A ___ jelentése: népámító, féktelenül izgató, lázító.', 'demagógia'],
+  ['Az athéni színben Ádám lemond az eszmékről, és a ___ és a nihilizmus felé fordul.', 'hedonizmus'],
+  ['A római színben Ádám neve ___.', 'Sergiolus'],
+  ['A ___ az átmeneti korokra jellemző tünet: a régi értékrend széthullott, új hit még nincs.', 'dekadencia'],
+  ['A római szín szintézise a ___.', 'kereszténység'],
+  ['Az Úr szavai: „Be van fejezve a nagy ___, igen.”', 'mű']
+];
+
+var ESSAYS = [
+  { id: 'e1', t: 'Mutasd be Madách Imrét és Az ember tragédiája műfaját!', topic: 'bev', pts: [
+    'Madách a magyar irodalom és drámaköltészet kiemelkedő alakja; fő műve 1859–60-ban született',
+    'Drámai költemény; típusában romantikus, kevert, lirizált',
+    'Eredetileg nem színpadi előadásra szánt mű, gondolati tartalma miatt olvasásra alkalmas',
+    'A drámai cselekmény háttérbe kerül, a főhősök allegorikus alakok',
+    'Előzmények: Goethe: Faust, Byron: Káin',
+    '+ Tizenöt színből áll' ] },
+  { id: 'e2', t: 'Milyen nagy kérdéseket vet fel Madách a művében?', topic: 'bev', pts: [
+    'Van-e célja az emberi életnek?',
+    'Hogyan alakul a férfi és a nő viszonya a történelem során?',
+    'Van-e fejlődés és haladás a történelemben?',
+    'Mi az egyén és a tömeg viszonya?',
+    'Szabad akarat vagy determinizmus szerint működik a világ?',
+    'Létfilozófiai kérdések' ] },
+  { id: 'e3', t: 'Mutasd be az első színt és Lucifer lázadását!', topic: 's1', pts: [
+    'Szereplők: az Úr, az angyalok kara, a főangyalok, Lucifer',
+    'A teremtés után az angyalok az Istent dicsérik, az Úr kissé mesterember-önelégültséggel tekint művére',
+    'Gábor, Mihály és Ráfael főangyal szerepe',
+    'Lucifer (fényhozó) a tagadás szelleme: nem dicsér, kétségbe vonja a teremtés értelmét',
+    'Részt követel a világból; az Úr elűzi, de átengedi a tudás és halhatatlanság fáját',
+    'Lucifer célja az Úr világának megdöntése' ] },
+  { id: 'e4', t: 'Hogyan épül fel a második szín, és hogyan nyeri meg Lucifer az emberpárt?', topic: 's2', pts: [
+    'A bibliai Genezisre, a bűnbeesésre épül',
+    'Éva kérdése: a kételkedés képessége már benne van az emberben',
+    'Lucifer ellenfele az Éva által érzett szerelem',
+    'Évát dicsérettel, Ádámot hiúságára építve akarja megnyerni',
+    'Ígéret: gondolkodás, önállóság, halhatatlanság',
+    'Ádám: „Legyünk tudók, mint Isten”; a hit helyét a kételkedés veszi át' ] },
+  { id: 'e5', t: 'Mi a harmadik szín jelentősége, és hogyan vezet az álomszínekhez?', topic: 's3', pts: [
+    'Elkezdődik az emberpár önálló élete',
+    'Ádám szembesül a világ hatalmas erőivel; az ember gyenge lény',
+    'Ádám szeretné látni a jövőt',
+    'Lucifer álmot bocsát rájuk',
+    '+ Innen kezdve Ádám álomban látja a történelmi színeket' ] },
+  { id: 'e6', t: 'Mutasd be az egyiptomi színt tézis–antitézis–szintézis szerint!', topic: 's4', pts: [
+    'Ádám fáraó, Lucifer miniszter, Éva rabszolga felesége; rabszolgák építik a piramist',
+    'Tézis: „Erősebb lett az ember, mint az Isten”; a hírnevével legyőzné a halandóságot',
+    'Mondhatatlan űr Ádám lelkében; Lucifer: évezredek múlva por fedi a piramist',
+    'Antitézis: „Milliók egy miatt”, a rabszolga meghal; a trón magasából nem hallja a nép sikolyát',
+    'Ádám lemond zsarnoki hatalmáról, megszületik a szabadságeszme',
+    'Szintézis: „Enyészszen az egyén, ha él a faj” (demokrácia)',
+    'Éva sem tölti be az űrt: nem szellemi társ' ] },
+  { id: 'e7', t: 'Mutasd be az athéni szín főbb gondolatait!', topic: 's5', pts: [
+    'Ádám Miltiádész hadvezér, hazájáért harcol; fia Kimon',
+    'A demagógia fogalma: népámító, féktelenül izgató, lázító',
+    'A tömeg nem bírja elviselni, hogy valaki különb legyen nála; halálra ítéli Miltiádészt',
+    'Éva egy pillanatra kételkedik, végül kitart férje mellett',
+    'Tézis: szabadság, demokrácia; antitézis: a nép manipulálható',
+    'Szintézis: Ádám lemond az eszmékről, új hit: hedonizmus, nihilizmus' ] },
+  { id: 'e8', t: 'Mutasd be a római színt, és magyarázd el a dekadencia fogalmát!', topic: 's6', pts: [
+    'Ádám Sergiolus, Lucifer Milo, Éva Júlia',
+    'A dekadencia átmeneti korok tünete: a régi értékrend széthullott, új hit még nincs',
+    'A római szín egy életforma csődjét ábrázolja',
+    'Ádám a hedonizmust és a nihilizmust hirdeti; Éva a kéj puszta tárgya',
+    'Éva a paradicsomi ártatlanságra emlékezteti Ádámot, felébred a morális tudat',
+    'Hit utáni nosztalgia; szintézis: kereszténység (Péter apostol)' ] },
+  { id: 'e9', t: 'Hogyan változik Ádám világlátása Egyiptomtól Rómáig?', topic: 's6', pts: [
+    'Egyiptom: az ember erősebb az Istennél, majd a rabszolgák szenvedése, szabadságeszme',
+    'Athén: a demokrácia csődje, a nép manipulálható',
+    'Ádám lemond az eszmékről, csak magának akar élni',
+    'Róma: hedonizmus és nihilizmus, ennek csődje',
+    'Kiút: a kereszténység' ] }
+];
+
+/* ========= ALKALMAZÁS ========= */
+var M = window.META || {}; var KEY = (M.key || 'gyakorlo') + '-v1';
+var S = { read: {}, known: {}, stats: {}, wrong: {}, essay: {}, pts: {}, tests: [] };
+try { var _j = JSON.parse(localStorage.getItem(KEY) || '{}'); for (var _k in _j) S[_k] = _j[_k]; } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+var $ = function (s, r) { return (r || document).querySelector(s); };
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+function plain(s) { return String(s).replace(/<[^>]+>/g, ''); }
+function pct(a, b) { return b ? Math.round(a / b * 100) : 0; }
+
+var TOP = {};
+TOPICS.forEach(function (t, i) { t.n = i + 1; TOP[t.id] = t; });
+var GLOS = GL.map(function (g, i) { return { id: 'g' + i, t: g[0], term: g[1], def: g[2] }; });
+var GMAP = {}; GLOS.forEach(function (g) { GMAP[g.id] = g; });
+var TLS = TL.map(function (e, i) { return { id: 't' + i, y: e[0], x: e[1], t: e[2], q: e[3], d: e[4] }; }).sort(function (a, b) { return a.y - b.y; });
+var YQ = TLS.filter(function (e) { return e.q; }).map(function (e) {
+  return { id: 'ty-' + e.id, t: e.t, k: 'y', q: 'Melyik évben történt: ' + e.x + '?', a: e.y, exp: e.y + ': ' + e.x + '.' };
+});
+var QMAP = {}; QB.concat(YQ).forEach(function (q) { QMAP[q.id] = q; });
+
+var ROUTES = [['kezdolap', 'Kezdőlap'], ['tananyag', 'Tananyag'], ['idovonal', 'Idővonal'], ['kartyak', 'Kártyák'], ['kviz', 'Kvíz'], ['jatekok', 'Játékok'], ['kifejtos', 'Kifejtős'], ['dolgozat', 'Dolgozat'], ['haladas', 'Haladás']];
+var app = $('#app'), tabsEl = $('#tabs'), timer = null;
+
+var UI = {
+  topic: TOPICS[0].id, q: '',
+  tl: { f: 'all', hideY: false, hideT: false, rev: {} },
+  cards: { topic: 'all', dir: 'term', only: false, shuf: false, deck: null, i: 0, flip: false },
+  quiz: { ph: 'setup', sel: {}, type: 'mix', n: 10, wrongOnly: false },
+  g: { tab: 'ord', ord: null, mat: null, clz: null },
+  essay: { open: null, show: {} },
+  test: { ph: 'intro', confirm: false }
+};
+
+/* ---------- közös ---------- */
+function topicChips(attr, selFn, withAll, extra) {
+  var h = '<div class="chips">';
+  if (withAll) h += '<button type="button" class="chip" data-a="' + attr + '" data-v="all" aria-pressed="' + selFn('all') + '">Mind' + (extra ? ' <span class="n">' + extra('all') + '</span>' : '') + '</button>';
+  TOPICS.forEach(function (t) {
+    h += '<button type="button" class="chip" data-a="' + attr + '" data-v="' + t.id + '" aria-pressed="' + selFn(t.id) + '">' + t.n + '. ' + esc(t.t) + (extra ? ' <span class="n">' + extra(t.id) + '</span>' : '') + '</button>';
+  });
+  return h + '</div>';
+}
+function seg(attr, opts, cur) {
+  return '<div class="seg" role="group">' + opts.map(function (o) { return '<button type="button" data-a="' + attr + '" data-v="' + o[0] + '" aria-pressed="' + (String(cur) === String(o[0])) + '">' + o[1] + '</button>'; }).join('') + '</div>';
+}
+function tot() { var a = 0, c = 0; for (var k in S.stats) { a += S.stats[k].a; c += S.stats[k].c; } return { a: a, c: c }; }
+function record(q, ok) {
+  var s = S.stats[q.t] || (S.stats[q.t] = { a: 0, c: 0 });
+  s.a++; if (ok) s.c++;
+  if (ok) delete S.wrong[q.id]; else S.wrong[q.id] = 1;
+}
+function tagOf(id) { return '<span class="tag">' + TOP[id].n + '. ' + esc(TOP[id].t) + '</span>'; }
+function liHTML(it) {
+  if (typeof it === 'string') {
+    if (it.indexOf('+ ') === 0) return '<li class="x">' + it.slice(2).replace(/<\/?i>/g, '') + '<span class="tag x">kieg.</span></li>';
+    return '<li>' + it.replace(/ \+ <i>(.*?)<\/i>/, ' <i class="x">$1</i><span class="tag x">kieg.</span>') + '</li>';
+  }
+  return '<li>' + it.s + '<ul>' + it.l.map(liHTML).join('') + '</ul></li>';
+}
+
+/* ---------- kezdőlap ---------- */
+function suggest() {
+  var best = null, bv = 2;
+  TOPICS.forEach(function (t) { var s = S.stats[t.id]; if (s && s.a >= 3) { var v = s.c / s.a; if (v < bv) { bv = v; best = t; } } });
+  if (best && bv < 0.8) return { txt: 'Leggyengébb fejezeted: ' + best.n + '. ' + best.t + ' (' + Math.round(bv * 100) + '%). Gyakoroljuk át!', btn: 'Kvíz ebből a fejezetből', act: 'quizTopic', arg: best.id };
+  var un = TOPICS.filter(function (t) { return !S.read[t.id]; })[0];
+  if (un) return { txt: 'Következő olvasatlan fejezet: ' + un.n + '. ' + un.t, btn: 'Fejezet megnyitása', act: 'openTopic', arg: un.id };
+  return { txt: 'Minden fejezetet elolvastál. Jöhet a próbadolgozat!', btn: 'Dolgozat indítása', act: 'go', arg: 'dolgozat' };
+}
+function vHome() {
+  var kn = GLOS.filter(function (g) { return S.known[g.id]; }).length, ts = tot(), sg = suggest();
+  var h = '<section class="hero stack"><h1>' + esc(M.hero || M.title || 'Gyakorló') + '</h1><p class="lead">' + esc(M.lead || '') + '</p></section>';
+  h += '<div class="box"><span class="lbl">Javasolt következő lépés</span><p style="margin:6px 0 12px"><b>' + esc(sg.txt) + '</b></p><div class="row"><button class="btn pri" data-a="' + sg.act + '" data-v="' + sg.arg + '">' + sg.btn + '</button><span class="note">' + kn + '/' + GLOS.length + ' kártya ismert · ' + (ts.a ? pct(ts.c, ts.a) + '% kvízpontosság' : 'még nem kvíztél') + '</span></div></div>';
+  var tiles = [
+    ['tananyag', 'Tananyag', TOPICS.length + ' fejezet, keresővel'],
+    ['idovonal', 'Idővonal', 'Évszámok, takarható szöveggel'],
+    ['kartyak', 'Kártyák', GLOS.length + ' fogalom, „tudtam / még nem” jelöléssel'],
+    ['kviz', 'Kvíz', (QB.length + YQ.length) + ' kérdés, azonnali magyarázattal'],
+    ['jatekok', 'Játékok', 'Időrend, párosítás, hiányzó szavak'],
+    ['kifejtos', 'Kifejtős', ESSAYS.length + ' feladat kulcspont-ellenőrzéssel'],
+    ['dolgozat', 'Dolgozat', '20 kérdés, 20 perc, érdemjegy'],
+    ['haladas', 'Haladás', 'Fejezetenkénti eredmény, hibafüzet']
+  ];
+  h += '<div class="tiles">' + tiles.map(function (t) { return '<a class="tile" href="#' + t[0] + '"><b>' + t[1] + '</b><span>' + t[2] + '</span></a>'; }).join('') + '</div>';
+  h += '<div class="box"><h2>Így tanulj</h2><ol class="steps"><li>Olvasd el a fejezet vázlatát a <b>Tananyag</b> részben.</li><li>Fedd le a szöveget az <b>Idővonalon</b>, és próbáld felidézni az eseményeket.</li><li>Gyakorold a fogalmakat <b>kártyákkal</b>. Ami nem megy, azt jelöld „még nem”-nek.</li><li>Oldj meg egy <b>kvízt</b>, és olvasd el a magyarázatokat.</li><li>Próbáld ki a <b>játékokat</b>, majd írj <b>kifejtős</b> választ saját szavaiddal.</li><li>A végén jöhet a <b>dolgozat</b>. Ismételd a <b>hibafüzet</b> kérdéseit.</li></ol></div>';
+  h += '<div class="stack"><h2>Fejezetek</h2><div class="tlist">' + TOPICS.map(function (t) {
+    var tg = GLOS.filter(function (g) { return g.t === t.id; }), k = tg.filter(function (g) { return S.known[g.id]; }).length;
+    return '<button class="trow" data-a="openTopic" data-v="' + t.id + '"><span class="num">' + t.n + '</span><span><b>' + esc(t.t) + '</b><br><span class="note">' + t.y + (S.read[t.id] ? ' · elolvasva' : '') + '</span></span><span class="pg"><span class="bar"><i style="width:' + pct(k, tg.length) + '%"></i></span></span></button>';
+  }).join('') + '</div></div>';
+  h += '<p class="foot">Az eredményeid ezen az eszközön, ebben a böngészőben tárolódnak. Más eszközön újra kell kezdeni.</p>';
+  return h;
+}
+
+/* ---------- tananyag ---------- */
+function figPyr() {
+  var L = ['Arisztokrácia', 'Birtokos nemesség', 'Dzsentri', 'Gazdagparasztság', 'Középparasztság', 'Szegényparasztság', 'Agrárproletárok', 'Uradalmi cselédség'];
+  var R = [['Nagypolgárság', 1, 3], ['Középpolgárság', 3, 5], ['Kispolgárság', 5, 6], ['Alkalmazott értelmiség', 6, 8], ['Munkásság', 8, 9]];
+  var h = '<div class="sec"><h3>Dualizmus kori társadalmi csoportok (piramis)</h3><div class="pyr-wrap"><div class="pyr" role="img" aria-label="Társadalmi piramis">';
+  L.forEach(function (x, i) { h += '<div class="l" style="grid-column:1;grid-row:' + (i + 1) + '">' + x + '</div>'; });
+  R.forEach(function (r) { h += '<div class="r" style="grid-column:2;grid-row:' + r[1] + '/' + r[2] + '">' + r[0] + '</div>'; });
+  return h + '</div><div class="pyr-cap"><span>Földbirtokos–paraszti oldal</span><span>Polgári oldal</span></div></div></div>';
+}
+function figMon() {
+  return '<div class="sec"><h3>Az Osztrák–Magyar Monarchia szerkezete</h3><div class="mon">' +
+    '<div class="a"><h4>Ausztria</h4><ul><li>császár</li><li>birodalmi gyűlés</li><li>osztrák kormány</li></ul></div>' +
+    '<div class="c"><h4>Közös ügyek</h4><ul><li>közös uralkodó</li><li>külügy, hadügy, pénzügy</li><li>közös hadsereg</li><li>delegációk (nincs közös parlament)</li></ul></div>' +
+    '<div class="h"><h4>Magyarország</h4><ul><li>király</li><li>országgyűlés</li><li>magyar kormány</li><li>belügy, gazdaság, oktatás, közlekedés</li></ul></div></div></div>';
+}
+function specialSec(k) {
+  if (k === 'pm') return '<div class="chain">' + PMS.map(function (p) { return '<div><span class="yr">' + p[1] + '</span><span><b>' + p[0] + '</b>' + (p[2] ? '<br><span class="note">' + p[2] + '</span>' : '') + '</span></div>'; }).join('') + '</div>';
+  if (k === 'pop') return '<div class="chain"><div><span class="yr">1850</span><span><b>13 millió</b></span></div><div><span class="yr">1869</span><span><b>15,4 millió</b></span></div><div><span class="yr">1910</span><span><b>18,3 millió</b></span></div></div>';
+  if (k === 'sporttl') return '<div class="chain">' + [[1867, 'Kiegyezés, a sport fejlődése'], [1875, 'Magyar Atlétikai Club'], [1885, 'Magyarországi Tornaegyletek Szövetsége'], [1896, 'Első újkori olimpia'], [1901, 'Magyar Labdarúgó Szövetség']].map(function (p) { return '<div><span class="yr">' + p[0] + '</span><span>' + p[1] + '</span></div>'; }).join('') + '</div>';
+  return '';
+}
+function topicBody(id) {
+  var t = TOP[id], N = NOTES[id], i = TOPICS.indexOf(t);
+  var h = '<div class="box"><span class="lbl">' + t.n + '. fejezet · ' + t.y + '</span><h2 style="margin-top:4px">' + esc(t.t) + '</h2><p class="lead" style="margin-top:6px">' + esc(t.b) + '</p></div>';
+  if (N.fig === 'mon') h += figMon();
+  h += '<div class="notes">' + N.secs.map(function (s) {
+    return '<section class="sec"><h3>' + s.h + '</h3>' + (s.k ? specialSec(s.k) : '<ul class="nl">' + s.l.map(liHTML).join('') + '</ul>') + '</section>';
+  }).join('') + '</div>';
+  if (N.fig === 'pyr') h += figPyr();
+  var ev = TLS.filter(function (e) { return e.t === id; });
+  if (ev.length) h += '<section class="sec"><h3>Évszámok</h3><div class="chain">' + ev.map(function (e) { return '<div><span class="yr">' + e.y + '</span><span>' + esc(e.x) + '</span></div>'; }).join('') + '</div></section>';
+  var gl = GLOS.filter(function (g) { return g.t === id; });
+  if (gl.length) h += '<section class="sec"><h3>Fogalmak</h3><dl class="gl">' + gl.map(function (g) { return '<div><dt>' + esc(g.term) + '</dt><dd>' + esc(g.def) + '</dd></div>'; }).join('') + '</dl></section>';
+  h += '<div class="box"><div class="row"><button class="btn ' + (S.read[id] ? '' : 'pri') + '" data-a="read">' + (S.read[id] ? '✓ Elolvastam' : 'Megjelölöm elolvasottnak') + '</button><button class="btn" data-a="cardsTopic" data-v="' + id + '">Kártyák</button><button class="btn" data-a="quizTopic" data-v="' + id + '">Kvíz</button></div></div>';
+  h += '<div class="row"><button class="btn sm" data-a="topic" data-v="' + (i > 0 ? TOPICS[i - 1].id : '') + '"' + (i > 0 ? '' : ' disabled') + '>‹ Előző fejezet</button><span class="sp"></span><button class="btn sm" data-a="topic" data-v="' + (i < TOPICS.length - 1 ? TOPICS[i + 1].id : '') + '"' + (i < TOPICS.length - 1 ? '' : ' disabled') + '>Következő fejezet ›</button></div>';
+  return h;
+}
+function vTopics() {
+  var h = '<div class="stack"><h1>Tananyag</h1><p class="lead">A füzetvázlataid fejezetenként. A halványabb, dőlt sorok a vázlaton kívüli kiegészítések.</p></div>';
+  h += '<input id="q" type="search" placeholder="Keresés a fogalmak és a vázlat között…" value="' + esc(UI.q) + '" aria-label="Keresés">';
+  h += '<div id="sres" class="stack" hidden></div><div id="tbody" class="stack">';
+  h += topicChips('topic', function (id) { return UI.topic === id; }, false) + topicBody(UI.topic) + '</div>';
+  return h;
+}
+function searchHTML(q) {
+  var nq = norm(q), out = [];
+  function hl(text) {
+    var i = norm(text).indexOf(nq);
+    if (i < 0) return esc(text);
+    return esc(text.slice(0, i)) + '<mark class="hl">' + esc(text.slice(i, i + q.length)) + '</mark>' + esc(text.slice(i + q.length));
+  }
+  GLOS.forEach(function (g) { if (norm(g.term + ' ' + g.def).indexOf(nq) >= 0) out.push({ t: g.t, h: '<b>' + hl(g.term) + '</b>: ' + hl(g.def) }); });
+  TOPICS.forEach(function (t) {
+    NOTES[t.id].secs.forEach(function (s) {
+      (function walk(arr) {
+        (arr || []).forEach(function (it) {
+          if (typeof it === 'string') { var p = plain(it); if (norm(p).indexOf(nq) >= 0) out.push({ t: t.id, h: hl(p) }); }
+          else { var p2 = plain(it.s); if (norm(p2).indexOf(nq) >= 0) out.push({ t: t.id, h: hl(p2) }); walk(it.l); }
+        });
+      })(s.l);
+    });
+  });
+  if (!out.length) return '<p class="note">Nincs találat.</p>';
+  return '<p class="note">' + out.length + ' találat' + (out.length > 30 ? ' (az első 30)' : '') + '</p>' + out.slice(0, 30).map(function (r) {
+    return '<button class="res-i" data-a="topic" data-v="' + r.t + '" data-clear="1">' + tagOf(r.t) + '<span>' + r.h + '</span></button>';
+  }).join('');
+}
+
+/* ---------- idővonal ---------- */
+function vTL() {
+  var T = UI.tl;
+  var h = '<div class="stack"><h1>Idővonal</h1><p class="lead">Fedd le az éveket vagy az eseményeket, és próbáld felidézni őket. Egy sorra kattintva felfedheted.</p></div>';
+  h += topicChips('tlf', function (id) { return T.f === id; }, true);
+  h += '<div class="row"><button class="chip" data-a="tlhy" aria-pressed="' + T.hideY + '">Évek takarva</button><button class="chip" data-a="tlht" aria-pressed="' + T.hideT + '">Események takarva</button><button class="chip" data-a="tlrs">Mindet visszatakar</button></div>';
+  h += '<div class="tl">' + TLS.filter(function (e) { return T.f === 'all' || e.t === T.f; }).map(function (e) {
+    var hid = (T.hideY || T.hideT) && !T.rev[e.id];
+    var y = hid && T.hideY ? '<span class="yr">????</span>' : '<span class="yr">' + e.y + '</span>';
+    var tx = hid && T.hideT ? '<span class="cv">Mi történt?</span>' : '<b>' + esc(e.x) + '</b>';
+    var d = (!hid || !T.hideT) && e.d ? '<span class="d">' + (e.d.indexOf('+ ') === 0 ? esc(e.d.slice(2)) + ' <span class="tag x">kieg.</span>' : esc(e.d)) + '</span>' : '';
+    return '<button class="tli' + (hid ? ' hid' : '') + '" data-a="tlrev" data-v="' + e.id + '"><span class="t">' + y + '</span><span class="t">' + tx + d + '<span>' + tagOf(e.t) + '</span></span></button>';
+  }).join('') + '</div>';
+  return h;
+}
+
+/* ---------- kártyák ---------- */
+function cdeck() {
+  var C = UI.cards;
+  if (!C.deck) {
+    var d = GLOS.filter(function (g) { return C.topic === 'all' || g.t === C.topic; });
+    if (C.only) d = d.filter(function (g) { return !S.known[g.id]; });
+    if (C.shuf) shuffle(d);
+    C.deck = d.map(function (g) { return g.id; }); C.i = 0; C.flip = false;
+  }
+  return C.deck;
+}
+function vCards() {
+  var C = UI.cards, deck = cdeck();
+  var h = '<div class="stack"><h1>Kártyák</h1><p class="lead">Kattints a kártyára a megfordításhoz. Jelöld, hogy tudtad-e.</p></div>';
+  h += '<div class="stack"><span class="lbl">Fejezet</span>' + topicChips('ct', function (id) { return C.topic === id; }, true, function (id) { return GLOS.filter(function (g) { return id === 'all' || g.t === id; }).length; }) + '</div>';
+  h += '<div class="row">' + seg('cdir', [['term', 'Fogalom elöl'], ['def', 'Meghatározás elöl']], C.dir) + '</div>';
+  h += '<div class="row"><button class="chip" data-a="conly" aria-pressed="' + C.only + '">Csak amit még nem tudok</button><button class="chip" data-a="cshuf" aria-pressed="' + C.shuf + '">Keverés</button></div>';
+  if (!deck.length) return h + '<div class="box"><h3>Nincs kártya ebben a szűrésben</h3><p class="note" style="margin:6px 0 12px">Vagy mindent tudsz belőle, vagy üres a fejezet.</p><button class="btn pri" data-a="call">Összes kártya mutatása</button></div>';
+  var g = GMAP[deck[C.i]], term = '<div class="big">' + esc(g.term) + '</div>', def = '<div class="med">' + esc(g.def) + '</div>';
+  var termFirst = C.dir === 'term';
+  var known = GLOS.filter(function (x) { return S.known[x.id]; }).length;
+  h += '<div class="stack"><div class="qh"><span><b>' + (C.i + 1) + ' / ' + deck.length + '</b></span><span>' + known + '/' + GLOS.length + ' fogalom ismert</span></div><div class="bar"><i style="width:' + pct(C.i + 1, deck.length) + '%"></i></div></div>';
+  h += '<div class="stage"><div class="card" id="card" role="button" tabindex="0" aria-label="Tanulókártya, megfordítás: Enter vagy szóköz"><div class="inner' + (C.flip ? ' is-flipped' : '') + '" id="inner">' +
+    '<div class="face front de"><span class="face-label">' + (termFirst ? 'Fogalom' : 'Meghatározás') + '</span>' + (termFirst ? term : def) + '<span>' + tagOf(g.t) + '</span></div>' +
+    '<div class="face back hu"><span class="face-label">' + (termFirst ? 'Meghatározás' : 'Fogalom') + '</span>' + (termFirst ? def : term) + '</div></div></div></div>';
+  h += '<div class="nav"><button type="button" data-a="cprev">‹ Előző</button><button type="button" class="pri" data-a="cflip">Megfordítás</button><button type="button" data-a="cnext">Következő ›</button></div>';
+  h += '<div class="rate"><button class="no" data-a="crate" data-v="0">Még nem tudom' + (S.known[g.id] === false ? ' ✓' : '') + '</button><button class="yes" data-a="crate" data-v="1">Tudtam' + (S.known[g.id] ? ' ✓' : '') + '</button></div>';
+  return h;
+}
+
+/* ---------- kvíz ---------- */
+function prep(q) {
+  if (q.k === 'mc') { var o = shuffle(q.opts.slice()); return Object.assign({}, q, { o: o, ai: o.indexOf(q.opts[0]) }); }
+  if (q.k === 'tf') return Object.assign({}, q, { o: ['Igaz', 'Hamis'], ai: q.val ? 0 : 1 });
+  return Object.assign({}, q);
+}
+function corr(q) { return q.k === 'y' ? String(q.a) : q.o[q.ai]; }
+function pool(type, sel, wrongOnly) {
+  var arr = QB.slice();
+  if (type === 'mc') arr = arr.filter(function (q) { return q.k === 'mc'; });
+  else if (type === 'tf') arr = arr.filter(function (q) { return q.k === 'tf'; });
+  else if (type === 'y') arr = arr.filter(function (q) { return q.k === 'y'; }).concat(YQ);
+  var keys = Object.keys(sel);
+  if (keys.length) arr = arr.filter(function (q) { return sel[q.t]; });
+  if (wrongOnly) arr = arr.concat(type === 'mix' ? YQ.filter(function (q) { return S.wrong[q.id]; }) : []).filter(function (q) { return S.wrong[q.id]; });
+  return arr;
+}
+function resultsHTML(res) {
+  var ok = res.filter(function (r) { return r.ok; }).length, bt = {};
+  res.forEach(function (r) { var b = bt[r.q.t] || (bt[r.q.t] = { a: 0, c: 0 }); b.a++; if (r.ok) b.c++; });
+  var miss = res.filter(function (r) { return !r.ok; });
+  var h = '<div class="box stack"><span class="lbl">Eredmény</span><div class="score">' + ok + ' / ' + res.length + '</div><div class="bar"><i style="width:' + pct(ok, res.length) + '%"></i></div><p>' + pct(ok, res.length) + '%</p></div>';
+  h += '<div class="box"><h3>Fejezetenként</h3><div class="tbl"><div class="hd"><span>Fejezet</span><span>Pontosság</span><span>Jó</span></div>' + Object.keys(bt).map(function (k) {
+    return '<div><span>' + TOP[k].n + '. ' + esc(TOP[k].t) + '</span><span class="bar"><i style="width:' + pct(bt[k].c, bt[k].a) + '%"></i></span><span>' + bt[k].c + '/' + bt[k].a + '</span></div>';
+  }).join('') + '</div></div>';
+  if (miss.length) h += '<div class="box stack"><h3>Ezt nézd át (' + miss.length + ')</h3>' + miss.map(function (r) {
+    return '<div class="miss"><b>' + esc(r.q.q) + '</b><span>Helyes: <b>' + esc(corr(r.q)) + '</b></span><span class="note">Te: ' + (r.given === '' || r.given == null ? 'nem válaszoltál' : esc(r.q.k === 'y' ? r.given : r.q.o[r.given])) + '</span>' + (r.q.exp ? '<span class="note">' + esc(r.q.exp) + '</span>' : '') + '</div>';
+  }).join('') + '</div>';
+  else h += '<div class="box"><b>Hibátlan! Szép munka.</b></div>';
+  return h;
+}
+function vQuiz() {
+  var Q = UI.quiz;
+  if (Q.ph === 'run') return vQuizRun();
+  if (Q.ph === 'done') return '<div class="stack"><h1>Kvíz vége</h1></div>' + resultsHTML(Q.res) + '<div class="row"><button class="btn pri" data-a="qagain">Új kvíz</button>' + (Object.keys(S.wrong).length ? '<button class="btn" data-a="qwrong">Hibák gyakorlása (' + Object.keys(S.wrong).length + ')</button>' : '') + '</div>';
+  var size = pool(Q.type, Q.sel, Q.wrongOnly).length, nw = Object.keys(S.wrong).length;
+  var h = '<div class="stack"><h1>Kvíz</h1><p class="lead">Válaszolj, és azonnal látod a helyes választ a magyarázattal. A hibás kérdések bekerülnek a hibafüzetbe.</p></div>';
+  h += '<div class="stack"><span class="lbl">Fejezetek (ha egyet sem jelölsz, mind)</span>' + topicChips('qt', function (id) { return id === 'all' ? !Object.keys(Q.sel).length : !!Q.sel[id]; }, true) + '</div>';
+  h += '<div class="stack"><span class="lbl">Kérdéstípus</span>' + seg('qtype', [['mix', 'Vegyes'], ['mc', 'Választós'], ['tf', 'Igaz–hamis'], ['y', 'Évszám']], Q.type) + '</div>';
+  h += '<div class="stack"><span class="lbl">Hossz</span>' + seg('qn', [[10, '10'], [20, '20'], [999, 'Mind']], Q.n) + '</div>';
+  h += '<div class="row"><button class="chip" data-a="qwo" aria-pressed="' + Q.wrongOnly + '">Csak a hibásan megválaszoltak (' + nw + ')</button></div>';
+  h += '<div class="row"><button class="btn pri" data-a="qstart"' + (size ? '' : ' disabled') + '>Indítás</button><span class="note">' + size + ' kérdés a szűrésben</span></div>';
+  return h;
+}
+function vQuizRun() {
+  var Q = UI.quiz, q = Q.qs[Q.i], h = '';
+  h += '<div class="stack"><div class="qh"><span>Kérdés <b>' + (Q.i + 1) + ' / ' + Q.qs.length + '</b></span><span>' + tagOf(q.t) + '</span></div><div class="bar"><i style="width:' + pct(Q.i + (Q.done ? 1 : 0), Q.qs.length) + '%"></i></div></div>';
+  h += '<p class="q">' + esc(q.q) + '</p>';
+  if (q.k === 'y') {
+    h += '<div class="yin"><input id="yin" type="number" inputmode="numeric" placeholder="évszám" aria-label="Évszám"' + (Q.done ? ' disabled value="' + esc(Q.given) + '"' : '') + '>' + (Q.done ? '' : '<button class="btn pri" data-a="yans">Ellenőrzés</button>') + '</div>';
+  } else {
+    h += '<div class="opts">' + q.o.map(function (o, i) {
+      var c = '';
+      if (Q.done) c = i === q.ai ? ' ok' : (i === Q.given ? ' bad' : '');
+      return '<button class="opt' + c + '" data-a="ans" data-v="' + i + '"' + (Q.done ? ' disabled' : '') + '><span class="k">' + 'ABCD'[i] + '</span><span>' + esc(o) + '</span></button>';
+    }).join('') + '</div>';
+  }
+  if (Q.done) {
+    h += '<div class="fb ' + (Q.ok ? 'ok' : 'bad') + '" role="status"><b>' + (Q.ok ? 'Helyes!' : 'Nem egészen.') + '</b>' + (Q.ok ? '' : '<span>Helyes válasz: <b>' + esc(corr(q)) + '</b></span>') + (q.exp ? '<span>' + esc(q.exp) + '</span>' : '') + '</div>';
+    h += '<div class="row"><button class="btn pri" data-a="qnext">' + (Q.i + 1 >= Q.qs.length ? 'Eredmény' : 'Következő') + '</button></div>';
+  }
+  h += '<div class="row"><button class="btn sm" data-a="qquit">Kilépés</button></div>';
+  return h;
+}
+function qAnswer(given) {
+  var Q = UI.quiz, q = Q.qs[Q.i], ok;
+  if (q.k === 'y') { var n = parseInt(given, 10); if (isNaN(n)) return; ok = n === q.a; Q.given = String(n); } else { ok = given === q.ai; Q.given = given; }
+  Q.ok = ok; Q.done = true; Q.res.push({ q: q, ok: ok, given: Q.given });
+  record(q, ok); save(); render();
+}
+
+/* ---------- játékok ---------- */
+function newOrd(id) {
+  var set, items;
+  if (id === 'rand') {
+    var seen = {}, pick = shuffle(TLS.slice()).filter(function (e) { if (seen[e.y]) return false; seen[e.y] = 1; return true; }).slice(0, 5).sort(function (a, b) { return a.y - b.y; });
+    set = { id: 'rand', t: 'Véletlen időrend', years: pick.map(function (e) { return e.y; }) }; items = pick.map(function (e) { return e.x; });
+  } else { set = ORD.filter(function (o) { return o.id === id; })[0]; items = set.items; }
+  var order, n = items.length;
+  do { order = shuffle(items.map(function (_, i) { return i; })); } while (order.every(function (v, i) { return v === i; }) && n > 1);
+  UI.g.ord = { id: id, set: set, items: items, order: order, checked: false };
+}
+function newMat(id) {
+  var set = MATCH.filter(function (m) { return m.id === id; })[0], idx = shuffle(set.p.map(function (_, i) { return i; })).slice(0, 6);
+  UI.g.mat = { id: id, set: set, pairs: idx.map(function (i) { return set.p[i]; }), L: shuffle([0, 1, 2, 3, 4, 5].slice(0, idx.length)), R: shuffle([0, 1, 2, 3, 4, 5].slice(0, idx.length)), sel: null, done: {}, miss: 0, flash: null };
+}
+function newClz() {
+  var items = shuffle(CLOZE.slice()).slice(0, 8);
+  UI.g.clz = { items: items, bank: shuffle(items.map(function (x, i) { return { w: x[1], i: i }; })), fill: {}, sel: null, checked: false };
+}
+function vGames() {
+  var G = UI.g;
+  var h = '<div class="stack"><h1>Játékok</h1><p class="lead">Más módon gyakorolhatod ugyanazt az anyagot.</p></div>';
+  h += seg('gtab', [['ord', 'Időrend'], ['mat', 'Párosítás'], ['clz', 'Hiányzó szavak']], G.tab);
+  if (G.tab === 'ord') {
+    if (!G.ord) newOrd(ORD[0].id);
+    var O = G.ord, ok = 0;
+    h += '<div class="stack"><span class="lbl">Feladat</span><div class="chips">' + ORD.map(function (o) { return '<button class="chip" data-a="oset" data-v="' + o.id + '" aria-pressed="' + (O.id === o.id) + '">' + esc(o.t) + '</button>'; }).join('') + '<button class="chip" data-a="oset" data-v="rand" aria-pressed="' + (O.id === 'rand') + '">Véletlen időrend</button></div></div>';
+    h += '<h2>' + esc(O.set.t) + '</h2><p class="note">Állítsd sorrendbe a ▲ ▼ gombokkal, majd ellenőrizd.</p><ol class="ord">';
+    O.order.forEach(function (it, pos) {
+      var c = ''; if (O.checked) { c = it === pos ? ' class="ok"' : ' class="bad"'; if (it === pos) ok++; }
+      h += '<li' + c + '><span>' + esc(O.items[it]) + (O.checked && O.set.years ? ' <span class="yr">' + O.set.years[it] + '</span>' : '') + '</span><span class="mv"><button data-a="omv" data-v="' + pos + '" data-d="-1" aria-label="Feljebb"' + (pos === 0 ? ' disabled' : '') + '>▲</button><button data-a="omv" data-v="' + pos + '" data-d="1" aria-label="Lejjebb"' + (pos === O.order.length - 1 ? ' disabled' : '') + '>▼</button></span></li>';
+    });
+    h += '</ol>';
+    if (O.checked) {
+      h += '<div class="fb ' + (ok === O.order.length ? 'ok' : 'bad') + '"><b>' + ok + ' / ' + O.order.length + ' a helyén van.</b>' + (ok === O.order.length ? '' : '<span>Helyes sorrend:</span><ol style="margin:4px 0 0;padding-left:1.3em">' + O.items.map(function (x, i) { return '<li>' + esc(x) + (O.set.years ? ' (' + O.set.years[i] + ')' : '') + '</li>'; }).join('') + '</ol>') + '</div>';
+    }
+    h += '<div class="row"><button class="btn pri" data-a="ocheck">Ellenőrzés</button><button class="btn" data-a="oset" data-v="' + O.id + '">Újra keverés</button></div>';
+  } else if (G.tab === 'mat') {
+    if (!G.mat) newMat(MATCH[0].id);
+    var M = G.mat, n = M.pairs.length, dn = Object.keys(M.done).length;
+    h += '<div class="stack"><span class="lbl">Téma</span><div class="chips">' + MATCH.map(function (m) { return '<button class="chip" data-a="mset" data-v="' + m.id + '" aria-pressed="' + (M.id === m.id) + '">' + esc(m.t) + '</button>'; }).join('') + '</div></div>';
+    h += '<h2>' + esc(M.set.t) + '</h2><p class="note">Válassz a bal oldalon, majd a hozzá tartozót a jobb oldalon. Tévesztések: <b>' + M.miss + '</b></p><div class="mat"><div>';
+    M.L.forEach(function (i) { h += '<button class="mbtn' + (M.done[i] ? ' done' : '') + (M.sel === i ? ' sel' : '') + (M.flash && M.flash.l === i ? ' shake' : '') + '" data-a="ml" data-v="' + i + '">' + esc(M.pairs[i][0]) + '</button>'; });
+    h += '</div><div>';
+    M.R.forEach(function (i) { h += '<button class="mbtn' + (M.done[i] ? ' done' : '') + (M.flash && M.flash.r === i ? ' shake' : '') + '" data-a="mr" data-v="' + i + '">' + esc(M.pairs[i][1]) + '</button>'; });
+    h += '</div></div>';
+    if (dn === n) h += '<div class="fb ok"><b>Kész!</b><span>' + (M.miss ? M.miss + ' tévesztéssel.' : 'Egyetlen tévesztés nélkül.') + '</span></div>';
+    h += '<div class="row"><button class="btn pri" data-a="mset" data-v="' + M.id + '">Új kör</button></div>';
+  } else {
+    if (!G.clz) newClz();
+    var C = G.clz, okc = 0;
+    h += '<p class="note">Válassz egy szót a lenti szóbankból, majd kattints a kihagyott helyre. Egy kitöltött helyre kattintva a szó visszakerül.</p><div class="clz">';
+    C.items.forEach(function (it, i) {
+      var parts = it[0].split('___'), f = C.fill[i], cls = 'blank', txt = '';
+      if (f !== undefined) { cls += ' f'; txt = C.bank[f].w; if (C.checked) { var good = norm(txt) === norm(it[1]); cls += good ? ' ok' : ' bad'; if (good) okc++; } }
+      h += '<div class="cl">' + esc(parts[0]) + '<button class="' + cls + '" data-a="cb" data-v="' + i + '" aria-label="Kihagyott szó">' + esc(txt) + '</button>' + esc(parts[1] || '') + (C.checked && f !== undefined && norm(txt) !== norm(it[1]) ? ' <span class="note">→ ' + esc(it[1]) + '</span>' : '') + (C.checked && f === undefined ? ' <span class="note">→ ' + esc(it[1]) + '</span>' : '') + '</div>';
+    });
+    h += '</div>';
+    if (C.checked) h += '<div class="fb ' + (okc === C.items.length ? 'ok' : 'bad') + '"><b>' + okc + ' / ' + C.items.length + ' helyes.</b></div>';
+    var used = {}; for (var k in C.fill) used[C.fill[k]] = 1;
+    h += '<div class="bank"><div class="chips">' + C.bank.map(function (b, i) { return '<button class="chip' + (used[i] ? ' used' : '') + (C.sel === i ? ' on' : '') + '" data-a="cw" data-v="' + i + '">' + esc(b.w) + '</button>'; }).join('') + '</div></div>';
+    h += '<div class="row"><button class="btn pri" data-a="ccheck">Ellenőrzés</button><button class="btn" data-a="cnew">Új feladat</button></div>';
+  }
+  return h;
+}
+
+/* ---------- kifejtős ---------- */
+function wc(s) { var m = String(s).trim().match(/\S+/g); return m ? m.length : 0; }
+function vEssay() {
+  var E = UI.essay;
+  if (!E.open) {
+    var h = '<div class="stack"><h1>Kifejtős feladatok</h1><p class="lead">Írd meg a választ saját szavaiddal, majd vesd össze a kulcspontokkal. Amit kiírsz, a böngésző megőrzi.</p></div><div class="tlist">';
+    ESSAYS.forEach(function (e, i) {
+      var p = S.pts[e.id] || {}, c = Object.keys(p).filter(function (k) { return p[k]; }).length;
+      h += '<button class="trow" data-a="eopen" data-v="' + e.id + '"><span class="num">' + (i + 1) + '</span><span><b>' + esc(e.t) + '</b><br><span class="note">' + TOP[e.topic].t + (S.essay[e.id] ? ' · ' + wc(S.essay[e.id]) + ' szó' : '') + '</span></span><span class="pg"><span class="bar"><i style="width:' + pct(c, e.pts.length) + '%"></i></span></span></button>';
+    });
+    return h + '</div>';
+  }
+  var es = ESSAYS.filter(function (x) { return x.id === E.open; })[0], p2 = S.pts[es.id] || {}, c2 = Object.keys(p2).filter(function (k) { return p2[k]; }).length;
+  var h2 = '<div class="row"><button class="btn sm" data-a="eclose">‹ Vissza a feladatokhoz</button></div><div class="stack"><span class="lbl">Kifejtős feladat</span><h1>' + esc(es.t) + '</h1></div>';
+  h2 += '<div class="box stack"><span class="lbl">Javasolt szerkezet</span><p>Bevezetés (egy mondat a témáról) → kifejtés (évszámok, nevek, okok és következmények) → összegzés (mi volt a jelentősége).</p></div>';
+  h2 += '<div class="stack"><textarea id="essay" placeholder="Írd ide a válaszodat…" aria-label="Válasz">' + esc(S.essay[es.id] || '') + '</textarea><span class="note" id="wc">' + wc(S.essay[es.id] || '') + ' szó</span></div>';
+  if (!E.show[es.id]) h2 += '<div class="row"><button class="btn pri" data-a="epts">Kulcspontok mutatása</button><button class="btn" data-a="etopic" data-v="' + es.topic + '">Fejezet megnyitása</button></div>';
+  else {
+    h2 += '<div class="box"><h3>Kulcspontok: ' + c2 + ' / ' + es.pts.length + ' (' + pct(c2, es.pts.length) + '%)</h3><div class="bar" style="margin:8px 0"><i style="width:' + pct(c2, es.pts.length) + '%"></i></div><p class="note">Pipáld ki, amit a válaszodban megírtál.</p>';
+    es.pts.forEach(function (pt, i) {
+      var isx = pt.indexOf('+ ') === 0, txt = isx ? pt.slice(2) : pt;
+      h2 += '<div class="pt"><input type="checkbox" id="pt' + i + '" data-a="pt" data-v="' + i + '"' + (p2[i] ? ' checked' : '') + '><label for="pt' + i + '"' + (isx ? ' class="note"' : '') + '>' + esc(txt) + (isx ? ' <span class="tag x">kieg.</span>' : '') + '</label></div>';
+    });
+    h2 += '</div><div class="row"><button class="btn" data-a="etopic" data-v="' + es.topic + '">Fejezet megnyitása</button></div>';
+  }
+  return h2;
+}
+
+/* ---------- dolgozat ---------- */
+function grade(p) { return p >= 90 ? [5, 'jeles'] : p >= 75 ? [4, 'jó'] : p >= 60 ? [3, 'közepes'] : p >= 40 ? [2, 'elégséges'] : [1, 'elégtelen']; }
+function fmt(s) { s = Math.max(0, s); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+function vTest() {
+  var T = UI.test;
+  if (T.ph === 'intro') {
+    var h = '<div class="stack"><h1>Próbadolgozat</h1><p class="lead">20 kérdés az összes fejezetből (fejezetenként 2), 20 perc. Visszalapozhatsz, a helyes válaszokat csak a beadás után látod.</p></div>';
+    h += '<div class="box stack"><span class="lbl">Értékelés (tájékoztató)</span><div class="kv"><b>5 jeles</b><span>90% felett</span><b>4 jó</b><span>75–89%</span><b>3 közepes</b><span>60–74%</span><b>2 elégséges</b><span>40–59%</span><b>1 elégtelen</b><span>40% alatt</span></div></div>';
+    if (S.tests.length) h += '<div class="box"><h3>Korábbi próbálkozások</h3><div class="tbl">' + S.tests.slice(-5).reverse().map(function (t) { return '<div><span>' + esc(t.d) + '</span><span>' + t.p + '%</span><span>' + t.g + '-es</span></div>'; }).join('') + '</div></div>';
+    return h + '<div class="row"><button class="btn pri" data-a="tstart">Dolgozat indítása</button></div>';
+  }
+  if (T.ph === 'done') {
+    var gr = grade(T.p);
+    return '<div class="stack"><h1>Dolgozat eredménye</h1></div><div class="box row"><span class="grade">' + gr[0] + '</span><div class="stack"><b style="font-size:1.2rem">' + gr[1] + '</b><span>' + T.ok + ' / ' + T.qs.length + ' helyes (' + T.p + '%)</span><span class="note">Tájékoztató érdemjegy</span></div></div>' + resultsHTML(T.res) + '<div class="row"><button class="btn pri" data-a="tstart">Új dolgozat</button>' + (Object.keys(S.wrong).length ? '<button class="btn" data-a="qwrong">Hibák gyakorlása</button>' : '') + '</div>';
+  }
+  var q = T.qs[T.i], a = T.ans[T.i], rem = Math.round((T.end - Date.now()) / 1000);
+  var h3 = '<div class="row"><span class="qh">Kérdés <b>' + (T.i + 1) + ' / ' + T.qs.length + '</b></span><span class="sp"></span><span class="timer" id="tm" aria-label="Hátralévő idő">' + fmt(rem) + '</span></div>';
+  h3 += '<div class="dots">' + T.qs.map(function (_, i) { return '<button class="dot' + (T.ans[i] !== undefined && T.ans[i] !== '' ? ' ans' : '') + (i === T.i ? ' cur' : '') + '" data-a="tgo" data-v="' + i + '" aria-label="Ugrás a ' + (i + 1) + '. kérdésre">' + (i + 1) + '</button>'; }).join('') + '</div>';
+  h3 += '<p class="q">' + esc(q.q) + '</p>';
+  if (q.k === 'y') h3 += '<div class="yin"><input id="tyin" type="number" inputmode="numeric" placeholder="évszám" aria-label="Évszám" value="' + (a === undefined ? '' : esc(a)) + '"></div>';
+  else h3 += '<div class="opts">' + q.o.map(function (o, i) { return '<button class="opt' + (a === i ? ' sel' : '') + '" data-a="tans" data-v="' + i + '"><span class="k">' + 'ABCD'[i] + '</span><span>' + esc(o) + '</span></button>'; }).join('') + '</div>';
+  h3 += '<div class="row"><button class="btn" data-a="tgo" data-v="' + (T.i - 1) + '"' + (T.i === 0 ? ' disabled' : '') + '>‹ Előző</button><button class="btn" data-a="tgo" data-v="' + (T.i + 1) + '"' + (T.i === T.qs.length - 1 ? ' disabled' : '') + '>Következő ›</button><span class="sp"></span>';
+  var un = T.qs.filter(function (_, i) { return T.ans[i] === undefined || T.ans[i] === ''; }).length;
+  if (!T.confirm) h3 += '<button class="btn pri" data-a="tsubmit">Beadás</button></div>';
+  else h3 += '</div><div class="fb bad"><b>' + (un ? un + ' kérdés megválaszolatlan.' : 'Minden kérdésre válaszoltál.') + '</b><span>Biztosan beadod?</span><div class="row" style="margin-top:6px"><button class="btn pri" data-a="tfinal">Igen, beadom</button><button class="btn" data-a="tback">Folytatom</button></div></div>';
+  return h3;
+}
+function tStart() {
+  var qs = [];
+  TOPICS.forEach(function (t) { qs = qs.concat(shuffle(QB.filter(function (q) { return q.t === t.id; })).slice(0, 2)); });
+  qs = shuffle(qs).map(prep);
+  UI.test = { ph: 'run', qs: qs, ans: {}, i: 0, end: Date.now() + 20 * 60 * 1000, confirm: false };
+  render();
+}
+function tFinal() {
+  var T = UI.test, res = [], ok = 0;
+  T.qs.forEach(function (q, i) {
+    var a = T.ans[i], good = false, given = '';
+    if (q.k === 'y') { var n = parseInt(a, 10); good = !isNaN(n) && n === q.a; given = a === undefined ? '' : String(a); }
+    else { good = a === q.ai; given = a === undefined ? '' : a; }
+    if (good) ok++;
+    if (a !== undefined && a !== '') record(q, good); else { S.wrong[q.id] = 1; }
+    res.push({ q: q, ok: good, given: given });
+  });
+  var p = pct(ok, T.qs.length), g = grade(p)[0], d = new Date();
+  S.tests.push({ d: d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.', p: p, g: g }); S.tests = S.tests.slice(-10); save();
+  UI.test = { ph: 'done', qs: T.qs, res: res, ok: ok, p: p };
+  render();
+}
+function tick() {
+  var T = UI.test; if (T.ph !== 'run') return;
+  var r = Math.round((T.end - Date.now()) / 1000), el = $('#tm');
+  if (el) el.textContent = fmt(r);
+  if (r <= 0) tFinal();
+}
+
+/* ---------- haladás ---------- */
+function vProg() {
+  var kn = GLOS.filter(function (g) { return S.known[g.id]; }).length, ts = tot(), rd = TOPICS.filter(function (t) { return S.read[t.id]; }).length;
+  var h = '<div class="stack"><h1>Haladás</h1><p class="lead">Az eredményeid ezen az eszközön, ebben a böngészőben tárolódnak.</p></div>';
+  h += '<div class="tiles"><div class="tile"><b>' + rd + ' / ' + TOPICS.length + '</b><span>elolvasott fejezet</span></div><div class="tile"><b>' + kn + ' / ' + GLOS.length + '</b><span>ismert kártya</span></div><div class="tile"><b>' + (ts.a ? pct(ts.c, ts.a) + '%' : '–') + '</b><span>kvízpontosság (' + ts.a + ' válasz)</span></div></div>';
+  h += '<div class="box"><h3>Fejezetenként</h3><div class="tbl"><div class="hd"><span>Fejezet</span><span>Kártyák</span><span>Kvíz</span></div>' + TOPICS.map(function (t) {
+    var tg = GLOS.filter(function (g) { return g.t === t.id; }), k = tg.filter(function (g) { return S.known[g.id]; }).length, s = S.stats[t.id];
+    return '<div><span>' + (S.read[t.id] ? '✓ ' : '') + t.n + '. ' + esc(t.t) + '</span><span class="bar"><i style="width:' + pct(k, tg.length) + '%"></i></span><span>' + (s ? pct(s.c, s.a) + '%' : '–') + '</span></div>';
+  }).join('') + '</div></div>';
+  var wr = Object.keys(S.wrong).map(function (id) { return QMAP[id]; }).filter(Boolean);
+  h += '<div class="box stack"><h3>Hibafüzet (' + wr.length + ')</h3>';
+  if (!wr.length) h += '<p class="note">Még nincs hibásan megválaszolt kérdésed.</p>';
+  else {
+    h += wr.slice(0, 15).map(function (q) { return '<div class="miss"><b>' + esc(q.q) + '</b><span class="note">' + esc(q.exp || '') + '</span></div>'; }).join('');
+    if (wr.length > 15) h += '<p class="note">… és még ' + (wr.length - 15) + ' kérdés.</p>';
+    h += '<div class="row"><button class="btn pri" data-a="qwrong">Hibák gyakorlása</button></div>';
+  }
+  h += '</div>';
+  if (S.tests.length) h += '<div class="box"><h3>Dolgozatok</h3><div class="tbl">' + S.tests.slice().reverse().map(function (t) { return '<div><span>' + esc(t.d) + '</span><span>' + t.p + '%</span><span>' + t.g + '-es</span></div>'; }).join('') + '</div></div>';
+  h += '<div class="box stack"><h3>Nullázás</h3>' + (UI.reset ? '<p>Minden mentett eredmény és kifejtős szöveg törlődik. Biztos?</p><div class="row"><button class="btn pri" data-a="rsure">Igen, törlöm</button><button class="btn" data-a="rno">Mégsem</button></div>' : '<div class="row"><button class="btn" data-a="rask">Eredmények törlése</button></div>') + '</div>';
+  return h;
+}
+
+/* ---------- útvonalkezelés és események ---------- */
+var VIEWS = { kezdolap: vHome, tananyag: vTopics, idovonal: vTL, kartyak: vCards, kviz: vQuiz, jatekok: vGames, kifejtos: vEssay, dolgozat: vTest, haladas: vProg };
+function curRoute() { var h = location.hash.replace('#', ''); return VIEWS[h] ? h : 'kezdolap'; }
+function render() {
+  var r = curRoute();
+  tabsEl.innerHTML = ROUTES.map(function (x) { return '<a class="tab" href="#' + x[0] + '"' + (x[0] === r ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('');
+  app.innerHTML = VIEWS[r]();
+  var cur = $('.tab[aria-current]'); if (cur && cur.scrollIntoView) { try { cur.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {} }
+  if (r === 'dolgozat' && UI.test.ph === 'run') { if (!timer) timer = setInterval(tick, 1000); }
+  else if (timer) { clearInterval(timer); timer = null; }
+  if (r === 'tananyag' && UI.q.length >= 2) showSearch();
+}
+function go(r) { if (location.hash === '#' + r) render(); else location.hash = '#' + r; }
+function toTop() { window.scrollTo(0, 0); }
+function showSearch() {
+  var s = $('#sres'), b = $('#tbody'); if (!s) return;
+  if (UI.q.length < 2) { s.hidden = true; b.hidden = false; return; }
+  s.innerHTML = searchHTML(UI.q); s.hidden = false; b.hidden = true;
+}
+window.addEventListener('hashchange', function () { if (timer) { clearInterval(timer); timer = null; } render(); toTop(); });
+
+function startQuiz(wrongOnly) {
+  var Q = UI.quiz, p = pool(Q.type, Q.sel, wrongOnly || Q.wrongOnly);
+  if (!p.length) return;
+  var qs = shuffle(p.slice()).slice(0, Q.n).map(prep);
+  UI.quiz = Object.assign(Q, { ph: 'run', qs: qs, i: 0, done: false, res: [], given: null });
+}
+
+var ACT = {
+  go: function (v) { go(v); },
+  openTopic: function (v) { UI.topic = v; UI.q = ''; go('tananyag'); toTop(); },
+  topic: function (v, b) { if (!v) return; UI.topic = v; if (b.dataset.clear) UI.q = ''; render(); toTop(); },
+  read: function () { S.read[UI.topic] = !S.read[UI.topic]; save(); render(); },
+  cardsTopic: function (v) { UI.cards.topic = v; UI.cards.deck = null; go('kartyak'); toTop(); },
+  quizTopic: function (v) { UI.quiz = { ph: 'setup', sel: (function () { var o = {}; o[v] = 1; return o; })(), type: 'mix', n: 10, wrongOnly: false }; go('kviz'); toTop(); },
+  tlf: function (v) { UI.tl.f = v; render(); },
+  tlhy: function () { UI.tl.hideY = !UI.tl.hideY; UI.tl.rev = {}; render(); },
+  tlht: function () { UI.tl.hideT = !UI.tl.hideT; UI.tl.rev = {}; render(); },
+  tlrs: function () { UI.tl.rev = {}; render(); },
+  tlrev: function (v) { if (UI.tl.hideY || UI.tl.hideT) { UI.tl.rev[v] = !UI.tl.rev[v]; render(); } },
+  /* kártyák */
+  ct: function (v) { UI.cards.topic = v; UI.cards.deck = null; render(); },
+  cdir: function (v) { UI.cards.dir = v; UI.cards.flip = false; render(); },
+  conly: function () { UI.cards.only = !UI.cards.only; UI.cards.deck = null; render(); },
+  cshuf: function () { UI.cards.shuf = !UI.cards.shuf; UI.cards.deck = null; render(); },
+  call: function () { UI.cards.only = false; UI.cards.topic = 'all'; UI.cards.deck = null; render(); },
+  cflip: function () { var C = UI.cards, el = $('#inner'); C.flip = !C.flip; if (el) el.classList.toggle('is-flipped', C.flip); },
+  cnext: function () { var C = UI.cards, n = cdeck().length; C.i = (C.i + 1) % n; C.flip = false; render(); },
+  cprev: function () { var C = UI.cards, n = cdeck().length; C.i = (C.i - 1 + n) % n; C.flip = false; render(); },
+  crate: function (v) { var C = UI.cards, id = cdeck()[C.i]; S.known[id] = v === '1'; save(); ACT.cnext(); },
+  /* kvíz */
+  qt: function (v) { var Q = UI.quiz; if (v === 'all') Q.sel = {}; else if (Q.sel[v]) delete Q.sel[v]; else Q.sel[v] = 1; render(); },
+  qtype: function (v) { UI.quiz.type = v; render(); },
+  qn: function (v) { UI.quiz.n = +v; render(); },
+  qwo: function () { UI.quiz.wrongOnly = !UI.quiz.wrongOnly; render(); },
+  qstart: function () { startQuiz(); render(); toTop(); },
+  qwrong: function () { UI.quiz = { ph: 'setup', sel: {}, type: 'mix', n: 999, wrongOnly: true }; startQuiz(true); go('kviz'); toTop(); },
+  qagain: function () { UI.quiz.ph = 'setup'; render(); toTop(); },
+  qquit: function () { UI.quiz.ph = 'setup'; render(); toTop(); },
+  ans: function (v) { if (!UI.quiz.done) qAnswer(+v); },
+  yans: function () { var el = $('#yin'); if (el && !UI.quiz.done) qAnswer(el.value); },
+  qnext: function () { var Q = UI.quiz; Q.i++; Q.done = false; if (Q.i >= Q.qs.length) Q.ph = 'done'; render(); toTop(); },
+  /* játékok */
+  gtab: function (v) { UI.g.tab = v; render(); },
+  oset: function (v) { newOrd(v); render(); },
+  omv: function (v, b) { var O = UI.g.ord, p = +v, d = +b.dataset.d, t = O.order[p]; O.order[p] = O.order[p + d]; O.order[p + d] = t; O.checked = false; render(); },
+  ocheck: function () { UI.g.ord.checked = true; render(); },
+  mset: function (v) { newMat(v); render(); },
+  ml: function (v) { var M = UI.g.mat; if (M.done[+v]) return; M.sel = +v; M.flash = null; render(); },
+  mr: function (v) {
+    var M = UI.g.mat; v = +v; if (M.done[v] || M.sel === null) return;
+    if (M.sel === v) { M.done[v] = true; M.sel = null; M.flash = null; render(); }
+    else { M.miss++; M.flash = { l: M.sel, r: v }; M.sel = null; render(); setTimeout(function () { if (UI.g.mat === M) { M.flash = null; if (curRoute() === 'jatekok') render(); } }, 800); }
+  },
+  cw: function (v) { var C = UI.g.clz, used = false; for (var k in C.fill) if (C.fill[k] === +v) used = true; if (used || C.checked) return; C.sel = +v; render(); },
+  cb: function (v) { var C = UI.g.clz; if (C.checked) return; v = +v; if (C.sel !== null) { C.fill[v] = C.sel; C.sel = null; } else if (C.fill[v] !== undefined) delete C.fill[v]; render(); },
+  ccheck: function () { UI.g.clz.checked = true; UI.g.clz.sel = null; render(); },
+  cnew: function () { newClz(); render(); },
+  /* kifejtős */
+  eopen: function (v) { UI.essay.open = v; render(); toTop(); },
+  eclose: function () { UI.essay.open = null; render(); toTop(); },
+  epts: function () { UI.essay.show[UI.essay.open] = true; render(); },
+  etopic: function (v) { ACT.openTopic(v); },
+  pt: function (v, b) { var id = UI.essay.open, p = S.pts[id] || (S.pts[id] = {}); p[v] = b.checked; save(); var y = window.scrollY; render(); window.scrollTo(0, y); },
+  /* dolgozat */
+  tstart: function () { tStart(); toTop(); },
+  tans: function (v) { UI.test.ans[UI.test.i] = +v; UI.test.confirm = false; render(); },
+  tgo: function (v) { var T = UI.test; v = +v; if (v < 0 || v >= T.qs.length) return; T.i = v; T.confirm = false; render(); toTop(); },
+  tsubmit: function () { UI.test.confirm = true; render(); },
+  tback: function () { UI.test.confirm = false; render(); },
+  tfinal: function () { tFinal(); toTop(); },
+  /* haladás */
+  rask: function () { UI.reset = true; render(); },
+  rno: function () { UI.reset = false; render(); },
+  rsure: function () { S = { read: {}, known: {}, stats: {}, wrong: {}, essay: {}, pts: {}, tests: [] }; save(); UI.reset = false; UI.cards.deck = null; render(); }
+};
+
+app.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
+  if (b.dataset.a === 'pt') return; /* a jelölőnégyzetet a change esemény kezeli */
+  var f = ACT[b.dataset.a]; if (f) f(b.dataset.v, b);
+});
+app.addEventListener('change', function (e) {
+  var b = e.target.closest('[data-a="pt"]'); if (b) ACT.pt(b.dataset.v, b);
+});
+app.addEventListener('input', function (e) {
+  var t = e.target;
+  if (t.id === 'q') { UI.q = t.value.trim(); showSearch(); }
+  else if (t.id === 'essay') { S.essay[UI.essay.open] = t.value; save(); var w = $('#wc'); if (w) w.textContent = wc(t.value) + ' szó'; }
+  else if (t.id === 'tyin') { UI.test.ans[UI.test.i] = t.value; }
+});
+app.addEventListener('keydown', function (e) {
+  if (e.key === 'Enter' && e.target.id === 'yin') { e.preventDefault(); ACT.yans(); }
+});
+document.addEventListener('keydown', function (e) {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  var tn = e.target && e.target.tagName;
+  if (tn === 'INPUT' || tn === 'TEXTAREA' || tn === 'SELECT') return;
+  if (curRoute() === 'kartyak' && cdeck().length) {
+    if (e.key === 'ArrowRight') ACT.cnext();
+    else if (e.key === 'ArrowLeft') ACT.cprev();
+    else if ((e.key === ' ' || e.key === 'Enter') && (e.target === document.body || e.target.id === 'card')) { e.preventDefault(); ACT.cflip(); }
+  }
+});
+app.addEventListener('click', function (e) { if (e.target.closest('#card')) ACT.cflip(); });
+
+(function(){ document.title = M.title || document.title; var a=document.getElementById('brandname'),b=document.getElementById('brandsub'); if(a)a.textContent=M.title||'Gyakorló'; if(b)b.textContent=M.sub||''; })();
+render();
+
+</script>

@@ -1,0 +1,1782 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Dualizmus gyakorló</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap">
+<style>
+/* Layout: sticky header with a scrollable row of section tabs; every view is one centred column (max 800px).
+   Flip cards keep the earlier project's look: ruled paper (front) and ink (back). Years are amber, correct is teal, wrong is red. */
+:root {
+  --bg: #EDF0F6;
+  --surface: #FFFFFF;
+  --ink: #141C33;
+  --muted: #566080;
+  --line: #D3D9E7;
+  --accent: #3552D4;
+  --soft: #E3E8F5;
+  --year-bg: #FCE7C8;
+  --year-fg: #8A3F05;
+  --ok-bg: #CDEEE8;
+  --ok-fg: #0B5750;
+  --ok-line: #5BB8AA;
+  --bad-bg: #F9DAD6;
+  --bad-fg: #8C2018;
+  --bad-line: #E08C82;
+  --face-de-bg: #FFFFFF;
+  --face-de-line: #EBEEF6;
+  --face-hu-bg: #17224A;
+  --face-hu-fg: #F1F3FA;
+  --shadow: 0 1px 2px rgba(20, 28, 51, .08), 0 14px 32px -14px rgba(20, 28, 51, .3);
+  --display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --body: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C1224; --surface: #151D36; --ink: #EAEEF9; --muted: #9AA5C4; --line: #28335A; --accent: #8DA2FB; --soft: #1D2748;
+    --year-bg: #4A2F0C; --year-fg: #FAD9A8; --ok-bg: #0F3B37; --ok-fg: #A7EADF; --ok-line: #2F7F75;
+    --bad-bg: #4A1D19; --bad-fg: #F7C3BD; --bad-line: #9B4A41;
+    --face-de-bg: #18213D; --face-de-line: #212B4E; --face-hu-bg: #E9EDF8; --face-hu-fg: #141C33;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 32px -14px rgba(0, 0, 0, .65);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C1224; --surface: #151D36; --ink: #EAEEF9; --muted: #9AA5C4; --line: #28335A; --accent: #8DA2FB; --soft: #1D2748;
+  --year-bg: #4A2F0C; --year-fg: #FAD9A8; --ok-bg: #0F3B37; --ok-fg: #A7EADF; --ok-line: #2F7F75;
+  --bad-bg: #4A1D19; --bad-fg: #F7C3BD; --bad-line: #9B4A41;
+  --face-de-bg: #18213D; --face-de-line: #212B4E; --face-hu-bg: #E9EDF8; --face-hu-fg: #141C33;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 32px -14px rgba(0, 0, 0, .65);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 16px; line-height: 1.5;
+  padding-block: 0 64px;
+  padding-left: 0; padding-right: 0;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 30; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(1.7rem, 6.2vw, 2.4rem); }
+h2 { font-size: clamp(1.3rem, 4.6vw, 1.6rem); }
+h3 { font-size: 1.08rem; }
+p { margin: 0; }
+a { color: var(--accent); }
+b, strong { font-weight: 700; }
+
+/* Header */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.top-in { max-width: 800px; margin: 0 auto; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
+.brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--display); font-weight: 700; font-size: 1.1rem; }
+.brand span { font-family: var(--body); font-weight: 400; font-size: .85rem; color: var(--muted); }
+.tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-top: 6px; padding-bottom: 0; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex: 0 0 auto; border: 0; background: transparent; padding: 10px 12px; min-height: 44px; font-weight: 700; color: var(--muted); border-bottom: 3px solid transparent; text-decoration: none; display: inline-flex; align-items: center; }
+.tab[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+
+.wrap { max-width: 800px; margin: 0 auto; padding: 22px max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 20px; }
+.wrap > * { min-width: 0; }
+.lead { color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.sp { flex: 1; }
+
+/* Generic bits */
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+.box > h2, .box > h3 { margin-bottom: 10px; }
+.lbl { font-size: .76rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); }
+.chip[aria-pressed="true"], .chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chip .n { color: var(--muted); font-size: .85em; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] .n { color: inherit; opacity: .75; }
+.btn { min-height: 46px; padding: 8px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-weight: 700; }
+.btn.pri { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.sm { min-height: 38px; padding: 4px 12px; font-size: .92rem; }
+.btn[disabled] { opacity: .45; cursor: default; }
+.bar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .3s; }
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .04em; padding: 2px 9px; border-radius: 99px; background: var(--soft); color: var(--muted); white-space: nowrap; }
+.tag.x { background: transparent; border: 1px dashed var(--line); }
+.yr { display: inline-block; font-family: var(--display); font-weight: 700; padding: 2px 10px; border-radius: 8px; background: var(--year-bg); color: var(--year-fg); font-variant-numeric: tabular-nums; }
+.note { color: var(--muted); font-size: .92rem; }
+select, input[type="text"], input[type="number"], input[type="search"], textarea { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-height: 46px; width: 100%; }
+textarea { min-height: 180px; resize: vertical; line-height: 1.5; }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 4px; gap: 4px; }
+.seg button { min-height: 42px; border: 0; border-radius: 9px; background: transparent; font-weight: 700; padding: 4px 10px; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+/* Home */
+.hero h1 { margin-bottom: 8px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.tile { text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ink); min-height: 92px; }
+.tile b { font-family: var(--display); font-size: 1.08rem; }
+.tile span { color: var(--muted); font-size: .92rem; }
+.tile:hover { border-color: var(--accent); }
+.steps { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+.tlist { display: flex; flex-direction: column; gap: 8px; }
+.trow { display: grid; grid-template-columns: 2rem 1fr auto; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; text-align: left; width: 100%; }
+.trow .num { font-family: var(--display); font-weight: 700; color: var(--accent); font-size: 1.2rem; }
+.trow .pg { width: 70px; }
+
+/* Notes */
+.notes { display: flex; flex-direction: column; gap: 14px; }
+.sec { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+.sec h3 { margin-bottom: 8px; }
+ul.nl { margin: 0; padding-left: 1.15em; display: flex; flex-direction: column; gap: 6px; }
+ul.nl ul { margin-top: 6px; padding-left: 1.1em; display: flex; flex-direction: column; gap: 4px; }
+ul.nl li::marker { color: var(--accent); }
+li.x { color: var(--muted); font-style: italic; }
+li.x .tag { margin-left: 6px; font-style: normal; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: baseline; }
+.gl { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.gl div { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 4px 14px; }
+.gl dt { font-weight: 700; }
+.gl dd { margin: 0; color: var(--muted); }
+@media (max-width: 560px) { .gl div { grid-template-columns: 1fr; } }
+.res-i { width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; display: flex; flex-direction: column; gap: 2px; }
+.hl { background: var(--year-bg); color: var(--year-fg); border-radius: 3px; }
+
+/* Figures */
+.pyr-wrap { max-width: 520px; margin: 6px auto 0; }
+.pyr { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(8, minmax(34px, auto)); clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%); gap: 2px; }
+.pyr div { display: flex; align-items: center; justify-content: center; text-align: center; padding: 4px 6px; font-size: .74rem; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; hyphens: auto; }
+.pyr .l { background: var(--year-bg); color: var(--year-fg); }
+.pyr .r { background: var(--soft); color: var(--ink); }
+.pyr-cap { display: flex; justify-content: space-between; margin-top: 8px; font-size: .8rem; color: var(--muted); }
+.mon { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 10px; }
+.mon > div { border-radius: 14px; padding: 12px; font-size: .9rem; display: flex; flex-direction: column; gap: 4px; }
+.mon h4 { font-size: .98rem; }
+.mon .a { background: var(--soft); }
+.mon .c { background: var(--ink); color: var(--bg); }
+.mon .h { background: var(--year-bg); color: var(--year-fg); }
+.mon ul { margin: 0; padding-left: 1.1em; }
+@media (max-width: 600px) { .mon { grid-template-columns: 1fr; } }
+.chain { display: flex; flex-direction: column; gap: 0; }
+.chain > div { display: grid; grid-template-columns: 4.2rem 1fr; gap: 12px; padding: 8px 0 8px 0; border-top: 1px dashed var(--line); }
+.chain > div:first-child { border-top: 0; }
+
+/* Timeline */
+.tl { display: flex; flex-direction: column; gap: 8px; }
+.tli { display: grid; grid-template-columns: 4.6rem 1fr; gap: 12px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; text-align: left; width: 100%; }
+.tli .t { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.tli .d { color: var(--muted); font-size: .92rem; }
+.tli .cv { color: var(--muted); font-style: italic; }
+.tli.hid { cursor: pointer; }
+
+/* Flip card */
+.stage { perspective: 1400px; }
+.card { height: 340px; position: relative; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; border-radius: 20px; }
+@media (min-width: 560px) { .card { height: 380px; } }
+.inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.3, .7, .2, 1); }
+.inner.is-flipped { transform: rotateY(180deg); }
+.inner.no-anim { transition: none; }
+.face { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: safe center; align-items: center; gap: 14px; padding: 44px 22px 24px; border-radius: 20px; text-align: center; box-shadow: var(--shadow); overflow: auto; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.face.back { transform: rotateY(180deg); }
+.face.de { background-color: var(--face-de-bg); background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, var(--face-de-line) 31px, var(--face-de-line) 32px); border: 1px solid var(--line); }
+.face.hu { background: var(--face-hu-bg); color: var(--face-hu-fg); }
+.face-label { position: absolute; top: 16px; left: 20px; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .65; }
+.face .big { font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 6.4vw, 2.3rem); line-height: 1.12; text-wrap: balance; overflow-wrap: anywhere; }
+.face .med { font-size: clamp(1.05rem, 4.2vw, 1.3rem); line-height: 1.4; text-wrap: pretty; }
+.nav { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 10px; }
+.nav button { min-height: 52px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-weight: 700; }
+.nav button.pri { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.rate { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rate button { min-height: 52px; border-radius: 12px; font-weight: 700; border: 1px solid var(--line); }
+.rate .yes { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-line); }
+.rate .no { background: var(--bad-bg); color: var(--bad-fg); border-color: var(--bad-line); }
+
+/* Quiz */
+.qh { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: .9rem; color: var(--muted); }
+.qh b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.q { font-family: var(--display); font-weight: 500; font-size: clamp(1.25rem, 4.8vw, 1.6rem); line-height: 1.25; text-wrap: pretty; }
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt { text-align: left; min-height: 54px; padding: 12px 16px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface); display: flex; gap: 12px; align-items: center; width: 100%; }
+.opt .k { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 8px; background: var(--soft); display: grid; place-items: center; font-weight: 700; font-size: .85rem; }
+.opt.sel { border-color: var(--accent); }
+.opt.ok { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-line); }
+.opt.bad { background: var(--bad-bg); color: var(--bad-fg); border-color: var(--bad-line); }
+.opt[disabled] { cursor: default; }
+.yin { display: flex; gap: 10px; flex-wrap: wrap; }
+.yin input { max-width: 180px; font-size: 1.3rem; font-family: var(--display); font-variant-numeric: tabular-nums; }
+.fb { border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.fb.ok { background: var(--ok-bg); color: var(--ok-fg); }
+.fb.bad { background: var(--bad-bg); color: var(--bad-fg); }
+.score { font-family: var(--display); font-weight: 700; font-size: clamp(2.4rem, 12vw, 3.6rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.miss { border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 4px; }
+.miss:first-child { border-top: 0; padding-top: 0; }
+.tbl { display: flex; flex-direction: column; }
+.tbl > div { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 70px; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); align-items: center; font-size: .92rem; }
+.tbl > div:first-child { border-top: 0; }
+.tbl .hd { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* Games */
+.ord { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ord li { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; padding: 8px 8px 8px 14px; }
+.ord li.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-fg); }
+.ord li.bad { background: var(--bad-bg); border-color: var(--bad-line); color: var(--bad-fg); }
+.ord .mv { display: flex; gap: 6px; }
+.ord .mv button { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); font-size: 1rem; }
+.mat { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mat > div { display: flex; flex-direction: column; gap: 8px; }
+.mbtn { min-height: 56px; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); text-align: left; font-size: .94rem; line-height: 1.25; overflow-wrap: anywhere; }
+.mbtn.sel { border-color: var(--accent); background: var(--soft); }
+.mbtn.done { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-line); cursor: default; }
+.mbtn.shake { background: var(--bad-bg); border-color: var(--bad-line); color: var(--bad-fg); }
+.clz { display: flex; flex-direction: column; gap: 10px; }
+.cl { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; line-height: 2.1; }
+.blank { display: inline-block; min-width: 7.5em; min-height: 36px; padding: 2px 10px; border-radius: 10px; border: 2px dashed var(--line); background: var(--bg); vertical-align: middle; text-align: center; line-height: 1.7; }
+.blank.f { border-style: solid; border-color: var(--accent); font-weight: 700; }
+.blank.ok { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-line); }
+.blank.bad { background: var(--bad-bg); color: var(--bad-fg); border-color: var(--bad-line); }
+.bank { position: sticky; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 10px; box-shadow: var(--shadow); }
+.bank .chip.used { opacity: .35; }
+
+/* Essay */
+.pt { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; padding: 8px 0; border-top: 1px solid var(--line); }
+.pt:first-child { border-top: 0; }
+.pt input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--accent); min-height: 0; padding: 0; }
+.pt label { cursor: pointer; }
+
+/* Test */
+.timer { font-family: var(--display); font-weight: 700; font-variant-numeric: tabular-nums; }
+.dots { display: flex; flex-wrap: wrap; gap: 6px; }
+.dot { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); font-size: .82rem; font-weight: 700; padding: 0; font-variant-numeric: tabular-nums; }
+.dot.ans { background: var(--soft); }
+.dot.cur { border-color: var(--accent); border-width: 2px; }
+.grade { display: inline-grid; place-items: center; width: 84px; height: 84px; border-radius: 22px; background: var(--year-bg); color: var(--year-fg); font-family: var(--display); font-weight: 700; font-size: 3rem; }
+
+.foot { color: var(--muted); font-size: .85rem; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .inner, .bar i { transition: none; } }
+i.x { color: var(--muted); font-style: italic; }
+mark.hl { background: rgba(245,158,11,.35); color: inherit; border-radius: 3px; padding: 0 2px; }
+</style>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#kezdolap">Dualizmus gyakorló <span>1867–1918</span></a>
+    <nav class="tabs" id="tabs" aria-label="Szakaszok"></nav>
+  </div>
+</header>
+<main class="wrap" id="app" aria-live="off"></main>
+<script>
+/* ========= ADATOK ========= */
+var TOPICS = [
+  { id: 'bach', t: 'Bach-korszak és ellenállás', y: '1849–1859', b: 'Hogyan irányították Magyarországot a szabadságharc után, és hogyan álltak ellen a magyarok?' },
+  { id: 'osztrak', t: 'Ausztria útja és a magyar válasz', y: '1856–1866', b: 'Miért kellett Ausztriának megegyeznie a magyarokkal?' },
+  { id: 'kieg', t: 'A kiegyezés', y: '1867–1868', b: 'Az Osztrák–Magyar Monarchia szerkezete, közös és magyar ügyek.' },
+  { id: 'rendszer', t: 'A dualizmus politikai rendszere', y: '1868–1903', b: 'Pártok, nemzetiségi törvény, Tisza Kálmán és a miniszterelnökök.' },
+  { id: 'gazd', t: 'Gazdaság és infrastruktúra', y: '1867–1914', b: 'Mezőgazdaság, ipar, vasút, gátak, bankok, Budapest, népesség.' },
+  { id: 'tars', t: 'Társadalom', y: '1867–1914', b: 'Nagybirtokosok, dzsentri, polgárság, parasztság, munkásság.' },
+  { id: 'allam', t: 'Polgári állam és eszmék', y: '1867–1914', b: 'Az állam szerepe, egyház és állam, politikai irányzatok.' },
+  { id: 'valsag', t: 'A dualizmus válsága', y: '1905–1917', b: 'Új pártok, koalíciós válság, obstrukció, Tisza István.' },
+  { id: 'kult', t: 'Kultúra és művelődés', y: '1867–1918', b: 'Oktatás, tudomány, irodalom, zene, színház, képzőművészet, építészet.' },
+  { id: 'sport', t: 'Sport', y: '1867–1912', b: 'Sportágak, egyesületek, az első olimpiák magyar sikerei.' }
+];
+
+/* Jegyzetek. Szöveg, vagy {s:szöveg, l:[alpontok]}. A „+ ” jelű sor a füzetvázlaton kívüli kiegészítés. */
+var NOTES = {
+  bach: { secs: [
+    { h: 'A Bach-korszak berendezkedése', l: [
+      'Az ország „újjászervezése”: Magyarországot feldarabolják: <b>5 kerület</b>.',
+      'Az <b>országgyűlés</b> és a <b>megyei önkormányzatok</b> megszüntetése.',
+      'Eltűnik a belső vámhatár.',
+      { s: 'Minden „osztrák” lett:', l: ['adórendszer', 'mintájú törvények', 'közoktatás', 'hadsereg, csendőrség, rendőrség'] }
+    ] },
+    { h: 'Úrbéri pátens (1853)', l: [
+      'Jobbágyfelszabadítás → <b>úrbéri pátens (1853)</b>.',
+      'A földbirtokosokat az állam kártalanítja, de <b>kötvényekben</b> fizet, 5–8 év múlva.',
+      'Következmény: a <b>birtokos nemesség tönkremegy</b>.'
+    ] },
+    { h: 'Gazdasági fellendülés és eladósodás', l: [
+      'Az 1850-es években tovább tartott a gazdasági fellendülés.',
+      'A jobbágyság megszűnése után elindul a mezőgazdaság tőkés átalakulása.',
+      'Nincs belső vámhatár → az agrártermelés fellendül (← <b>gabonakonjunktúra</b>).',
+      'Az ipar erősödése: a vasúthálózat dinamikusan bővül → fellendül a bányászat és a kohászat.',
+      'Az állam azonban <b>eladósodik</b>: a hadsereg, a rendőrség és a hivatalnokok fenntartása sokba kerül.'
+    ] },
+    { h: 'Az ellenállás formái', l: [
+      '<b>Passzív:</b> néma tiltakozás (Deák és hívei).',
+      '<b>Fegyveres akciók:</b> létrehozott kísérletek (egyéni és szervezett akciók).',
+      '<b>Emigráció:</b> a forradalom szellemének életben tartása (Kossuth és hívei).'
+    ] },
+    { h: 'A passzív ellenállás', l: [
+      'Többnyire felismerték, hogy nincs itt az ideje a fegyveres harcnak.',
+      'A birtokos nemesség kitartott az elvei mellett.',
+      'Ragaszkodtak az <b>áprilisi törvényekhez</b>.',
+      'Megoldás: <b>passzív rezisztencia</b> (Deák Ferenc).'
+    ] },
+    { h: 'Az emigráció', l: [
+      'A forradalom szellemének életben tartása.',
+      '<b>Kossuth kütahyai alkotmányterve (1851)</b>. Cél: polgári demokratikus mintaállam.',
+      'Tervek a nagyhatalmi ellentétek kihasználására (Kossuth).',
+      'Kossuth Torinóban telepedik le.'
+    ] }
+  ] },
+
+  osztrak: { secs: [
+    { h: 'Ausztria átszervezése', l: [
+      'Krími háború: a párizsi béke fő vesztese Oroszország – és az <b>elszigetelődött Ausztria</b>.',
+      'Az <b>1859-es itáliai háború</b> következménye: Ausztria rádöbben, hogy ez a külpolitika nem folytatható, át kell szervezni a birodalmat.',
+      '<b>1860: Októberi diploma</b> → egységes birodalmi gyűlés; az 1847-es helyzet rekonstruálása.',
+      '<b>1861: Februári pátens</b> – az Októberi diploma kiegészítése; kancellária, helytartótanács. Az országgyűlés nem fogadja el.'
+    ] },
+    { h: '1861: Magyarország dilemmája', l: [
+      '<b>Deák</b> – <b>felirat</b>: elismeri, hogy Ferenc József király.',
+      '<b>Teleki László</b> – <b>határozat</b>: nem király.',
+      '<b>155 : 152</b> – győz a felirat.',
+      'Ferenc József nem fogadja el, az országgyűlést érdemi döntés nélkül feloszlatja.'
+    ] },
+    { h: 'Áttörés a magyar liberálisokkal', l: [
+      '<b>Húsvéti cikk</b> – Pesti Napló (1865. április 16.).',
+      { s: 'Lényeg: három fő feltétel:', l: ['1. a Habsburg-birodalom biztonsága a cél', '2. az 1848-as alkotmány (áprilisi törvények) visszaállítása', '3. alkotmányosság Ausztriában'] }
+    ] },
+    { h: 'A königgrätzi csata (1866) következményei', l: [
+      'Poroszország győzelmével a „kisnémet” egység valósul meg.',
+      'A Habsburgok gyengülnek → gyengül a birodalom.',
+      'Megoldás: <b>ki kell egyezni a 2. legerősebb nemzettel</b> (a magyarokkal).'
+    ] }
+  ] },
+
+  kieg: { fig: 'mon', secs: [
+    { h: 'A kiegyezés (1867)', l: [
+      'Habsburg-birodalom helyett → <b>Osztrák–Magyar Monarchia</b>.',
+      '<b>Dualizmus</b> → egyenrangú államok szövetsége.',
+      '<b>Abszolutizmus</b> → alkotmányos királyság.',
+      'Magyarország nem lesz teljesen önálló (<b>külügy, hadügy, pénzügyminisztérium</b> közös), de a <b>gazdaság, belügy, oktatás, közlekedésügy</b> a saját kezelésében marad.',
+      'Megalakul a kormány: <b>Andrássy Gyula</b>.'
+    ] },
+    { h: 'A kiegyezés tartalma', l: [
+      'Osztrák–Magyar Monarchia = <b>dualizmus és paritás</b> (paritás → egyenlőség).',
+      '<b>Közös ügyek:</b> külügy, hadügy és ezek finanszírozása.',
+      'Jogalap: <b>Pragmatica Sanctio</b>.',
+      'Közös miniszterek, de nincs közös parlament → <b>delegációk</b>.',
+      '<b>Közös érdekű ügyek:</b> közös vámterület, közös jegybank, közös államadósság átvállalása.',
+      'Magyarország 30%-os kötelezettségvállalása (<b>kvóta</b> = arány) ellenére a jogok 50%-a az övé (<b>paritás</b>).',
+      '<b>„Monarchie auf Kündigung”</b> – „felmondásra szóló monarchia”: a közös érdekű ügyeket időszakonként újra kellett tárgyalni. + <i>(10 évente)</i>'
+    ] },
+    { h: 'Szerkezet (tk. 30. o.)', l: [
+      'Közös vámterület, valuta.',
+      'Szabad tőke- és munkaerő-áramlás.',
+      'Közös uralkodó (Ausztriában császár, Magyarországon király).',
+      'Birodalmi gyűlés / országgyűlés.',
+      'Hadügy, külügy, pénzügy közös; országonként felelős kormány.',
+      'Közös hadsereg (a közös uralkodó vezeti).'
+    ] },
+    { h: 'Mennyiben maradt meg a magyar államiság?', l: [
+      'A hadsereg évenkénti kiegészítése (újoncok megszavazása).',
+      'A szolgálati idő meghatározása.',
+      'A katonaság elhelyezése.',
+      'Adóbehajtás.'
+    ] },
+    { h: '1868: horvát–magyar kiegyezés', l: [
+      'A horvátokat <b>politikai nemzetként</b> ismerik el.',
+      'Meghagyták a tartomány területi autonómiáját.'
+    ] },
+    { h: 'A Monarchia népei', l: [
+      'osztrákok (németek), magyarok, szlávok, románok, csehek, lengyelek, olaszok'
+    ] }
+  ] },
+
+  rendszer: { secs: [
+    { h: 'Pártviszonyok', l: [
+      'Központi kérdés: a <b>közjogi kérdés</b> – az ország és Ausztria közötti viszony.',
+      'A kiegyezést elfogadó kormánypárt állt szemben a kiegyezést elutasító ellenzékkel.',
+      'A kialakuló munkásság létrehozta az <b>Általános Munkásegyletet (1868)</b>.',
+      '<b>Fúzió (1875):</b> Deák-párt + Balközép Párt = <b>Szabadelvű Párt</b>.'
+    ] },
+    { h: 'Nemzetiségi törvény (1868)', l: [
+      '<b>Eötvös József</b> – vallás- és közoktatásügyi miniszter.',
+      'Széles körű nyelvhasználat; alsó- és középfokú iskolákban nyelvhasználat.',
+      'Nemzetiségi iskolahálózatok fenntartása.',
+      'Nemzetiségi egyesületek létrehozása.'
+    ] },
+    { h: 'Tisza Kálmán, a „Generális” (1875–1890)', l: [
+      'Az 1873-as gazdasági válság után lett miniszterelnök, az addigi ellenzéki politikus.',
+      'Közigazgatási reform (a megyerendszer átalakítása).',
+      'Erős kormányhatalmat teremtett: biztosította a kormánypárti többséget a választásokon.',
+      'Kiépítette a rendőrséget és a csendőrséget.',
+      'Az állami hivatalnokréteget erősítette: a földjüket elvesztett dzsentri rétegből.',
+      'Gazdaságban: liberális elvek, a tőkés vállalkozások támogatása.',
+      'Cél: a saját támogatottságának növelése; a dualizmus megszilárdulásának évei.'
+    ] },
+    { h: 'Miniszterelnökök', k: 'pm' }
+  ] },
+
+  gazd: { secs: [
+    { h: 'Mezőgazdaság', l: [
+      'Kialakul a <b>belterjes gazdálkodás</b>: ugar helyett takarmánynövények termesztése; az állatok ipari hasznosítása (marha → tej).',
+      'A mezőgazdaság aránya a nemzeti jövedelemben: <b>1864: 60%</b>, <b>1914: 40%</b>.',
+      '<b>1875: filoxéra</b> (szőlőbetegség) – a szőlők fele kipusztult.',
+      'Elkezdődik a növénynemesítés.',
+      'Gabonatermelés és malomipar világszínvonalú fejlesztése. A <b>közös vámterület</b> biztos piacot jelent.'
+    ] },
+    { h: 'Gátépítés (Tisza-szabályozás)', l: [
+      'Több ezer km hosszú új gátrendszer: <b>Európa legnagyobb gátrendszere</b>.',
+      'A falvakat megvédi az árvíz ellen; megszűnik az árvíz nagy területen.',
+      'Munkát ad egy csomó embernek.',
+      'A folyó hajózható lesz (kereskedelem) → a mezőgazdaság fejlődésére.'
+    ] },
+    { h: 'Vasút', l: [
+      'Vasútfejlesztés európai szinten (Tisza Kálmán időszaka az ipari forradalom kora).',
+      '<b>Sugaras szerkezetű vasutak:</b> összekötik a belső és a külső kereskedelmi hálózatot → egységes nemzeti piac.',
+      '<b>Baross Gábor:</b> egységes rendszer, a <b>MÁV</b> létrehozása.',
+      'A vasúti áruszállítás <b>10-szeresére</b> nő.',
+      'Állami támogatásokkal gyárak épülnek a vasúthálózati centrumokban (hitelből).',
+      'Széchenyi tervei megvalósulnak: tőke(erő) 374 M → 1703 M.'
+    ] },
+    { h: 'Ipar', l: [
+      '<b>Vasipar:</b> Ózd, Miskolc, Salgótarján.',
+      '<b>Gépipar, járművek:</b> Ganz Gépgyár, Óbudai Hajógyár, MÁVAG.',
+      '<b>Budapesti malomipar:</b> annyi lisztet termel, mint az egész országban máshol együtt (élelmiszeripar).'
+    ] },
+    { h: 'Pénz és város', l: [
+      'Banki és hitelrendszer megszervezése.',
+      '<b>1878: Osztrák–Magyar Bank</b> (jegybank).',
+      'Állami iparpártolás, hazai piac; városépítés és fejlesztés.',
+      '<b>1873: Budapest létrejött</b> (Pest, Buda és Óbuda egyesítése).'
+    ] },
+    { h: 'Népesség', k: 'pop' }
+  ] },
+
+  tars: { fig: 'pyr', secs: [
+    { h: 'Nagybirtokosok (arisztokrácia)', l: [
+      'Kevesen vannak, de a földek kb. <b>1/3-a</b> az övék.',
+      'Gróf, herceg, báró.'
+    ] },
+    { h: 'Dzsentri', l: [
+      '<b>Közép- és kisbirtokosok.</b>',
+      'Megtartják az úri életmódot.',
+      'Adminisztrációs tisztségeket töltenek be (állami és megyei hivatalnokok).',
+      'Fokozatosan elvesztették a birtokaikat.'
+    ] },
+    { h: 'Nagypolgárság', l: [
+      'Nagy részük zsidó származású.',
+      'Szűk réteg, de sok pénzük van.',
+      'Gyorsan asszimilálódtak a nagyurakhoz.'
+    ] },
+    { h: 'Úri középosztály', l: [
+      'Benne vannak a dzsentrik is, és a városi polgárok is.',
+      '<b>Párbajképesek, érettségizettek.</b>'
+    ] },
+    { h: 'Összehasonlítás: Anglia és Magyarország', l: [
+      { s: '<b>Korabeli Anglia</b>', l: ['a középosztály társadalma (ez volt a legerősebb)', 'többpárti demokrácia', '<b>társadalmi mobilitás</b> (rétegek közötti átjárás): a szegény, de ambiciózus mezei munkás felemelkedhet a középosztályba'] },
+      { s: '<b>Magyarország: hagyományos társadalom</b>', l: ['a nemesség nagyúri hatalmát nem kérdőjelezték meg, ez a kapitalista társadalommal találkozik', 'a politikai pártok instabilak'] }
+    ] }
+  ] },
+
+  allam: { secs: [
+    { h: 'A polgári állam jegyei', l: [
+      '<b>Oktatás:</b> népiskolai törvény (1868), tankötelezettség.',
+      '<b>Infrastruktúra:</b> vasút, gátak → hajózás, úthálózat.',
+      '<b>Egészségügy:</b> kórházak épülnek (kolerajárványok).',
+      '<b>Igazságügy:</b> függetlenné vált (külön bíróság).',
+      'A polgári állam korában megnő a középosztály száma → erősebb társadalom.'
+    ] },
+    { h: 'Állam és egyház különválik', l: [
+      '<b>Wekerle Sándor</b> – az első polgári miniszterelnök (1892–1895, később még 2× kormányfő).',
+      'Polgári házasság és anyakönyvezés bevezetése; állam és egyház szétválasztása.',
+      '<b>1895:</b> kötelező állami anyakönyvezés és polgári házasság.',
+      '<b>Keresztényszocializmus:</b> XIII. Leó pápa, a szegényekért.'
+    ] },
+    { h: 'Az állam hatalma növekszik', l: [
+      'Hadkötelezettség.',
+      '<b>Közoktatás:</b> az állam átveszi az egyháztól.',
+      '<b>Közegészségügy:</b> az állam figyelni kezd a higiéniára, kötelező oltások.',
+      '<b>Társadalombiztosítás:</b> gondoskodik a tagjairól (pl. nyugdíj, betegség, baleset).',
+      'Adók.'
+    ] },
+    { h: 'Demokratikus irányzatok', l: [
+      '<b>Szociáldemokrácia:</b> az alsó osztályok felemelkedéséért harcol.',
+      '<b>Liberalizmus:</b> legfőbb érték a szabadság és a folyamatos haladás.',
+      '<b>Konzervativizmus:</b> a rend, a biztonság, a hagyományok szószólója.'
+    ] },
+    { h: 'Szélsőséges irányzatok', l: [
+      '<b>Kommunizmus:</b> osztályharc, tökéletes egyenlőség, az állam mindenkiről gondoskodik.',
+      '<b>Anarchizmus:</b> teljesen mást vallanak, mint a többi ember; mindent rossznak tartanak, ami egy rendszerbe esik; terrorizmus.',
+      '<b>Rasszizmus:</b> nem politikai irányzat, de terjedőben van.',
+      '<b>Antiszemitizmus:</b> a zsidók megkülönböztetése, később eltávolítása; Franciaország és Oroszország a központja.',
+      { s: '<b>Nacionalizmus:</b> a saját nemzetet védi (patriotizmus).', l: ['<b>Sovinizmus:</b> túlzó nacionalizmus, más népek ellen gyűlöletet kelt.'] },
+      '<b>Irredentizmus:</b> más néppel szemben akár egy másik ország területét is el akarja venni.'
+    ] }
+  ] },
+
+  valsag: { secs: [
+    { h: 'A válság három oka', l: [
+      'A <b>társadalmi problémák</b> élesedtek a fejlődés miatt (nincs munka).',
+      'A <b>nemzetiségek</b> egyre többet követelnek.',
+      'A <b>magyar függetlenségi mozgalom</b> felélénkül (a dualizmus ellen).',
+      '→ Elindul a dualizmus válsága.'
+    ] },
+    { h: 'Új pártok alakulnak', l: [
+      { s: '<b>MSZDP</b> (Szociáldemokrata Párt)', l: ['általános választójog kiharcolása', 'munkakörülmények javítása'] },
+      { s: '<b>Katolikus Néppárt</b>', l: ['vallási alapon áll, a munkásokat támogatja'] },
+      '<b>Függetlenségi és 48-as Párt</b>'
+    ] },
+    { h: 'Koalíciós válság (1905)', l: [
+      '<b>1905-ben</b> az ellenzék győz, de Ferenc József nem a győztes koalíciót kérte fel kormányalakításra.',
+      'Az ellenzék tiltakozik → megrendítették a dualizmust.',
+      '+ <i>A király ehelyett nem parlamenti, „darabont” kormányt nevezett ki (Fejérváry Géza).</i>'
+    ] },
+    { h: 'Obstrukció és zsebkendőszavazás', l: [
+      '<b>Obstrukció:</b> agyonbeszélik az ülést (parlament). Az ellenzék kísérlete a kormánytöbbség akadályozására.',
+      '<b>Zsebkendőszavazás</b> → vége az ülésnek. + <i>(1912)</i>',
+      'Tisza István az új kormányfő.'
+    ] },
+    { h: 'Tisza István 2. miniszterelnöksége (Nemzeti Munkapárt)', l: [
+      '<b>1910-ben</b> győznek.',
+      '<b>Véderőjavaslat</b> (az ország biztonsága minden felett); választójog.',
+      'Legfőbb cél: a <b>dualizmus fenntartása</b>.',
+      { s: 'Az obstrukciót letörni és keresztülvinni a véderőjavaslatot', l: ['az ereje növekedett', '<b>1913-ban</b> miniszterelnök lett'] },
+      'Első miniszterelnöksége: 1903–1905.'
+    ] }
+  ] },
+
+  kult: { secs: [
+    { h: 'Háttér', l: [
+      '<b>Városiasodás:</b> Budapest gyorsan fejlődött.',
+      '<b>Polgárosodás:</b> nőtt az olvasóközönség és a sajtó szerepe.',
+      '<b>Nemzeti kultúra:</b> erősödött a magyar nyelv és identitás szerepe.',
+      'A fejlődés nem minden társadalmi réteget érintett egyformán.'
+    ] },
+    { h: 'Oktatás', l: [
+      '<b>1868: népoktatási törvény</b> – Eötvös József. 6–12 éves korban tankötelezettség.',
+      'Nőtt az iskolák és az írni-olvasni tudók száma.',
+      '<b>1891: kisdedóvási törvény.</b>'
+    ] },
+    { h: 'Tudomány és felsőoktatás', l: [
+      'Bővült a felsőoktatás és a szakemberképzés (egyetemek).',
+      'A <b>Magyar Tudományos Akadémia</b> fontos tudományos központ maradt.',
+      '<b>Eötvös Loránd</b> és <b>Semmelweis Ignác</b> neve nemzetközileg is ismert.'
+    ] },
+    { h: 'Irodalom és sajtó', l: [
+      '<b>Jókai Mór:</b> népszerű, romantikus regények.',
+      '<b>Mikszáth Kálmán:</b> humor és társadalomkritika.',
+      '<b>Ady Endre:</b> a modern magyar költészet megújítója.',
+      '<b>1908:</b> elindult a <b>Nyugat</b> folyóirat.'
+    ] },
+    { h: 'Zene', l: [
+      '<b>Liszt Ferenc:</b> a magyar zenei élet nemzetközi hírű alakja.',
+      '<b>Erkel Ferenc:</b> a magyar opera és nemzeti zene meghatározó zeneszerzője.',
+      '<b>Bartók és Kodály:</b> népzenegyűjtésük új irányt adott a zenének.'
+    ] },
+    { h: 'Színház', l: [
+      '<b>Nemzeti Színház:</b> a magyar nyelvű színjátszás fontos intézménye.',
+      '<b>Operaház:</b> 1884-ben nyílt meg Budapesten.',
+      'A színház a városi polgárság kedvelt programja lett.'
+    ] },
+    { h: 'Képzőművészet', l: [
+      '<b>Munkácsy Mihály:</b> nemzetközi sikereket arató festő.',
+      '<b>Szinyei Merse Pál:</b> a modern magyar festészet úttörője.',
+      '<b>Nagybánya:</b> a művésztelep a modern festészet fontos központja lett.'
+    ] },
+    { h: 'Építészet és Budapest', l: [
+      '<b>Operaház:</b> Ybl Miklós – 1884.',
+      '<b>Országház:</b> Steindl Imre – 1885–1904.',
+      '<b>Iparművészeti Múzeum:</b> Lechner Ödön – szecesszió.',
+      'Jellemző stílusok: <b>historizmus, eklektika, szecesszió</b>.',
+      '+ <i>A millenniumi ünnepségek (1896) idejére készült többek között a Vajdahunyad vára, a Hősök tere és a kontinens első földalatti vasútja Budapesten.</i>'
+    ] },
+    { h: 'A korszak öröksége', l: [
+      'Fejlődött az oktatás és a tudomány.',
+      'Gazdagodott az irodalmi és művészeti élet.',
+      'Budapest fontos kulturális központtá vált.',
+      'A hagyományok mellett megjelentek a modern irányzatok.'
+    ] }
+  ] },
+
+  sport: { secs: [
+    { h: 'Sportolási lehetőségek', l: ['vívás, kerékpározás, torna, labdarúgás, evezés, úszás, lovaglás'] },
+    { h: 'Sporttörténeti események', k: 'sporttl' },
+    { h: 'Első újkori olimpia (1896, Athén)', l: [
+      '<b>14 ország</b>, <b>9 sport</b>.',
+      'Magyar Királyság: <b>2 arany, 1 ezüst, 3 bronz</b>.'
+    ] },
+    { h: 'Hajós Alfréd', l: [
+      'Zsidó származású építészmérnök.',
+      'Labdarúgó, úszó, tornász.',
+      '<b>1896, Athén: 2-szeres olimpiai bajnok.</b>',
+      'Később labdarúgó-szövetségi kapitány és játékvezető.'
+    ] },
+    { h: 'További olimpiai sikerek', l: [
+      '<b>1900:</b> Bauer Rezső – atlétika.',
+      '<b>1904:</b> Halmay Zoltán – úszás (2 arany).',
+      '<b>1908:</b> Weisz Richárd – birkózás.',
+      '<b>1908, 1912:</b> Fuchs Jenő – vívás (csapat és egyéni). Csapattársak: Gerde Oszkár, Tóth Péter, Werkner Lajos, Földes Dezső.',
+      '<b>1912:</b> Prokopp Sándor – sportlövészet.'
+    ] },
+    { h: 'Nem olimpiai sportsikerek', l: [
+      '<b>Kronberger Lili</b> – műkorcsolya-világbajnok.',
+      '<b>Földváry Tibor</b> – műkorcsolya nemzetközi bajnok.',
+      '<b>Halmay Zoltán</b> – úszás, világcsúcs.',
+      '<b>Hajós Alfréd</b> – úszás, Európa-bajnok.'
+    ] }
+  ] }
+};
+
+var PMS = [
+  ['gr. Andrássy Gyula', '1867–1871', 'Az első kormány a kiegyezés után.'],
+  ['Tisza Kálmán', '1875–1890', 'A „Generális”; Szabadelvű Párt.'],
+  ['Wekerle Sándor', '1892–1895', 'Az első polgári miniszterelnök; később még 2× kormányfő.'],
+  ['Széll Kálmán', '1899–1903', ''],
+  ['Tisza István', '1903–1905', 'Később még volt kormányfő (1913–).']
+];
+
+/* Idővonal: [év, esemény (évszám nélkül), fejezet, évszám-kérdés?, részlet] */
+var TL = [
+  [1850, 'Megszűnik a belső vámhatár Ausztria és Magyarország között', 'bach', 0, '+ A Bach-korszak egyik gazdasági következménye (kiegészítés).'],
+  [1851, 'Kossuth kütahyai alkotmányterve', 'bach', 1, 'Cél: polgári demokratikus mintaállam.'],
+  [1853, 'Úrbéri pátens', 'bach', 1, 'Jobbágyfelszabadítás; kötvényes kártalanítás, a birtokos nemesség tönkremegy.'],
+  [1856, 'Párizsi béke (a krími háború vége): Ausztria elszigetelődik', 'osztrak', 0, '+ Az évszám kiegészítés.'],
+  [1859, 'Itáliai háború: Ausztria belátja, hogy át kell szervezni a birodalmat', 'osztrak', 1, ''],
+  [1860, 'Októberi diploma', 'osztrak', 1, 'Egységes birodalmi gyűlés, az 1847-es helyzet rekonstruálása.'],
+  [1861, 'Februári pátens; az országgyűlés a feliratot fogadja el, majd feloszlatják', 'osztrak', 1, 'Felirat (Deák) 155 : 152 győz a határozat (Teleki László) ellen.'],
+  [1865, 'Deák Húsvéti cikke a Pesti Naplóban', 'osztrak', 1, 'Három feltétel: birodalom biztonsága, 1848-as alkotmány, alkotmányosság Ausztriában.'],
+  [1866, 'Königgrätzi csata: Poroszország legyőzi Ausztriát', 'osztrak', 1, 'A „kisnémet” egység valósul meg, a Habsburgok gyengülnek.'],
+  [1867, 'Kiegyezés: létrejön az Osztrák–Magyar Monarchia', 'kieg', 1, 'Az első kormány: Andrássy Gyula.'],
+  [1868, 'Horvát–magyar kiegyezés', 'kieg', 1, 'A horvátokat politikai nemzetként ismerik el.'],
+  [1868, 'Nemzetiségi törvény (Eötvös József)', 'rendszer', 1, 'Nyelvhasználat, nemzetiségi iskolák és egyesületek.'],
+  [1868, 'Népoktatási törvény: tankötelezettség', 'kult', 1, '6–12 éves korig.'],
+  [1868, 'Megalakul az Általános Munkásegylet', 'rendszer', 1, ''],
+  [1873, 'Budapest létrejön (Pest, Buda és Óbuda egyesítése)', 'gazd', 1, 'Ugyanebben az évben gazdasági válság.'],
+  [1875, 'Fúzió: létrejön a Szabadelvű Párt', 'rendszer', 1, 'Deák-párt + Balközép Párt. Tisza Kálmán miniszterelnök (1890-ig).'],
+  [1875, 'Filoxéra: a szőlők fele kipusztul', 'gazd', 1, ''],
+  [1875, 'Megalakul a Magyar Atlétikai Club', 'sport', 1, ''],
+  [1878, 'Osztrák–Magyar Bank (jegybank)', 'gazd', 1, ''],
+  [1884, 'Megnyílik az Operaház (Ybl Miklós)', 'kult', 1, ''],
+  [1885, 'Magyarországi Tornaegyletek Szövetsége', 'sport', 1, ''],
+  [1885, 'Megkezdődik az Országház építése (Steindl Imre)', 'kult', 0, 'Elkészül: 1904.'],
+  [1890, 'Véget ér Tisza Kálmán miniszterelnöksége', 'rendszer', 0, '1875 óta volt kormányfő.'],
+  [1891, 'Kisdedóvási törvény', 'kult', 1, ''],
+  [1892, 'Wekerle Sándor, az első polgári miniszterelnök kormánya', 'allam', 0, '1895-ig.'],
+  [1895, 'Kötelező állami anyakönyvezés és polgári házasság', 'allam', 1, 'Állam és egyház szétválasztása.'],
+  [1896, 'Első újkori olimpia, Athén', 'sport', 1, 'Hajós Alfréd 2 aranyérme. 14 ország, 9 sport.'],
+  [1899, 'Széll Kálmán miniszterelnök', 'rendszer', 0, '1903-ig.'],
+  [1901, 'Magyar Labdarúgó Szövetség', 'sport', 1, ''],
+  [1903, 'Tisza István első miniszterelnöksége', 'valsag', 0, '1905-ig.'],
+  [1904, 'Elkészül az Országház', 'kult', 0, ''],
+  [1905, 'Koalíciós válság: az ellenzék győz, de a király nem őket kéri fel', 'valsag', 1, 'Megrendül a dualizmus.'],
+  [1908, 'Elindul a Nyugat folyóirat', 'kult', 1, ''],
+  [1908, 'Olimpiai bajnok: Weisz Richárd (birkózás), Fuchs Jenő (vívás)', 'sport', 0, ''],
+  [1910, 'A Nemzeti Munkapárt választási győzelme', 'valsag', 1, ''],
+  [1912, 'Zsebkendőszavazás a véderőjavaslat idején', 'valsag', 1, '+ Az évszám kiegészítés.'],
+  [1913, 'Tisza István második miniszterelnöksége', 'valsag', 1, 'Cél: a dualizmus fenntartása.']
+];
+
+/* Fogalmak: [fejezet, fogalom, meghatározás] */
+var GL = [
+  ['bach', 'Bach-korszak', 'A szabadságharc utáni központosított birodalmi kormányzás: 5 kerület, az országgyűlés és a megyei önkormányzatok megszüntetése, osztrák adórendszer, törvények, közoktatás, hadsereg, csendőrség, rendőrség.'],
+  ['bach', 'Úrbéri pátens (1853)', 'A jobbágyfelszabadítás rendelete. Az állam kötvényekben kártalanította a földbirtokosokat (5–8 év múlva) → a birtokos nemesség tönkrement.'],
+  ['bach', 'Passzív rezisztencia', 'Néma tiltakozás, a fegyveres harc elvetése; ragaszkodás az áprilisi törvényekhez. Vezetője: Deák Ferenc.'],
+  ['bach', 'Emigráció', 'A forradalom szellemének életben tartása külföldről (Kossuth és hívei).'],
+  ['bach', 'Kütahyai alkotmányterv (1851)', 'Kossuth terve: polgári demokratikus mintaállam.'],
+  ['bach', 'Gabonakonjunktúra', 'A gabona iránti nagy kereslet és a magas árak kora; a belső vámhatár megszűnésével az agrártermelés fellendült.'],
+  ['osztrak', 'Krími háború', 'A párizsi béke fő vesztese Oroszország, Ausztria pedig elszigetelődött.'],
+  ['osztrak', 'Októberi diploma (1860)', 'Ausztria átszervezési kísérlete: egységes birodalmi gyűlés, az 1847-es helyzet rekonstruálása.'],
+  ['osztrak', 'Februári pátens (1861)', 'Az Októberi diploma kiegészítése (kancellária, helytartótanács). Az országgyűlés nem fogadta el.'],
+  ['osztrak', 'Felirat', 'Deák javaslata 1861-ben: elismeri, hogy Ferenc József király. 155 : 152 arányban győzött.'],
+  ['osztrak', 'Határozat', 'Teleki László javaslata 1861-ben: Ferenc József nem király.'],
+  ['osztrak', 'Húsvéti cikk (1865)', 'Deák cikke a Pesti Naplóban. Három feltétel: a birodalom biztonsága, az 1848-as alkotmány visszaállítása, alkotmányosság Ausztriában.'],
+  ['osztrak', 'Königgrätzi csata (1866)', 'Poroszország legyőzte Ausztriát („kisnémet” egység). A gyengülő Habsburgoknak ki kellett egyezniük a magyarokkal.'],
+  ['kieg', 'Kiegyezés (1867)', 'Az uralkodó és a magyar politikai vezetők megállapodása; létrejön az Osztrák–Magyar Monarchia.'],
+  ['kieg', 'Dualizmus', 'Két egyenrangú állam (Ausztria és Magyarország) szövetsége közös uralkodóval.'],
+  ['kieg', 'Paritás', 'Egyenlőség: a jogok 50–50%-a.'],
+  ['kieg', 'Kvóta', 'Arány: a közös kiadásokhoz való hozzájárulás mértéke (Magyarország: 30%).'],
+  ['kieg', 'Pragmatica Sanctio', 'A kiegyezés jogalapja.'],
+  ['kieg', 'Delegáció', 'A két parlament küldöttsége. Közös miniszterek vannak, de közös parlament nincs, ezért a delegációk tárgyalják a közös ügyeket.'],
+  ['kieg', 'Közös ügyek', 'Külügy, hadügy és ezek finanszírozása (közös pénzügy).'],
+  ['kieg', 'Közös érdekű ügyek', 'Közös vámterület, közös jegybank, közös államadósság átvállalása.'],
+  ['kieg', 'Monarchie auf Kündigung', '„Felmondásra szóló monarchia”: a közös érdekű ügyeket időszakonként újra kellett tárgyalni.'],
+  ['kieg', 'Alkotmányos királyság', 'Az abszolutizmus helyébe lépő államforma: az uralkodó hatalmát alkotmány korlátozza.'],
+  ['kieg', 'Horvát–magyar kiegyezés (1868)', 'A horvátokat politikai nemzetként ismerték el, területi autonómiájukat meghagyták.'],
+  ['kieg', 'Közjogi kérdés', 'Az ország és Ausztria közötti viszony kérdése. A korszak pártjait ez választotta el egymástól.'],
+  ['rendszer', 'Fúzió (1875)', 'Két párt egyesülése: Deák-párt + Balközép Párt = Szabadelvű Párt.'],
+  ['rendszer', 'Szabadelvű Párt', 'A fúzióból létrejött kormánypárt; Tisza Kálmán pártja.'],
+  ['rendszer', 'Nemzetiségi törvény (1868)', 'Eötvös József törvénye: széles körű nyelvhasználat, nemzetiségi iskolahálózatok és egyesületek.'],
+  ['rendszer', 'Eötvös József', 'Vallás- és közoktatásügyi miniszter; a nemzetiségi törvény és a népoktatási törvény (1868) megalkotója.'],
+  ['rendszer', 'Általános Munkásegylet (1868)', 'A kialakuló munkásság szervezete.'],
+  ['rendszer', 'Tisza Kálmán („Generális”)', 'Miniszterelnök 1875–1890 között; az 1873-as gazdasági válság után lett kormányfő.'],
+  ['rendszer', 'Közigazgatási reform', 'Tisza Kálmán idején a megyerendszer átalakítása.'],
+  ['rendszer', 'Andrássy Gyula', 'Gróf; az első miniszterelnök a kiegyezés után.'],
+  ['rendszer', 'Wekerle Sándor', 'Az első polgári miniszterelnök; polgári házasság, állam és egyház szétválasztása.'],
+  ['rendszer', 'Széll Kálmán', 'Miniszterelnök 1899–1903 között.'],
+  ['gazd', 'Belterjes gazdálkodás', 'Ugar helyett takarmánynövények termesztése, az állatok ipari hasznosítása (marha → tej).'],
+  ['gazd', 'Filoxéra (1875)', 'Szőlőbetegség; a szőlők fele kipusztult.'],
+  ['gazd', 'Növénynemesítés', 'Jobb, termékenyebb fajták kialakítása; ekkor kezdődött.'],
+  ['gazd', 'Sugaras vasúthálózat', 'Összeköti a belső és a külső kereskedelmi hálózatot → egységes nemzeti piac.'],
+  ['gazd', 'Baross Gábor', 'Egységes vasúti rendszer, a MÁV létrehozása.'],
+  ['gazd', 'Tisza-szabályozás (gátépítés)', 'Európa legnagyobb gátrendszere: árvízvédelem, munkahelyek, hajózható folyó, mezőgazdasági fejlődés.'],
+  ['gazd', 'Közös vámterület', 'Biztos piacot jelentett a gabona- és malomiparnak.'],
+  ['gazd', 'Budapesti malomipar', 'Annyi lisztet termelt, mint az egész országban máshol együtt; az élelmiszeripar csúcsa.'],
+  ['gazd', 'Ganz Gépgyár, Óbudai Hajógyár, MÁVAG', 'A gépipar és a járműgyártás nagy üzemei.'],
+  ['gazd', 'Vasipar központjai', 'Ózd, Miskolc, Salgótarján.'],
+  ['gazd', 'Osztrák–Magyar Bank (1878)', 'Közös jegybank.'],
+  ['gazd', 'Budapest (1873)', 'Pest, Buda és Óbuda egyesítésével létrejött főváros.'],
+  ['tars', 'Nagybirtokosok', 'Kevesen vannak, de a földek kb. 1/3-a az övék: gróf, herceg, báró.'],
+  ['tars', 'Dzsentri', 'Közép- és kisbirtokosok; fokozatosan elvesztették a birtokukat, állami és megyei hivatalnokok lettek; megtartották az úri életmódot.'],
+  ['tars', 'Nagypolgárság', 'Szűk, de nagyon gazdag réteg; nagy részük zsidó származású; gyorsan asszimilálódtak a nagyurakhoz.'],
+  ['tars', 'Úri középosztály', 'A dzsentrik és a városi polgárok; párbajképesek, érettségizettek.'],
+  ['tars', 'Agrárproletárok, uradalmi cselédség', 'A földbirtokos–paraszti oldal legalsó rétegei a társadalmi piramisban.'],
+  ['tars', 'Társadalmi mobilitás', 'A rétegek közötti átjárás lehetősége. Angliában erős volt: a szegény mezei munkás is felemelkedhetett a középosztályba.'],
+  ['allam', 'Polgári házasság és anyakönyvezés', 'Az állam vezeti az anyakönyvet, és az állam előtt kötik a házasságot (kötelező: 1895).'],
+  ['allam', 'Állam és egyház szétválasztása', 'Wekerle Sándor kormányának egyházpolitikai programja.'],
+  ['allam', 'Keresztényszocializmus', 'XIII. Leó pápa nevéhez kötődik; a szegényekért.'],
+  ['allam', 'Szociáldemokrácia', 'Az alsó osztályok felemelkedéséért harcol.'],
+  ['allam', 'Liberalizmus', 'Legfőbb érték a szabadság és a folyamatos haladás.'],
+  ['allam', 'Konzervativizmus', 'A rend, a biztonság és a hagyományok szószólója.'],
+  ['allam', 'Kommunizmus', 'Osztályharc, tökéletes egyenlőség, az állam mindenkiről gondoskodik.'],
+  ['allam', 'Anarchizmus', 'Szélsőséges irányzat: mindent rossznak tartanak, ami egy rendszerbe esik; terrorizmus.'],
+  ['allam', 'Rasszizmus', 'Nem politikai irányzat, de terjedőben volt.'],
+  ['allam', 'Antiszemitizmus', 'A zsidók megkülönböztetése, később eltávolítása; központja Franciaország és Oroszország.'],
+  ['allam', 'Nacionalizmus', 'A saját nemzetet védi (patriotizmus).'],
+  ['allam', 'Sovinizmus', 'Túlzó nacionalizmus: más népek ellen gyűlöletet kelt.'],
+  ['allam', 'Irredentizmus', 'Más néppel szemben akár egy másik ország területét is el akarja venni.'],
+  ['allam', 'Társadalombiztosítás', 'Az állam gondoskodik a tagjairól (pl. nyugdíj, betegség, baleset).'],
+  ['allam', 'Közegészségügy', 'Az állam figyelni kezd a higiéniára; kötelező oltások.'],
+  ['valsag', 'A válság három oka', 'Társadalmi problémák (nincs munka), a nemzetiségek követelései, a magyar függetlenségi mozgalom felélénkülése.'],
+  ['valsag', 'MSZDP', 'Szociáldemokrata Párt: általános választójog kiharcolása, a munkakörülmények javítása.'],
+  ['valsag', 'Katolikus Néppárt', 'Vallási alapon áll, a munkásokat támogatja.'],
+  ['valsag', 'Függetlenségi és 48-as Párt', 'A dualizmus válságának idején alakult új párt; a magyar függetlenségi mozgalom pártja.'],
+  ['valsag', 'Koalíciós válság (1905)', 'Az ellenzék győzött, de Ferenc József nem a győztes koalíciót kérte fel kormányalakításra; az ellenzék tiltakozott → megrendült a dualizmus.'],
+  ['valsag', 'Obstrukció', 'Az ellenzék kísérlete a kormánytöbbség akadályozására: agyonbeszélik az ülést (parlament).'],
+  ['valsag', 'Zsebkendőszavazás', 'Az obstrukciót megtörő szavazás: vége az ülésnek.'],
+  ['valsag', 'Véderőjavaslat', 'Tisza István szerint az ország biztonsága minden felett áll; ezt akarta keresztülvinni.'],
+  ['valsag', 'Nemzeti Munkapárt', 'Tisza István pártja; 1910-ben győzött.'],
+  ['kult', 'Népoktatási törvény (1868)', 'Eötvös József törvénye: 6–12 éves korig tankötelezettség.'],
+  ['kult', 'Kisdedóvási törvény (1891)', 'Az óvodai nevelés törvényi szabályozása.'],
+  ['kult', 'Magyar Tudományos Akadémia', 'A korszak fontos tudományos központja.'],
+  ['kult', 'Eötvös Loránd', 'Tudós, akinek neve nemzetközileg is ismert.'],
+  ['kult', 'Semmelweis Ignác', 'Orvos, akinek neve nemzetközileg is ismert.'],
+  ['kult', 'Jókai Mór', 'Népszerű, romantikus regények írója.'],
+  ['kult', 'Mikszáth Kálmán', 'Humor és társadalomkritika.'],
+  ['kult', 'Ady Endre', 'A modern magyar költészet megújítója.'],
+  ['kult', 'Nyugat (1908)', 'Folyóirat; a modern magyar irodalom fóruma.'],
+  ['kult', 'Liszt Ferenc', 'A magyar zenei élet nemzetközi hírű alakja.'],
+  ['kult', 'Erkel Ferenc', 'A magyar opera és a nemzeti zene meghatározó zeneszerzője.'],
+  ['kult', 'Bartók és Kodály', 'Népzenegyűjtésük új irányt adott a zenének.'],
+  ['kult', 'Nemzeti Színház', 'A magyar nyelvű színjátszás fontos intézménye.'],
+  ['kult', 'Operaház (1884)', 'Ybl Miklós tervezte; 1884-ben nyílt meg Budapesten.'],
+  ['kult', 'Munkácsy Mihály', 'Nemzetközi sikereket arató festő.'],
+  ['kult', 'Szinyei Merse Pál', 'A modern magyar festészet úttörője.'],
+  ['kult', 'Nagybánya', 'Művésztelep, a modern festészet fontos központja.'],
+  ['kult', 'Országház', 'Steindl Imre tervezte; 1885–1904.'],
+  ['kult', 'Iparművészeti Múzeum', 'Lechner Ödön tervezte; szecesszió.'],
+  ['kult', 'Építészeti stílusok', 'Historizmus, eklektika, szecesszió.'],
+  ['sport', 'Első újkori olimpia (1896)', 'Athén; 14 ország, 9 sport. Magyar Királyság: 2 arany, 1 ezüst, 3 bronz.'],
+  ['sport', 'Hajós Alfréd', 'Építészmérnök; 1896-ban Athénban kétszeres olimpiai bajnok úszó; labdarúgó, később szövetségi kapitány és játékvezető.'],
+  ['sport', 'Magyar Atlétikai Club (1875)', 'Korai magyar sportegyesület.'],
+  ['sport', 'Magyarországi Tornaegyletek Szövetsége (1885)', 'A tornaegyletek országos szövetsége.'],
+  ['sport', 'Magyar Labdarúgó Szövetség (1901)', 'A labdarúgás országos szövetsége.'],
+  ['sport', 'Kronberger Lili', 'Műkorcsolya-világbajnok.'],
+  ['sport', 'Földváry Tibor', 'Műkorcsolya nemzetközi bajnok.'],
+  ['sport', 'Halmay Zoltán', 'Úszó, világcsúcstartó; 1904-ben két olimpiai arany.'],
+  ['sport', 'Weisz Richárd', 'Birkózó; 1908-ban olimpiai bajnok.'],
+  ['sport', 'Fuchs Jenő', 'Vívó; 1908-ban és 1912-ben csapat- és egyéni olimpiai bajnok.'],
+  ['sport', 'Bauer Rezső', 'Atléta; 1900-ban olimpiai bajnok.'],
+  ['sport', 'Prokopp Sándor', 'Sportlövő; 1912-ben olimpiai bajnok.']
+];
+
+/* Kérdésbank. A feleletválasztósnál az ELSŐ válasz a helyes (futáskor összekeverjük). */
+var QB = [];
+(function () {
+  var cnt = {};
+  function id(t) { cnt[t] = (cnt[t] || 0) + 1; return t + '-' + cnt[t]; }
+  function mc(t, q, opts, exp) { QB.push({ id: id(t), t: t, k: 'mc', q: q, opts: opts, exp: exp || '' }); }
+  function tf(t, q, val, exp) { QB.push({ id: id(t), t: t, k: 'tf', q: q, val: val, exp: exp || '' }); }
+  function yr(t, q, a, exp) { QB.push({ id: id(t), t: t, k: 'y', q: q, a: a, exp: exp || '' }); }
+
+  /* Bach-korszak */
+  mc('bach', 'Hány kerületre osztották Magyarországot a Bach-korszakban?', ['5', '3', '7', '12'], 'Magyarországot feldarabolták: 5 kerület.');
+  mc('bach', 'Melyik NEM jellemezte a Bach-korszak berendezkedését?', ['Az országgyűlés rendszeres ülésezése', 'Osztrák adórendszer', 'Osztrák mintájú törvények', 'Osztrák csendőrség és rendőrség'], 'Az országgyűlést és a megyei önkormányzatokat megszüntették.');
+  yr('bach', 'Melyik évben jelent meg az úrbéri pátens?', 1853, 'Úrbéri pátens: 1853, a jobbágyfelszabadítás rendelete.');
+  mc('bach', 'Mi lett az úrbéri pátens egyik következménye?', ['A birtokos nemesség tönkrement', 'A jobbágyság megmaradt', 'A nemesek adómentességet kaptak', 'A földek az államra szálltak'], 'Az állam kötvényekben kártalanított, 5–8 év múlva váltotta be őket → a birtokos nemesség tönkrement.');
+  mc('bach', 'Ki volt a passzív ellenállás vezetője?', ['Deák Ferenc', 'Kossuth Lajos', 'Teleki László', 'Andrássy Gyula'], 'Deák Ferenc és hívei a néma tiltakozás, a passzív rezisztencia útján jártak.');
+  mc('bach', 'Hol telepedett le Kossuth az emigrációban?', ['Torinóban', 'Bécsben', 'Pesten', 'Berlinben'], 'Kossuth Torinóban telepedett le.');
+  yr('bach', 'Melyik évben készült Kossuth kütahyai alkotmányterve?', 1851, 'Kütahyai alkotmányterv: 1851.');
+  mc('bach', 'Mi volt Kossuth kütahyai alkotmánytervének célja?', ['Polgári demokratikus mintaállam', 'Abszolút monarchia', 'Osztrák–magyar közös állam', 'A rendi alkotmány visszaállítása'], 'Cél: polgári demokratikus mintaállam.');
+  tf('bach', 'A passzív ellenállók ragaszkodtak az áprilisi törvényekhez.', true, 'Igen. A birtokos nemesség kitartott az elvei mellett, és az áprilisi törvényekhez ragaszkodott.');
+  tf('bach', 'A Bach-korszakban a belső vámhatár megmaradt Ausztria és Magyarország között.', false, 'A belső vámhatár eltűnt, ezért az agrártermelés fellendült.');
+  mc('bach', 'Melyik NEM volt az ellenállás formája?', ['Koalíciós kormányzás', 'Passzív ellenállás', 'Fegyveres akciók', 'Emigráció'], 'Az ellenállás formái: passzív, fegyveres akciók, emigráció.');
+  mc('bach', 'Miért fellendült az agrártermelés az 1850-es években?', ['Megszűnt a belső vámhatár, és nagy volt a kereslet a gabonára', 'Megszűnt a hadsereg fenntartásának költsége', 'Az állam átvette a nagybirtokokat', 'Visszaállították a jobbágyi szolgáltatásokat'], 'Nincs belső vámhatár → agrártermelés fellendül (gabonakonjunktúra).');
+  mc('bach', 'Mi okozta az állam eladósodását a Bach-korszakban?', ['A hadsereg, a rendőrség és a hivatalnokok fenntartása', 'A gabonaexport összeomlása', 'A vasútépítések leállítása', 'Az úrbéri pátens eltörlése'], 'Az állam azért adósodott el, mert a hadsereg, a rendőrség és a hivatalnokok fenntartása sokba került.');
+
+  /* Ausztria és a magyar válasz */
+  mc('osztrak', 'Melyik háború végén (párizsi béke) maradt elszigetelten Ausztria?', ['Krími háború', 'Porosz–osztrák háború', 'Itáliai háború', 'Napóleoni háborúk'], 'A párizsi béke a krími háborút zárta le.');
+  mc('osztrak', 'Mi volt az Októberi diploma (1860) lényege?', ['Egységes birodalmi gyűlés, az 1847-es helyzet rekonstruálása', 'Az áprilisi törvények visszaállítása', 'Magyarország függetlenségének elismerése', 'A kiegyezés megkötése'], 'Ausztria átszervezési kísérlete.');
+  yr('osztrak', 'Melyik évben adták ki a Februári pátenst?', 1861, 'Februári pátens: 1861.');
+  mc('osztrak', 'Ki javasolta 1861-ben a feliratot, és ki a határozatot?', ['Felirat: Deák; határozat: Teleki László', 'Felirat: Teleki László; határozat: Deák', 'Felirat: Kossuth; határozat: Deák', 'Felirat: Andrássy; határozat: Teleki László'], 'Deák – felirat, Teleki László – határozat.');
+  mc('osztrak', 'Mit jelentett volna Deák feliratának elfogadása?', ['Elismerik, hogy Ferenc József a magyarok királya', 'Nem ismerik el Ferenc Józsefet királynak', 'Kimondják a függetlenséget', 'Elfogadják a Februári pátenst'], 'Deák: a felirat elismeri, hogy Ferenc József király. Teleki: a határozat szerint nem király.');
+  mc('osztrak', 'Hogyan döntött az országgyűlés 1861-ben?', ['155 : 152 arányban a felirat győzött', 'Egyhangúlag a határozat győzött', 'Elfogadta a Februári pátenst', 'Nem szavazott'], '155 : 152, a felirat győzött.');
+  mc('osztrak', 'Mi lett Ferenc József reakciója a feliratra?', ['Nem fogadta el, és az országgyűlést feloszlatta', 'Azonnal elfogadta', 'Visszaállította az áprilisi törvényeket', 'Lemondott a magyar trónról'], 'Ferenc József az országgyűlést érdemi döntés nélkül feloszlatta.');
+  mc('osztrak', 'Hol jelent meg Deák Húsvéti cikke?', ['Pesti Napló', 'Nyugat', 'Magyar Hírlap', 'Budapesti Hírlap'], 'Pesti Napló, 1865.');
+  yr('osztrak', 'Melyik évben jelent meg a Húsvéti cikk?', 1865, 'Húsvéti cikk: 1865. április 16.');
+  mc('osztrak', 'Melyik NEM volt a Húsvéti cikk feltétele?', ['A teljes magyar függetlenség kikiáltása', 'A Habsburg-birodalom biztonsága', 'Az 1848-as alkotmány visszaállítása', 'Alkotmányosság Ausztriában'], 'A három feltétel: birodalom biztonsága, 1848-as alkotmány, alkotmányosság Ausztriában.');
+  yr('osztrak', 'Melyik évben volt a königgrätzi csata?', 1866, 'Königgrätz: 1866.');
+  mc('osztrak', 'Mi következett a königgrätzi vereségből?', ['Gyengült a birodalom, ki kellett egyezni a magyarokkal', 'Magyarország elszakadt', 'Ausztria megnyerte a háborút', 'Poroszország elfoglalta Bécset'], 'Poroszország győzött (kisnémet egység), a Habsburgok gyengültek → ki kell egyezni a 2. legerősebb nemzettel.');
+  tf('osztrak', 'Az Októberi diploma a Februári pátens kiegészítése volt.', false, 'Fordítva: az 1861-es Februári pátens egészítette ki az 1860-as Októberi diplomát.');
+  mc('osztrak', 'Mit ismert fel Ausztria az 1859-es itáliai háború után?', ['Hogy a korábbi külpolitika nem folytatható, át kell szervezni a birodalmat', 'Hogy Magyarországot el kell engedni', 'Hogy Poroszországgal kell szövetkeznie', 'Hogy köztársasággá kell válnia'], 'Ausztria rádöbbent, hogy át kell szervezni a birodalmat.');
+
+  /* A kiegyezés */
+  yr('kieg', 'Melyik évben jött létre a kiegyezés?', 1867, 'Kiegyezés: 1867.');
+  mc('kieg', 'Ki alakította meg az első kormányt a kiegyezés után?', ['Andrássy Gyula', 'Tisza Kálmán', 'Deák Ferenc', 'Wekerle Sándor'], 'Megalakul a kormány: Andrássy Gyula.');
+  mc('kieg', 'Melyik NEM közös ügy a Monarchiában?', ['Oktatásügy', 'Külügy', 'Hadügy', 'A közös ügyek finanszírozása'], 'Közös ügy: külügy, hadügy és ezek finanszírozása. Az oktatás, a belügy, a gazdaság és a közlekedés magyar kézben maradt.');
+  mc('kieg', 'Mi volt a kiegyezés jogalapja?', ['Pragmatica Sanctio', 'Aranybulla', 'Áprilisi törvények', 'Októberi diploma'], 'Jogalap: Pragmatica Sanctio.');
+  mc('kieg', 'Mit jelent a delegáció?', ['A két parlament küldöttsége, amely a közös ügyeket tárgyalja', 'A közös parlament', 'A közös uralkodói tanács', 'A hadsereg főparancsnoksága'], 'Közös miniszterek vannak, de közös parlament nincs → delegációk.');
+  mc('kieg', 'Mit jelent a paritás?', ['Egyenlőség', 'Arány', 'Függetlenség', 'Közös vámterület'], 'Paritás → egyenlőség. (Arány → kvóta.)');
+  mc('kieg', 'Mit jelent a kvóta?', ['A közös kiadásokban való részvétel aránya', 'Egyenjogúság', 'Katonai újoncjutalék', 'Vámtarifa'], 'Kvóta → arány.');
+  mc('kieg', 'Hány százalékos kötelezettséget vállalt Magyarország a közös ügyek költségeiből (kvóta)?', ['30%', '50%', '70%', '10%'], '30% kötelezettségvállalás ellenére a jogok 50%-a.');
+  tf('kieg', 'Az Osztrák–Magyar Monarchiának közös parlamentje volt.', false, 'Nem volt közös parlament, csak delegációk.');
+  mc('kieg', 'Ki volt az uralkodó Ausztriában, és ki Magyarországon?', ['Ausztriában császár, Magyarországon király', 'Mindkét helyen császár', 'Mindkét helyen király', 'Ausztriában király, Magyarországon császár'], 'Közös uralkodó: Ausztriában császár, Magyarországon király.');
+  mc('kieg', 'Mit jelent a „Monarchie auf Kündigung”?', ['Felmondásra szóló monarchia: a közös ügyeket időszakonként újra kellett tárgyalni', 'Végleges, megváltoztathatatlan monarchia', 'Birodalmi gyűlés', 'Közös hadsereg'], 'Kündigung = felmondás.');
+  mc('kieg', 'Melyik maradt magyar kézben a kiegyezés után?', ['Gazdaság, belügy, oktatás, közlekedés', 'Külügy', 'Hadügy', 'Közös pénzügy'], 'Magyar kézben: gazdaság, belügy, oktatás, közlekedésügy.');
+  yr('kieg', 'Melyik évben volt a horvát–magyar kiegyezés?', 1868, 'Horvát–magyar kiegyezés: 1868.');
+  mc('kieg', 'Mi volt a horvát–magyar kiegyezés lényege?', ['A horvátokat politikai nemzetként ismerték el', 'Horvátország beolvadt Ausztriába', 'Horvátországot megszüntették', 'Horvátország teljesen független lett'], 'A horvátokat politikai nemzetként ismerték el, a tartomány területi autonómiáját meghagyták.');
+  mc('kieg', 'Mi lépett az abszolutizmus helyébe?', ['Alkotmányos királyság', 'Köztársaság', 'Rendi monarchia', 'Katonai diktatúra'], 'Abszolutizmus → alkotmányos királyság.');
+  mc('kieg', 'Melyik tartozik a közös érdekű ügyek közé?', ['Közös jegybank', 'Hadügy', 'Külügy', 'Nemzetiségi törvény'], 'Közös érdekű ügyek: vámterület, jegybank, államadósság átvállalása.');
+
+  /* A dualizmus politikai rendszere */
+  mc('rendszer', 'Ki alkotta meg az 1868-as nemzetiségi törvényt?', ['Eötvös József', 'Deák Ferenc', 'Tisza Kálmán', 'Andrássy Gyula'], 'Eötvös József, vallás- és közoktatásügyi miniszter.');
+  yr('rendszer', 'Melyik évben fogadták el a nemzetiségi törvényt?', 1868, 'Nemzetiségi törvény: 1868.');
+  mc('rendszer', 'Mit tartalmazott a nemzetiségi törvény?', ['Széles körű nyelvhasználatot, nemzetiségi iskolákat és egyesületeket', 'A magyar nyelv kizárólagosságát', 'Autonóm nemzetiségi területeket', 'A nemzetiségek kitelepítését'], 'Nyelvhasználat, iskolahálózatok és egyesületek.');
+  yr('rendszer', 'Melyik évben történt a Deák-párt és a Balközép Párt fúziója?', 1875, 'Fúzió: 1875.');
+  mc('rendszer', 'Melyik párt jött létre a fúzióval?', ['Szabadelvű Párt', 'Nemzeti Munkapárt', 'Függetlenségi Párt', 'Katolikus Néppárt'], 'Deák-párt + Balközép Párt = Szabadelvű Párt.');
+  mc('rendszer', 'Mi volt a korszak pártjait elválasztó központi kérdés?', ['A közjogi kérdés (a viszony Ausztriához)', 'A választójog', 'A vasútépítés', 'Az egyházpolitika'], 'Központi kérdés a közjogi kérdés volt.');
+  yr('rendszer', 'Melyik évben alakult meg az Általános Munkásegylet?', 1868, 'Általános Munkásegylet: 1868.');
+  mc('rendszer', 'Mi volt Tisza Kálmán beceneve?', ['Generális', 'Kancellár', 'Bán', 'Gróf'], 'Tisza Kálmán, a „Generális”.');
+  mc('rendszer', 'Mi után lett Tisza Kálmán miniszterelnök?', ['Az 1873-as gazdasági válság után', 'Az 1848-as forradalom után', 'A kiegyezés után azonnal', 'Az első világháború után'], 'Az 1873-as gazdasági válság után lett kormányfő az addigi ellenzéki politikus.');
+  mc('rendszer', 'Mi történt a közigazgatásban Tisza Kálmán idején?', ['A megyerendszer átalakítása', 'A megyék megszüntetése', 'Az osztrák kerületek visszaállítása', 'A közigazgatás átadása az egyháznak'], 'Közigazgatási reform: a megyerendszer átalakítása.');
+  mc('rendszer', 'Honnan került ki az állami hivatalnokréteg Tisza Kálmán idején?', ['A földjüket elvesztett dzsentri rétegből', 'A nagypolgárságból', 'A parasztságból', 'A munkásságból'], 'Tisza Kálmán az állami hivatalnokrétegeket a földjüket elvesztett dzsentri rétegéből erősítette.');
+  yr('rendszer', 'Meddig volt Tisza Kálmán miniszterelnök?', 1890, 'Tisza Kálmán: 1875–1890.');
+  mc('rendszer', 'Milyen elvek érvényesültek a gazdaságban Tisza Kálmán idején?', ['Liberális elvek, a tőkés vállalkozások támogatása', 'Tervgazdaság', 'Teljes állami monopólium', 'Céhes kötöttségek'], 'Gazdaságban: liberális elvek.');
+  mc('rendszer', 'Melyik miniszterelnök volt hivatalban 1899–1903 között?', ['Széll Kálmán', 'Wekerle Sándor', 'Tisza István', 'Andrássy Gyula'], 'Széll Kálmán (1899–1903).');
+  mc('rendszer', 'Ki volt az első polgári miniszterelnök?', ['Wekerle Sándor', 'Széll Kálmán', 'Tisza Kálmán', 'Andrássy Gyula'], 'Wekerle Sándor.');
+  mc('rendszer', 'Hogyan biztosította Tisza Kálmán a hatalmát?', ['A választásokon biztosította a kormánypárti többséget, kiépítette a rendőrséget és a csendőrséget', 'A parlament feloszlatásával', 'Az ellenzék betiltásával, a megyék megszüntetésével', 'A közös hadsereg bevetésével'], 'Erős kormányhatalmat teremtett.');
+
+  /* Gazdaság */
+  mc('gazd', 'Mivel váltották fel az ugart a belterjes gazdálkodásban?', ['Takarmánynövények termesztésével', 'Gyümölcsfákkal', 'Erdősítéssel', 'Rizstermesztéssel'], 'Ugar helyett takarmánynövény; az állatokat ipari célra hasznosították (marha → tej).');
+  mc('gazd', 'Hogyan változott a mezőgazdaság aránya a nemzeti jövedelemben 1864 és 1914 között?', ['60%-ról 40%-ra csökkent', '40%-ról 60%-ra nőtt', '80%-ról 20%-ra csökkent', 'Nem változott'], 'A vázlat szerint: 1864: 60%, 1914: 40%.');
+  yr('gazd', 'Melyik évben pusztított a filoxéra?', 1875, '1875: szőlőbetegség, a szőlők fele kipusztult.');
+  mc('gazd', 'Mi történt a filoxérajárvány következtében?', ['A szőlők fele kipusztult', 'A gabona pusztult el', 'Az állatállomány felére csökkent', 'A burgonya veszett ki'], 'A filoxéra szőlőbetegség.');
+  mc('gazd', 'Hányszorosára nőtt a vasúti áruszállítás?', ['10-szeresére', '2-szeresére', '50-szeresére', 'Alig változott'], '10-szeresére nőtt.');
+  mc('gazd', 'Ki hozta létre az egységes vasúti rendszert, a MÁV-ot?', ['Baross Gábor', 'Széchenyi István', 'Eötvös József', 'Ybl Miklós'], 'Baross Gábor: egy rendszer, a MÁV létrehozása.');
+  mc('gazd', 'Milyen szerkezetű volt a magyar vasúthálózat?', ['Sugaras', 'Gyűrű alakú', 'Egyetlen észak–déli fővonal', 'Budapesttől független hálós'], 'Sugaras szerkezetű vasutak.');
+  mc('gazd', 'Melyek voltak a vasipar központjai?', ['Ózd, Miskolc, Salgótarján', 'Pécs, Szeged, Győr', 'Debrecen, Nyíregyháza, Eger', 'Sopron, Szombathely, Zalaegerszeg'], 'Ózd, Miskolc, Salgótarján.');
+  mc('gazd', 'Melyik NEM gépipari, járműgyártó nagyüzem?', ['Dreher Sörgyár', 'Ganz Gépgyár', 'Óbudai Hajógyár', 'MÁVAG'], 'Gépipar: Ganz Gépgyár, Óbudai Hajógyár, MÁVAG.');
+  mc('gazd', 'Mi volt a budapesti malomipar jelentősége?', ['Annyi lisztet termelt, mint az ország többi része együtt', 'Csak a helyi igényeket szolgálta', 'Teljesen külföldi tulajdon volt', 'A filoxéra miatt megszűnt'], 'A vázlat szerint annyi lisztet termelt, mint az egész országban máshol.');
+  mc('gazd', 'Miért volt fontos a gátépítés (Tisza-szabályozás)?', ['Megvédte a falvakat az árvíztől, hajózhatóvá tette a folyót, munkát adott', 'Csak a vasutat szolgálta', 'Katonai célokat szolgált', 'Csökkentette a lakosságot'], 'Európa legnagyobb gátrendszere: árvízvédelem, munkahelyek, hajózhatóság, mezőgazdaság.');
+  yr('gazd', 'Melyik évben jött létre Budapest?', 1873, 'Budapest: 1873.');
+  yr('gazd', 'Melyik évben jött létre az Osztrák–Magyar Bank?', 1878, 'Osztrák–Magyar Bank (jegybank): 1878.');
+  mc('gazd', 'Mi biztosított biztos piacot a magyar gabona- és malomiparnak?', ['A közös vámterület', 'A Tisza-szabályozás', 'A Szabadelvű Párt', 'A nemzetiségi törvény'], 'A közös vámterület biztos piacot biztosított.');
+  mc('gazd', 'Hány millió volt az ország lakossága 1910-ben?', ['18,3 millió', '13 millió', '15,4 millió', '21 millió'], '1850: 13 M, 1869: 15,4 M, 1910: 18,3 M.');
+  mc('gazd', 'Melyik évhez tartozik a 15,4 milliós lakosság?', ['1869', '1850', '1910', '1900'], '1850: 13 M, 1869: 15,4 M, 1910: 18,3 M.');
+  tf('gazd', 'A sugaras vasúthálózat egységes nemzeti piacot teremtett.', true, 'Összekötötte a belső és külső kereskedelmi hálózatot.');
+  tf('gazd', 'A belterjes gazdálkodás az állatok ipari hasznosítását is jelentette (pl. marha → tej).', true, 'Igen.');
+
+  /* Társadalom */
+  mc('tars', 'Mekkora részét birtokolták az ország földjének a nagybirtokosok?', ['Kb. egyharmadát', 'A felét', 'Tizedét', 'A háromnegyedét'], 'A vázlat szerint: kevesen vannak, de a földek 1/3-a az övék.');
+  mc('tars', 'Kik tartoztak az arisztokráciához (nagybirtokosok)?', ['Grófok, hercegek, bárók', 'Gazdag parasztok', 'Városi iparosok', 'Értelmiségiek'], 'Gróf, herceg, báró.');
+  mc('tars', 'Mi jellemezte a dzsentrit?', ['Közép- és kisbirtokosok, akik fokozatosan elvesztették földjeiket, és hivatalnokok lettek', 'A legnagyobb birtokosok', 'Gyárosok', 'Szegény parasztok'], 'Közép- és kisbirtokosok; hivatalnoki pálya.');
+  mc('tars', 'Melyik réteg volt szűk, de nagyon gazdag, és nagy része zsidó származású?', ['Nagypolgárság', 'Dzsentri', 'Középparasztság', 'Alkalmazott értelmiség'], 'Nagypolgárság.');
+  mc('tars', 'Kik tartoztak az úri középosztályba?', ['A dzsentrik és a városi polgárok', 'Csak a grófok', 'A cselédek és a munkások', 'A gazdag parasztok'], 'Benne vannak a dzsentrik és a városi polgárok is.');
+  mc('tars', 'Mi jellemezte az úri középosztály tagjait?', ['Párbajképesek, érettségizettek', 'Földnélküli munkások voltak', 'Adómentesek voltak', 'Mind nagybirtokosok voltak'], 'Párbajképesek, érettségizettek.');
+  mc('tars', 'Melyik a társadalmi piramis legalsó rétege a földbirtokos–paraszti oldalon?', ['Uradalmi cselédség', 'Szegényparasztság', 'Gazdagparasztság', 'Dzsentri'], 'Alul: agrárproletárok, uradalmi cselédség.');
+  mc('tars', 'Melyik a polgári oldal legalsó rétege a piramisban?', ['Munkásság', 'Kispolgárság', 'Alkalmazott értelmiség', 'Középpolgárság'], 'A munkásság.');
+  mc('tars', 'Melyik réteg volt a legerősebb a korabeli Angliában?', ['A középosztály', 'A nemesség', 'A jobbágyság', 'A papság'], 'Anglia: a középosztály társadalma.');
+  mc('tars', 'Mit jelent a társadalmi mobilitás?', ['A rétegek közötti átjárást, a felemelkedés lehetőségét', 'A kivándorlást', 'Az ingázást', 'A nemesi címek vásárlását'], 'Rétegek közötti átjárás.');
+  tf('tars', 'A dzsentri a nagybirtokosok szűk rétegébe tartozott.', false, 'A dzsentri közép- és kisbirtokos volt.');
+  mc('tars', 'Melyik NEM a piramis polgári oldalán áll?', ['Dzsentri', 'Nagypolgárság', 'Kispolgárság', 'Munkásság'], 'A dzsentri a földbirtokos oldalon van.');
+
+  /* Polgári állam és eszmék */
+  yr('allam', 'Melyik évben vezették be a kötelező állami anyakönyvezést és a polgári házasságot?', 1895, '1895.');
+  mc('allam', 'Melyik miniszterelnök nevéhez fűződik az állam és egyház szétválasztásának programja?', ['Wekerle Sándor', 'Széll Kálmán', 'Andrássy Gyula', 'Tisza István'], 'Wekerle Sándor, az első polgári miniszterelnök.');
+  mc('allam', 'Mi a szociáldemokrácia célja?', ['Az alsó osztályok felemelkedéséért harcol', 'A hagyományok védelme', 'Az osztályharc és a tökéletes egyenlőség', 'A nemzeti terjeszkedés'], 'Szociáldemokrácia: az alsó osztályok felemelkedése.');
+  mc('allam', 'Mi a liberalizmus legfőbb értéke?', ['Szabadság és folyamatos haladás', 'Rend és biztonság', 'Osztályharc', 'Nemzeti terjeszkedés'], 'Liberalizmus: szabadság és folyamatos haladás.');
+  mc('allam', 'Melyik irányzat a rend, a biztonság és a hagyományok szószólója?', ['Konzervativizmus', 'Liberalizmus', 'Anarchizmus', 'Kommunizmus'], 'Konzervativizmus.');
+  mc('allam', 'Melyik irányzat célja az osztályharc és a tökéletes egyenlőség?', ['Kommunizmus', 'Liberalizmus', 'Konzervativizmus', 'Szociáldemokrácia'], 'Kommunizmus: az állam mindenkiről gondoskodik.');
+  mc('allam', 'Melyik szélsőséges irányzat köthető a terrorizmushoz?', ['Anarchizmus', 'Liberalizmus', 'Konzervativizmus', 'Szociáldemokrácia'], 'Anarchizmus.');
+  mc('allam', 'Ki volt XIII. Leó, és mi köthető hozzá?', ['Pápa – keresztényszocializmus', 'Király – nemzetiségi törvény', 'Miniszterelnök – polgári házasság', 'Zeneszerző – opera'], 'Keresztényszocializmus: XIII. Leó pápa, a szegényekért.');
+  mc('allam', 'Mit jelent az irredentizmus?', ['Más ország területét is el akarja venni', 'A saját nemzet védelme', 'A zsidók megkülönböztetése', 'Minden rendszer elutasítása'], 'Irredentizmus.');
+  mc('allam', 'Mit jelent a sovinizmus?', ['Túlzó nacionalizmus, más népek elleni gyűlöletkeltés', 'A szabadság eszméje', 'Egyházellenesség', 'Osztályharc'], 'A nacionalizmus túlzó formája.');
+  mc('allam', 'Mely országok voltak az antiszemitizmus központjai?', ['Franciaország és Oroszország', 'Anglia és Olaszország', 'Spanyolország és Portugália', 'Svédország és Norvégia'], 'Franciaország és Oroszország.');
+  mc('allam', 'Melyik NEM példa az állam hatalmának növekedésére?', ['Az állam átadja a közoktatást az egyháznak', 'Hadkötelezettség', 'Kötelező oltások', 'Társadalombiztosítás'], 'Az állam átveszi az egyháztól a közoktatást.');
+  mc('allam', 'Mi jellemzi az igazságügyet a polgári államban?', ['Függetlenné vált, külön bíróság', 'Egyházi bíróság intézi', 'A király irányítja', 'A megye intézi'], 'Független lett (külön bíróság).');
+  mc('allam', 'Miért épültek kórházak a korszakban?', ['A kolerajárványok miatt', 'Háború miatt', 'Gazdasági válság miatt', 'Az olimpia miatt'], 'Egészségügy: kórházak épülnek (kolerajárványok).');
+  tf('allam', 'A polgári államban az állam átvette az egyháztól a közoktatást.', true, 'Igen.');
+  mc('allam', 'Mi nőtt meg a polgári állam korában, és tette erősebbé a társadalmat?', ['A középosztály', 'A jobbágyság', 'A céhes iparosság', 'Az arisztokrácia'], 'Megnő a középosztály száma → erősebb társadalom.');
+
+  /* A válság */
+  mc('valsag', 'Melyik NEM oka a dualizmus válságának?', ['A Habsburg-ház kihalása', 'Társadalmi problémák (nincs munka)', 'A nemzetiségek növekvő követelései', 'A magyar függetlenségi mozgalom felélénkülése'], 'A három ok: társadalmi problémák, nemzetiségek, függetlenségi mozgalom.');
+  mc('valsag', 'Melyik NEM új párt?', ['Szabadelvű Párt', 'MSZDP', 'Katolikus Néppárt', 'Függetlenségi és 48-as Párt'], 'A Szabadelvű Párt 1875-ben alakult.');
+  mc('valsag', 'Mit akart elérni az MSZDP?', ['Általános választójogot és jobb munkakörülményeket', 'A kiegyezés megerősítését', 'Az egyház hatalmának növelését', 'A nemesi kiváltságok visszaállítását'], 'Általános választójog, munkakörülmények javítása.');
+  mc('valsag', 'Melyik párt vallási alapon állt, és a munkásokat támogatta?', ['Katolikus Néppárt', 'MSZDP', 'Szabadelvű Párt', 'Nemzeti Munkapárt'], 'Katolikus Néppárt.');
+  yr('valsag', 'Melyik évben tört ki a koalíciós válság?', 1905, '1905.');
+  mc('valsag', 'Mi történt 1905-ben?', ['Az ellenzék nyert, de Ferenc József nem a győztes koalíciót kérte fel kormányalakításra', 'A kormánypárt nagy fölénnyel győzött', 'Kitört a világháború', 'Kimondták a függetlenséget'], 'Az ellenzék tiltakozott → megrendítették a dualizmust.');
+  mc('valsag', 'Mi az obstrukció?', ['Az ülés agyonbeszélése a kormánytöbbség akadályozására', 'Kormánypárti szavazási többség', 'Szavazási csalás', 'A parlament feloszlatása'], 'Az ellenzék kísérlete a kormánytöbbség akadályozására.');
+  mc('valsag', 'Mit jelent a zsebkendőszavazás?', ['Az obstrukciót megtörő szavazás, amely lezárta az ülést', 'Titkos szavazás', 'Népszavazás', 'Választási csalás'], 'Zsebkendőszavazás → vége az ülésnek.');
+  yr('valsag', 'Melyik évben győzött a Nemzeti Munkapárt a választáson?', 1910, '1910.');
+  yr('valsag', 'Melyik évben lett Tisza István másodszor miniszterelnök?', 1913, '1913.');
+  mc('valsag', 'Mi volt Tisza István legfőbb célja?', ['A dualizmus fenntartása', 'A dualizmus megszüntetése', 'Teljes függetlenség', 'Köztársaság'], 'Legfőbb cél: dualizmus fenntartása.');
+  mc('valsag', 'Mit akart keresztülvinni Tisza István az obstrukció letörésével?', ['A véderőjavaslatot', 'Az általános választójogot', 'A polgári házasságot', 'A nemzetiségi törvényt'], 'A véderőjavaslat: az ország biztonsága minden felett.');
+  tf('valsag', 'Tisza István már 1903–1905 között is miniszterelnök volt.', true, 'Igen. Tisza István (1903–1905), később még volt kormányfő.');
+  mc('valsag', 'Melyik párt színeiben győzött Tisza István 1910-ben?', ['Nemzeti Munkapárt', 'Szabadelvű Párt', 'MSZDP', 'Katolikus Néppárt'], '1910-ben a Nemzeti Munkapárt győzött.');
+
+  /* Kultúra */
+  yr('kult', 'Melyik évben született a népoktatási törvény?', 1868, '1868, Eötvös József.');
+  mc('kult', 'Mennyi ideig tartott a tankötelezettség a népoktatási törvény szerint?', ['6–12 éves korig', '4–10 éves korig', '8–16 éves korig', '10–18 éves korig'], '6–12 éves korban tankötelezettség.');
+  yr('kult', 'Melyik évben született a kisdedóvási törvény?', 1891, '1891.');
+  mc('kult', 'Ki volt a népoktatási törvény megalkotója?', ['Eötvös József', 'Trefort Ágoston', 'Jókai Mór', 'Deák Ferenc'], 'Eötvös József.');
+  mc('kult', 'Melyik két tudós neve vált nemzetközileg ismertté?', ['Eötvös Loránd és Semmelweis Ignác', 'Jókai Mór és Mikszáth Kálmán', 'Ybl Miklós és Steindl Imre', 'Bartók Béla és Kodály Zoltán'], 'Eötvös Loránd és Semmelweis Ignác.');
+  mc('kult', 'Ki írt népszerű, romantikus regényeket?', ['Jókai Mór', 'Mikszáth Kálmán', 'Ady Endre', 'Liszt Ferenc'], 'Jókai Mór.');
+  mc('kult', 'Kinek a műveit jellemezte a humor és a társadalomkritika?', ['Mikszáth Kálmán', 'Jókai Mór', 'Ady Endre', 'Erkel Ferenc'], 'Mikszáth Kálmán.');
+  mc('kult', 'Ki újította meg a modern magyar költészetet?', ['Ady Endre', 'Jókai Mór', 'Mikszáth Kálmán', 'Munkácsy Mihály'], 'Ady Endre.');
+  yr('kult', 'Melyik évben indult el a Nyugat folyóirat?', 1908, '1908.');
+  mc('kult', 'Ki a magyar opera és a nemzeti zene meghatározó zeneszerzője?', ['Erkel Ferenc', 'Liszt Ferenc', 'Bartók Béla', 'Kodály Zoltán'], 'Erkel Ferenc.');
+  mc('kult', 'Mi tette híressé Bartókot és Kodályt?', ['Népzenegyűjtésük új irányt adott a zenének', 'Operaházat terveztek', 'Regényeket írtak', 'Színházat alapítottak'], 'Népzenegyűjtés.');
+  yr('kult', 'Melyik évben nyílt meg az Operaház?', 1884, '1884.');
+  mc('kult', 'Ki tervezte az Operaházat?', ['Ybl Miklós', 'Steindl Imre', 'Lechner Ödön', 'Munkácsy Mihály'], 'Ybl Miklós, 1884.');
+  mc('kult', 'Ki tervezte az Országházat, és mikor épült?', ['Steindl Imre, 1885–1904', 'Ybl Miklós, 1884', 'Lechner Ödön, 1896', 'Steindl Imre, 1867–1870'], 'Steindl Imre, 1885–1904.');
+  mc('kult', 'Melyik épület Lechner Ödön nevéhez fűződik?', ['Iparművészeti Múzeum', 'Operaház', 'Országház', 'Nemzeti Színház'], 'Iparművészeti Múzeum – szecesszió.');
+  mc('kult', 'Melyik stílusok jellemezték a korszak építészetét?', ['Historizmus, eklektika, szecesszió', 'Gótika, reneszánsz', 'Klasszicizmus, barokk', 'Bauhaus, funkcionalizmus'], 'Historizmus, eklektika és szecesszió.');
+  mc('kult', 'Ki a modern magyar festészet úttörője?', ['Szinyei Merse Pál', 'Munkácsy Mihály', 'Ady Endre', 'Lechner Ödön'], 'Szinyei Merse Pál.');
+  mc('kult', 'Melyik festő aratott nemzetközi sikereket?', ['Munkácsy Mihály', 'Szinyei Merse Pál', 'Ybl Miklós', 'Jókai Mór'], 'Munkácsy Mihály.');
+  mc('kult', 'Mi volt Nagybánya?', ['A modern festészet fontos művésztelepe', 'Bányaváros', 'Színház', 'Folyóirat'], 'Művésztelep.');
+  mc('kult', 'Melyik intézmény volt a magyar nyelvű színjátszás fontos központja?', ['Nemzeti Színház', 'Operaház', 'Akadémia', 'Iparművészeti Múzeum'], 'Nemzeti Színház.');
+
+  /* Sport */
+  yr('sport', 'Melyik évben rendezték az első újkori olimpiát?', 1896, '1896, Athén.');
+  mc('sport', 'Hol rendezték az első újkori olimpiát?', ['Athén', 'Párizs', 'London', 'Budapest'], 'Athén.');
+  mc('sport', 'Hány ország vett részt az 1896-os olimpián?', ['14', '5', '30', '50'], '14 ország, 9 sport.');
+  mc('sport', 'Hány aranyérmet nyert a Magyar Királyság 1896-ban?', ['2', '1', '3', '5'], '2 arany, 1 ezüst, 3 bronz.');
+  mc('sport', 'Ki volt az 1896-os athéni kétszeres olimpiai bajnok?', ['Hajós Alfréd', 'Halmay Zoltán', 'Weisz Richárd', 'Fuchs Jenő'], 'Hajós Alfréd.');
+  mc('sport', 'Mi volt Hajós Alfréd foglalkozása?', ['Építészmérnök', 'Orvos', 'Tanár', 'Katonatiszt'], 'Építészmérnök, úszó, labdarúgó, tornász.');
+  yr('sport', 'Melyik évben alapították a Magyar Atlétikai Clubot?', 1875, '1875.');
+  yr('sport', 'Melyik évben alakult a Magyar Labdarúgó Szövetség?', 1901, '1901.');
+  yr('sport', 'Melyik évben alakult a Magyarországi Tornaegyletek Szövetsége?', 1885, '1885.');
+  mc('sport', 'Melyik sportágban volt világbajnok Kronberger Lili?', ['Műkorcsolya', 'Úszás', 'Vívás', 'Birkózás'], 'Műkorcsolya.');
+  mc('sport', 'Melyik sportágban ért el világcsúcsot Halmay Zoltán?', ['Úszás', 'Atlétika', 'Lovaglás', 'Torna'], 'Úszás.');
+  mc('sport', 'Melyik sportágban lett olimpiai bajnok Weisz Richárd (1908)?', ['Birkózás', 'Vívás', 'Úszás', 'Atlétika'], 'Birkózás.');
+  mc('sport', 'Melyik sportágban lett olimpiai bajnok Fuchs Jenő (1908, 1912)?', ['Vívás', 'Birkózás', 'Úszás', 'Sportlövészet'], 'Vívás, csapat és egyéni.');
+  mc('sport', 'Melyik sportágban lett olimpiai bajnok Prokopp Sándor (1912)?', ['Sportlövészet', 'Vívás', 'Atlétika', 'Úszás'], 'Sportlövészet.');
+  mc('sport', 'Melyik sportágban lett olimpiai bajnok Bauer Rezső (1900)?', ['Atlétika', 'Úszás', 'Vívás', 'Birkózás'], 'Atlétika.');
+  mc('sport', 'Melyik szerepel a dualizmus kori sportolási lehetőségek között?', ['Evezés', 'Síugrás', 'Golf', 'Curling'], 'Vívás, kerékpározás, torna, labdarúgás, evezés, úszás, lovaglás.');
+  tf('sport', 'Az első újkori olimpián 9 sportágban versenyeztek.', true, 'Igen: 14 ország, 9 sport.');
+})();
+
+/* Párosító feladatok: [bal, jobb] */
+var MATCH = [
+  { id: 'ki', t: 'Ki kicsoda?', p: [
+    ['Deák Ferenc', 'Passzív rezisztencia, Húsvéti cikk'],
+    ['Kossuth Lajos', 'Emigráció, kütahyai alkotmányterv'],
+    ['Teleki László', 'Az 1861-es határozati javaslat'],
+    ['Andrássy Gyula', 'A kiegyezés utáni első kormány'],
+    ['Eötvös József', 'Nemzetiségi és népoktatási törvény'],
+    ['Tisza Kálmán', 'A „Generális”, 1875–1890'],
+    ['Wekerle Sándor', 'Első polgári miniszterelnök'],
+    ['Baross Gábor', 'MÁV, egységes vasúti rendszer'],
+    ['Tisza István', 'Nemzeti Munkapárt, véderőjavaslat'],
+    ['Széll Kálmán', 'Miniszterelnök 1899–1903']
+  ] },
+  { id: 'fogalom', t: 'Fogalmak és jelentésük', p: [
+    ['Paritás', 'Egyenlőség'],
+    ['Kvóta', 'Arány a közös kiadásokban'],
+    ['Delegáció', 'A két parlament küldöttsége'],
+    ['Obstrukció', 'Az ülés agyonbeszélése'],
+    ['Felirat', 'Elismeri, hogy Ferenc József király'],
+    ['Határozat', 'Ferenc József nem király'],
+    ['Irredentizmus', 'Más ország területét is el akarja venni'],
+    ['Sovinizmus', 'Túlzó nacionalizmus'],
+    ['Liberalizmus', 'Szabadság és haladás'],
+    ['Konzervativizmus', 'Rend, biztonság, hagyomány'],
+    ['Szociáldemokrácia', 'Az alsó osztályok felemelkedéséért'],
+    ['Pragmatica Sanctio', 'A kiegyezés jogalapja']
+  ] },
+  { id: 'ev', t: 'Évszám és esemény', p: [
+    ['1853', 'Úrbéri pátens'],
+    ['1860', 'Októberi diploma'],
+    ['1861', 'Februári pátens'],
+    ['1865', 'Húsvéti cikk'],
+    ['1866', 'Königgrätzi csata'],
+    ['1867', 'Kiegyezés'],
+    ['1868', 'Nemzetiségi törvény'],
+    ['1875', 'Fúzió, Szabadelvű Párt'],
+    ['1878', 'Osztrák–Magyar Bank'],
+    ['1895', 'Polgári házasság'],
+    ['1896', 'Első újkori olimpia'],
+    ['1905', 'Koalíciós válság'],
+    ['1910', 'A Nemzeti Munkapárt győz'],
+    ['1913', 'Tisza István 2. kormánya']
+  ] },
+  { id: 'gazd', t: 'Gazdaság', p: [
+    ['Baross Gábor', 'MÁV létrehozása'],
+    ['Ózd, Miskolc, Salgótarján', 'Vasipar'],
+    ['Ganz, MÁVAG', 'Gépipar, járművek'],
+    ['Filoxéra', 'A szőlők fele kipusztult'],
+    ['Közös vámterület', 'Biztos piac a gabonának'],
+    ['Sugaras hálózat', 'Egységes nemzeti piac'],
+    ['Gátépítés', 'Árvízvédelem, hajózható folyó'],
+    ['Belterjes gazdálkodás', 'Takarmánynövény ugar helyett']
+  ] },
+  { id: 'tars', t: 'Társadalmi rétegek', p: [
+    ['Nagybirtokosok', 'A földek kb. 1/3-a az övék'],
+    ['Dzsentri', 'Elvesztett birtok, hivatalnokság'],
+    ['Nagypolgárság', 'Szűk, de gazdag; sok zsidó származású'],
+    ['Úri középosztály', 'Párbajképesek, érettségizettek'],
+    ['Uradalmi cselédség', 'A piramis alja a paraszti oldalon'],
+    ['Munkásság', 'A piramis alja a polgári oldalon']
+  ] },
+  { id: 'kult', t: 'Kultúra', p: [
+    ['Jókai Mór', 'Romantikus regények'],
+    ['Mikszáth Kálmán', 'Humor és társadalomkritika'],
+    ['Ady Endre', 'A modern költészet megújítója'],
+    ['Erkel Ferenc', 'Magyar opera, nemzeti zene'],
+    ['Bartók és Kodály', 'Népzenegyűjtés'],
+    ['Munkácsy Mihály', 'Nemzetközi sikerű festő'],
+    ['Szinyei Merse Pál', 'A modern festészet úttörője'],
+    ['Ybl Miklós', 'Operaház'],
+    ['Steindl Imre', 'Országház'],
+    ['Lechner Ödön', 'Iparművészeti Múzeum, szecesszió']
+  ] },
+  { id: 'sport', t: 'Sport', p: [
+    ['Hajós Alfréd', '1896: 2 arany, építészmérnök'],
+    ['Halmay Zoltán', 'Úszás, 1904: 2 arany'],
+    ['Weisz Richárd', 'Birkózás, 1908'],
+    ['Fuchs Jenő', 'Vívás, 1908 és 1912'],
+    ['Bauer Rezső', 'Atlétika, 1900'],
+    ['Prokopp Sándor', 'Sportlövészet, 1912'],
+    ['Kronberger Lili', 'Műkorcsolya-világbajnok']
+  ] }
+];
+
+/* Sorrendbe állítós feladatok (a helyes sorrendben) */
+var ORD = [
+  { id: 'kieg', t: 'Az út a kiegyezéshez', items: ['Krími háború: Ausztria elszigetelődik', 'Itáliai háború (1859)', 'Októberi diploma (1860)', 'Februári pátens, felirat–határozat vita (1861)', 'Deák Húsvéti cikke (1865)', 'Königgrätzi vereség (1866)', 'Kiegyezés (1867)'] },
+  { id: 'pm', t: 'Miniszterelnökök időrendben', items: ['Andrássy Gyula', 'Tisza Kálmán', 'Wekerle Sándor', 'Széll Kálmán', 'Tisza István (első kormány)'] },
+  { id: 'tisza', t: 'Az obstrukciótól Tisza kormányáig', items: ['A Nemzeti Munkapárt győz (1910)', 'Az ellenzék obstrukciót folytat a parlamentben', 'Zsebkendőszavazás: vége az ülésnek (1912)', 'Tisza István ismét miniszterelnök (1913)'] },
+  { id: 'urb', t: 'Az úrbéri pátens következményei', items: ['Jobbágyfelszabadítás: úrbéri pátens (1853)', 'Az állam kötvényekben kártalanítja a földbirtokosokat', 'A kötvényeket 5–8 év múlva váltják be', 'A birtokos nemesség tönkremegy', 'A földjüket elvesztett dzsentrik hivatalnokok lesznek'] },
+  { id: 'pyrl', t: 'Társadalmi piramis: földbirtokos–paraszti oldal (felülről lefelé)', items: ['Arisztokrácia', 'Birtokos nemesség', 'Dzsentri', 'Gazdagparasztság', 'Középparasztság', 'Szegényparasztság', 'Agrárproletárok', 'Uradalmi cselédség'] },
+  { id: 'pyrr', t: 'Társadalmi piramis: polgári oldal (felülről lefelé)', items: ['Nagypolgárság', 'Középpolgárság', 'Kispolgárság', 'Alkalmazott értelmiség', 'Munkásság'] },
+  { id: 'jog', t: 'A rendszer kiépülése', items: ['Bach-korszak: 5 kerület, osztrák rendszer', 'Úrbéri pátens (1853)', 'Passzív ellenállás és emigráció', 'Húsvéti cikk (1865)', 'Kiegyezés (1867)', 'Nemzetiségi törvény (1868)', 'Fúzió: Szabadelvű Párt (1875)'] }
+];
+
+/* Hiányzó szavak: [mondat (___ a hiányzó rész), helyes szó] */
+var CLOZE = [
+  ['A kiegyezés jogalapja a ___ volt.', 'Pragmatica Sanctio'],
+  ['A Bach-korszakban Magyarországot ___ kerületre osztották.', '5'],
+  ['A közös ügyek: külügy, hadügy és ezek ___.', 'finanszírozása'],
+  ['Deák Ferenc a ___ rezisztencia híve volt.', 'passzív'],
+  ['Az 1868-as nemzetiségi törvény megalkotója ___ József.', 'Eötvös'],
+  ['A Deák-párt és a Balközép Párt fúziójából a ___ Párt jött létre.', 'Szabadelvű'],
+  ['Tisza Kálmán beceneve a „___”.', 'Generális'],
+  ['A ___ a rend, a biztonság és a hagyományok szószólója.', 'konzervativizmus'],
+  ['Az ellenzék kísérlete a kormánytöbbség akadályozására az ___.', 'obstrukció'],
+  ['Az 1875-ös szőlőbetegség neve ___.', 'filoxéra'],
+  ['A magyar vasúthálózat ___ szerkezetű volt.', 'sugaras'],
+  ['A MÁV létrehozása ___ Gábor nevéhez fűződik.', 'Baross'],
+  ['A dzsentri fokozatosan elvesztette a ___, és állami hivatalnok lett.', 'birtokát'],
+  ['A ___ csata (1866) után a Habsburgoknak ki kellett egyezniük a magyarokkal.', 'königgrätzi'],
+  ['Az 1895-ös törvény bevezette a ___ házasságot.', 'polgári'],
+  ['Az első újkori olimpiát 1896-ban ___ rendezték.', 'Athénban'],
+  ['Az Operaházat ___ Miklós tervezte.', 'Ybl'],
+  ['A ___ (1908) a modern magyar irodalom folyóirata lett.', 'Nyugat'],
+  ['Teleki László 1861-ben ___ javasolt.', 'határozatot'],
+  ['Az Októberi diploma után a ___ pátens következett 1861-ben.', 'Februári'],
+  ['A kiegyezés után a közös ügyeket a ___ tárgyalták.', 'delegációk'],
+  ['A ___ szerint a Monarchia közös kiadásaiból Magyarország 30%-ot vállalt.', 'kvóta']
+];
+
+/* Kifejtős feladatok */
+var ESSAYS = [
+  { id: 'e1', t: 'Mutasd be a kiegyezés előzményeit!', topic: 'osztrak', pts: [
+    'Bach-korszak: 5 kerület, osztrák rendszer (adó, törvények, oktatás, hadsereg, rendőrség)',
+    'Úrbéri pátens (1853) és a birtokos nemesség tönkremenetele',
+    'Passzív rezisztencia (Deák) és emigráció (Kossuth, kütahyai alkotmányterv)',
+    'Ausztria elszigetelődése (krími háború), 1859-es itáliai háború',
+    'Októberi diploma (1860) és Februári pátens (1861)',
+    '1861: felirat (Deák) és határozat (Teleki László), 155 : 152, feloszlatás',
+    'Húsvéti cikk (1865) és a három feltétel',
+    'Königgrätz (1866): ki kell egyezni a 2. legerősebb nemzettel'
+  ] },
+  { id: 'e2', t: 'Ismertesd a kiegyezés tartalmát!', topic: 'kieg', pts: [
+    'Osztrák–Magyar Monarchia: dualizmus és paritás, alkotmányos királyság',
+    'Jogalap: Pragmatica Sanctio',
+    'Közös ügyek: külügy, hadügy, ezek finanszírozása; közös uralkodó',
+    'Közös miniszterek, de nincs közös parlament: delegációk',
+    'Közös érdekű ügyek: vámterület, jegybank, államadósság',
+    'Kvóta (30%) és paritás (a jogok 50%-a)',
+    '„Monarchie auf Kündigung”: időszakos újratárgyalás',
+    'Magyar kézben: belügy, gazdaság, oktatás, közlekedés',
+    '1868: horvát–magyar kiegyezés'
+  ] },
+  { id: 'e3', t: 'Mennyiben maradt meg a magyar államiság?', topic: 'kieg', pts: [
+    'Önálló magyar kormány és országgyűlés',
+    'Saját kezelésben: belügy, gazdaság, oktatás, közlekedés',
+    'A hadsereg évenkénti kiegészítése (újoncok megszavazása)',
+    'A szolgálati idő meghatározása',
+    'A katonaság elhelyezése, adóbehajtás',
+    'Ugyanakkor a külügy, a hadügy és a pénzügy közös'
+  ] },
+  { id: 'e4', t: 'Mutasd be a dualizmus kori magyar gazdaságot!', topic: 'gazd', pts: [
+    'Mezőgazdaság: belterjes gazdálkodás, takarmánynövények, állatok ipari hasznosítása',
+    'A mezőgazdaság aránya a nemzeti jövedelemben: 60% → 40%',
+    'Filoxéra (1875), növénynemesítés',
+    'Gabonatermelés és malomipar; a közös vámterület biztos piaca; budapesti malomipar',
+    'Vasút: sugaras szerkezet, Baross Gábor, MÁV, a szállítás 10-szeresére nő',
+    'Vas- és gépipar: Ózd, Miskolc, Salgótarján; Ganz, Óbudai Hajógyár, MÁVAG',
+    'Tisza-szabályozás: Európa legnagyobb gátrendszere',
+    'Bank- és hitelrendszer, Osztrák–Magyar Bank (1878), Budapest (1873)'
+  ] },
+  { id: 'e5', t: 'A vasúti hálózat jelentősége', topic: 'gazd', pts: [
+    'Európai szintű vasútfejlesztés (Tisza Kálmán időszaka)',
+    'Sugaras szerkezet: belső és külső kereskedelmi hálózat összekötése',
+    'Egységes nemzeti piac',
+    'Baross Gábor: egységes rendszer, MÁV',
+    'A vasúti áruszállítás 10-szeresére nő',
+    'Gyárak épülnek a vasúthálózati centrumokban (hitelből)'
+  ] },
+  { id: 'e6', t: 'Milyen társadalmi rétegek éltek a dualizmus korában?', topic: 'tars', pts: [
+    'Nagybirtokosok: kevesen, de a földek kb. 1/3-a az övék (gróf, herceg, báró)',
+    'Dzsentri: közép- és kisbirtokosok, hivatalnokok, fokozatosan elvesztették birtokukat',
+    'Nagypolgárság: szűk, gazdag réteg, sok zsidó származású, gyors asszimiláció',
+    'Úri középosztály: dzsentrik és városi polgárok; párbajképesek, érettségizettek',
+    'Parasztság rétegei: gazda-, közép-, szegényparasztság, agrárproletárok, uradalmi cselédek',
+    'Polgári oldal: közép- és kispolgárság, alkalmazott értelmiség, munkásság',
+    'Összehasonlítás Angliával: erős középosztály, többpárti demokrácia, társadalmi mobilitás'
+  ] },
+  { id: 'e7', t: 'Tisza Kálmán kormányzása (1875–1890)', topic: 'rendszer', pts: [
+    'Az 1873-as gazdasági válság után lett miniszterelnök, korábban ellenzéki',
+    'A fúzióval létrejött Szabadelvű Párt vezetője',
+    'Közigazgatási reform: a megyerendszer átalakítása',
+    'Kormánypárti többség a választásokon; rendőrség és csendőrség kiépítése',
+    'Az állami hivatalnokréteg erősítése a dzsentriből',
+    'Liberális gazdaságpolitika, a tőkés vállalkozások támogatása',
+    'A dualizmus megszilárdítása'
+  ] },
+  { id: 'e8', t: 'Miért került válságba a dualizmus?', topic: 'valsag', pts: [
+    'Társadalmi problémák élesedtek (nincs munka)',
+    'A nemzetiségek egyre többet követeltek',
+    'Felélénkült a magyar függetlenségi mozgalom',
+    'Új pártok: MSZDP, Katolikus Néppárt, Függetlenségi és 48-as Párt',
+    '1905: az ellenzék győz, de Ferenc József nem a koalíciót kéri fel; tiltakozás',
+    'Obstrukció a parlamentben, zsebkendőszavazás',
+    'Tisza István 2. kormánya: véderőjavaslat, a dualizmus fenntartása'
+  ] },
+  { id: 'e9', t: 'Milyen épületek készültek a millenniumra?', topic: 'kult', pts: [
+    'Operaház (Ybl Miklós, 1884)',
+    'Országház (Steindl Imre, 1885–1904)',
+    'Iparművészeti Múzeum (Lechner Ödön, szecesszió)',
+    'Stílusok: historizmus, eklektika, szecesszió',
+    '+ Kiegészítés: Vajdahunyad vára, Hősök tere, földalatti vasút (1896)',
+    'Budapest világvárossá válása'
+  ] },
+  { id: 'e10', t: 'A népesség változása és a vándorlás', topic: 'gazd', pts: [
+    '1850: 13 millió, 1869: 15,4 millió, 1910: 18,3 millió',
+    'Városiasodás, Budapest gyors fejlődése',
+    'A vasút és az ipar vonzza a munkaerőt',
+    '+ Kiegészítés: belső vándorlás (falvakból a városokba), tömeges kivándorlás a tengerentúlra',
+    'A Monarchia népeinek sokszínűsége (osztrák, magyar, szláv, román, cseh, lengyel, olasz)'
+  ] },
+  { id: 'e11', t: 'Politikai irányzatok a polgári államban', topic: 'allam', pts: [
+    'Demokratikus: szociáldemokrácia, liberalizmus, konzervativizmus',
+    'Szélsőséges: kommunizmus, anarchizmus',
+    'Rasszizmus, antiszemitizmus (Franciaország, Oroszország)',
+    'Nacionalizmus, sovinizmus, irredentizmus',
+    'Keresztényszocializmus (XIII. Leó pápa)',
+    'Kialakul a parlamentáris rendszer'
+  ] },
+  { id: 'e12', t: 'Milyen jelzőkkel jellemeznéd a dualizmus korát?', topic: 'valsag', pts: [
+    'Legalább 3 jelző (pl. modernizálódó, ellentmondásos, polgárosodó, válságba jutó)',
+    'Mindegyikhez legalább egy konkrét példa a tananyagból',
+    'Gazdasági fejlődés (vasút, ipar, Budapest)',
+    'Társadalmi feszültségek, nemzetiségi kérdés',
+    'Kulturális fellendülés',
+    'A válság jelei (1905 után)'
+  ] }
+];
+
+/* ========= ALKALMAZÁS ========= */
+var KEY = 'dualizmus-gyakorlo-v1';
+var S = { read: {}, known: {}, stats: {}, wrong: {}, essay: {}, pts: {}, tests: [] };
+try { var _j = JSON.parse(localStorage.getItem(KEY) || '{}'); for (var _k in _j) S[_k] = _j[_k]; } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+var $ = function (s, r) { return (r || document).querySelector(s); };
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+function plain(s) { return String(s).replace(/<[^>]+>/g, ''); }
+function pct(a, b) { return b ? Math.round(a / b * 100) : 0; }
+
+var TOP = {};
+TOPICS.forEach(function (t, i) { t.n = i + 1; TOP[t.id] = t; });
+var GLOS = GL.map(function (g, i) { return { id: 'g' + i, t: g[0], term: g[1], def: g[2] }; });
+var GMAP = {}; GLOS.forEach(function (g) { GMAP[g.id] = g; });
+var TLS = TL.map(function (e, i) { return { id: 't' + i, y: e[0], x: e[1], t: e[2], q: e[3], d: e[4] }; }).sort(function (a, b) { return a.y - b.y; });
+var YQ = TLS.filter(function (e) { return e.q; }).map(function (e) {
+  return { id: 'ty-' + e.id, t: e.t, k: 'y', q: 'Melyik évben történt: ' + e.x + '?', a: e.y, exp: e.y + ': ' + e.x + '.' };
+});
+var QMAP = {}; QB.concat(YQ).forEach(function (q) { QMAP[q.id] = q; });
+
+var ROUTES = [['kezdolap', 'Kezdőlap'], ['tananyag', 'Tananyag'], ['idovonal', 'Idővonal'], ['kartyak', 'Kártyák'], ['kviz', 'Kvíz'], ['jatekok', 'Játékok'], ['kifejtos', 'Kifejtős'], ['dolgozat', 'Dolgozat'], ['haladas', 'Haladás']];
+var app = $('#app'), tabsEl = $('#tabs'), timer = null;
+
+var UI = {
+  topic: 'bach', q: '',
+  tl: { f: 'all', hideY: false, hideT: false, rev: {} },
+  cards: { topic: 'all', dir: 'term', only: false, shuf: false, deck: null, i: 0, flip: false },
+  quiz: { ph: 'setup', sel: {}, type: 'mix', n: 10, wrongOnly: false },
+  g: { tab: 'ord', ord: null, mat: null, clz: null },
+  essay: { open: null, show: {} },
+  test: { ph: 'intro', confirm: false }
+};
+
+/* ---------- közös ---------- */
+function topicChips(attr, selFn, withAll, extra) {
+  var h = '<div class="chips">';
+  if (withAll) h += '<button type="button" class="chip" data-a="' + attr + '" data-v="all" aria-pressed="' + selFn('all') + '">Mind' + (extra ? ' <span class="n">' + extra('all') + '</span>' : '') + '</button>';
+  TOPICS.forEach(function (t) {
+    h += '<button type="button" class="chip" data-a="' + attr + '" data-v="' + t.id + '" aria-pressed="' + selFn(t.id) + '">' + t.n + '. ' + esc(t.t) + (extra ? ' <span class="n">' + extra(t.id) + '</span>' : '') + '</button>';
+  });
+  return h + '</div>';
+}
+function seg(attr, opts, cur) {
+  return '<div class="seg" role="group">' + opts.map(function (o) { return '<button type="button" data-a="' + attr + '" data-v="' + o[0] + '" aria-pressed="' + (String(cur) === String(o[0])) + '">' + o[1] + '</button>'; }).join('') + '</div>';
+}
+function tot() { var a = 0, c = 0; for (var k in S.stats) { a += S.stats[k].a; c += S.stats[k].c; } return { a: a, c: c }; }
+function record(q, ok) {
+  var s = S.stats[q.t] || (S.stats[q.t] = { a: 0, c: 0 });
+  s.a++; if (ok) s.c++;
+  if (ok) delete S.wrong[q.id]; else S.wrong[q.id] = 1;
+}
+function tagOf(id) { return '<span class="tag">' + TOP[id].n + '. ' + esc(TOP[id].t) + '</span>'; }
+function liHTML(it) {
+  if (typeof it === 'string') {
+    if (it.indexOf('+ ') === 0) return '<li class="x">' + it.slice(2).replace(/<\/?i>/g, '') + '<span class="tag x">kieg.</span></li>';
+    return '<li>' + it.replace(/ \+ <i>(.*?)<\/i>/, ' <i class="x">$1</i><span class="tag x">kieg.</span>') + '</li>';
+  }
+  return '<li>' + it.s + '<ul>' + it.l.map(liHTML).join('') + '</ul></li>';
+}
+
+/* ---------- kezdőlap ---------- */
+function suggest() {
+  var best = null, bv = 2;
+  TOPICS.forEach(function (t) { var s = S.stats[t.id]; if (s && s.a >= 3) { var v = s.c / s.a; if (v < bv) { bv = v; best = t; } } });
+  if (best && bv < 0.8) return { txt: 'Leggyengébb fejezeted: ' + best.n + '. ' + best.t + ' (' + Math.round(bv * 100) + '%). Gyakoroljuk át!', btn: 'Kvíz ebből a fejezetből', act: 'quizTopic', arg: best.id };
+  var un = TOPICS.filter(function (t) { return !S.read[t.id]; })[0];
+  if (un) return { txt: 'Következő olvasatlan fejezet: ' + un.n + '. ' + un.t, btn: 'Fejezet megnyitása', act: 'openTopic', arg: un.id };
+  return { txt: 'Minden fejezetet elolvastál. Jöhet a próbadolgozat!', btn: 'Dolgozat indítása', act: 'go', arg: 'dolgozat' };
+}
+function vHome() {
+  var kn = GLOS.filter(function (g) { return S.known[g.id]; }).length, ts = tot(), sg = suggest();
+  var h = '<section class="hero stack"><h1>Magyarország a dualizmus korában</h1><p class="lead">1867–1918. Gyakorlóoldal a füzetvázlatok és a két prezentáció alapján: tananyag, idővonal, kártyák, kvíz, játékok, kifejtős feladatok és próbadolgozat.</p></section>';
+  h += '<div class="box"><span class="lbl">Javasolt következő lépés</span><p style="margin:6px 0 12px"><b>' + esc(sg.txt) + '</b></p><div class="row"><button class="btn pri" data-a="' + sg.act + '" data-v="' + sg.arg + '">' + sg.btn + '</button><span class="note">' + kn + '/' + GLOS.length + ' kártya ismert · ' + (ts.a ? pct(ts.c, ts.a) + '% kvízpontosság' : 'még nem kvíztél') + '</span></div></div>';
+  var tiles = [
+    ['tananyag', 'Tananyag', '10 fejezet a vázlataidból, keresővel'],
+    ['idovonal', 'Idővonal', 'Évszámok, takarható szöveggel'],
+    ['kartyak', 'Kártyák', GLOS.length + ' fogalom, „tudtam / még nem” jelöléssel'],
+    ['kviz', 'Kvíz', (QB.length + YQ.length) + ' kérdés, azonnali magyarázattal'],
+    ['jatekok', 'Játékok', 'Időrend, párosítás, hiányzó szavak'],
+    ['kifejtos', 'Kifejtős', '12 feladat kulcspont-ellenőrzéssel'],
+    ['dolgozat', 'Dolgozat', '20 kérdés, 20 perc, érdemjegy'],
+    ['haladas', 'Haladás', 'Fejezetenkénti eredmény, hibafüzet']
+  ];
+  h += '<div class="tiles">' + tiles.map(function (t) { return '<a class="tile" href="#' + t[0] + '"><b>' + t[1] + '</b><span>' + t[2] + '</span></a>'; }).join('') + '</div>';
+  h += '<div class="box"><h2>Így tanulj</h2><ol class="steps"><li>Olvasd el a fejezet vázlatát a <b>Tananyag</b> részben.</li><li>Fedd le a szöveget az <b>Idővonalon</b>, és próbáld felidézni az eseményeket.</li><li>Gyakorold a fogalmakat <b>kártyákkal</b>. Ami nem megy, azt jelöld „még nem”-nek.</li><li>Oldj meg egy <b>kvízt</b>, és olvasd el a magyarázatokat.</li><li>Próbáld ki a <b>játékokat</b>, majd írj <b>kifejtős</b> választ saját szavaiddal.</li><li>A végén jöhet a <b>dolgozat</b>. Ismételd a <b>hibafüzet</b> kérdéseit.</li></ol></div>';
+  h += '<div class="stack"><h2>Fejezetek</h2><div class="tlist">' + TOPICS.map(function (t) {
+    var tg = GLOS.filter(function (g) { return g.t === t.id; }), k = tg.filter(function (g) { return S.known[g.id]; }).length;
+    return '<button class="trow" data-a="openTopic" data-v="' + t.id + '"><span class="num">' + t.n + '</span><span><b>' + esc(t.t) + '</b><br><span class="note">' + t.y + (S.read[t.id] ? ' · elolvasva' : '') + '</span></span><span class="pg"><span class="bar"><i style="width:' + pct(k, tg.length) + '%"></i></span></span></button>';
+  }).join('') + '</div></div>';
+  h += '<p class="foot">Az eredményeid ezen az eszközön, ebben a böngészőben tárolódnak. Más eszközön újra kell kezdeni.</p>';
+  return h;
+}
+
+/* ---------- tananyag ---------- */
+function figPyr() {
+  var L = ['Arisztokrácia', 'Birtokos nemesség', 'Dzsentri', 'Gazdagparasztság', 'Középparasztság', 'Szegényparasztság', 'Agrárproletárok', 'Uradalmi cselédség'];
+  var R = [['Nagypolgárság', 1, 3], ['Középpolgárság', 3, 5], ['Kispolgárság', 5, 6], ['Alkalmazott értelmiség', 6, 8], ['Munkásság', 8, 9]];
+  var h = '<div class="sec"><h3>Dualizmus kori társadalmi csoportok (piramis)</h3><div class="pyr-wrap"><div class="pyr" role="img" aria-label="Társadalmi piramis">';
+  L.forEach(function (x, i) { h += '<div class="l" style="grid-column:1;grid-row:' + (i + 1) + '">' + x + '</div>'; });
+  R.forEach(function (r) { h += '<div class="r" style="grid-column:2;grid-row:' + r[1] + '/' + r[2] + '">' + r[0] + '</div>'; });
+  return h + '</div><div class="pyr-cap"><span>Földbirtokos–paraszti oldal</span><span>Polgári oldal</span></div></div></div>';
+}
+function figMon() {
+  return '<div class="sec"><h3>Az Osztrák–Magyar Monarchia szerkezete</h3><div class="mon">' +
+    '<div class="a"><h4>Ausztria</h4><ul><li>császár</li><li>birodalmi gyűlés</li><li>osztrák kormány</li></ul></div>' +
+    '<div class="c"><h4>Közös ügyek</h4><ul><li>közös uralkodó</li><li>külügy, hadügy, pénzügy</li><li>közös hadsereg</li><li>delegációk (nincs közös parlament)</li></ul></div>' +
+    '<div class="h"><h4>Magyarország</h4><ul><li>király</li><li>országgyűlés</li><li>magyar kormány</li><li>belügy, gazdaság, oktatás, közlekedés</li></ul></div></div></div>';
+}
+function specialSec(k) {
+  if (k === 'pm') return '<div class="chain">' + PMS.map(function (p) { return '<div><span class="yr">' + p[1] + '</span><span><b>' + p[0] + '</b>' + (p[2] ? '<br><span class="note">' + p[2] + '</span>' : '') + '</span></div>'; }).join('') + '</div>';
+  if (k === 'pop') return '<div class="chain"><div><span class="yr">1850</span><span><b>13 millió</b></span></div><div><span class="yr">1869</span><span><b>15,4 millió</b></span></div><div><span class="yr">1910</span><span><b>18,3 millió</b></span></div></div>';
+  if (k === 'sporttl') return '<div class="chain">' + [[1867, 'Kiegyezés, a sport fejlődése'], [1875, 'Magyar Atlétikai Club'], [1885, 'Magyarországi Tornaegyletek Szövetsége'], [1896, 'Első újkori olimpia'], [1901, 'Magyar Labdarúgó Szövetség']].map(function (p) { return '<div><span class="yr">' + p[0] + '</span><span>' + p[1] + '</span></div>'; }).join('') + '</div>';
+  return '';
+}
+function topicBody(id) {
+  var t = TOP[id], N = NOTES[id], i = TOPICS.indexOf(t);
+  var h = '<div class="box"><span class="lbl">' + t.n + '. fejezet · ' + t.y + '</span><h2 style="margin-top:4px">' + esc(t.t) + '</h2><p class="lead" style="margin-top:6px">' + esc(t.b) + '</p></div>';
+  if (N.fig === 'mon') h += figMon();
+  h += '<div class="notes">' + N.secs.map(function (s) {
+    return '<section class="sec"><h3>' + s.h + '</h3>' + (s.k ? specialSec(s.k) : '<ul class="nl">' + s.l.map(liHTML).join('') + '</ul>') + '</section>';
+  }).join('') + '</div>';
+  if (N.fig === 'pyr') h += figPyr();
+  var ev = TLS.filter(function (e) { return e.t === id; });
+  if (ev.length) h += '<section class="sec"><h3>Évszámok</h3><div class="chain">' + ev.map(function (e) { return '<div><span class="yr">' + e.y + '</span><span>' + esc(e.x) + '</span></div>'; }).join('') + '</div></section>';
+  var gl = GLOS.filter(function (g) { return g.t === id; });
+  if (gl.length) h += '<section class="sec"><h3>Fogalmak</h3><dl class="gl">' + gl.map(function (g) { return '<div><dt>' + esc(g.term) + '</dt><dd>' + esc(g.def) + '</dd></div>'; }).join('') + '</dl></section>';
+  h += '<div class="box"><div class="row"><button class="btn ' + (S.read[id] ? '' : 'pri') + '" data-a="read">' + (S.read[id] ? '✓ Elolvastam' : 'Megjelölöm elolvasottnak') + '</button><button class="btn" data-a="cardsTopic" data-v="' + id + '">Kártyák</button><button class="btn" data-a="quizTopic" data-v="' + id + '">Kvíz</button></div></div>';
+  h += '<div class="row"><button class="btn sm" data-a="topic" data-v="' + (i > 0 ? TOPICS[i - 1].id : '') + '"' + (i > 0 ? '' : ' disabled') + '>‹ Előző fejezet</button><span class="sp"></span><button class="btn sm" data-a="topic" data-v="' + (i < TOPICS.length - 1 ? TOPICS[i + 1].id : '') + '"' + (i < TOPICS.length - 1 ? '' : ' disabled') + '>Következő fejezet ›</button></div>';
+  return h;
+}
+function vTopics() {
+  var h = '<div class="stack"><h1>Tananyag</h1><p class="lead">A füzetvázlataid fejezetenként. A halványabb, dőlt sorok a vázlaton kívüli kiegészítések.</p></div>';
+  h += '<input id="q" type="search" placeholder="Keresés a fogalmak és a vázlat között…" value="' + esc(UI.q) + '" aria-label="Keresés">';
+  h += '<div id="sres" class="stack" hidden></div><div id="tbody" class="stack">';
+  h += topicChips('topic', function (id) { return UI.topic === id; }, false) + topicBody(UI.topic) + '</div>';
+  return h;
+}
+function searchHTML(q) {
+  var nq = norm(q), out = [];
+  function hl(text) {
+    var i = norm(text).indexOf(nq);
+    if (i < 0) return esc(text);
+    return esc(text.slice(0, i)) + '<mark class="hl">' + esc(text.slice(i, i + q.length)) + '</mark>' + esc(text.slice(i + q.length));
+  }
+  GLOS.forEach(function (g) { if (norm(g.term + ' ' + g.def).indexOf(nq) >= 0) out.push({ t: g.t, h: '<b>' + hl(g.term) + '</b>: ' + hl(g.def) }); });
+  TOPICS.forEach(function (t) {
+    NOTES[t.id].secs.forEach(function (s) {
+      (function walk(arr) {
+        (arr || []).forEach(function (it) {
+          if (typeof it === 'string') { var p = plain(it); if (norm(p).indexOf(nq) >= 0) out.push({ t: t.id, h: hl(p) }); }
+          else { var p2 = plain(it.s); if (norm(p2).indexOf(nq) >= 0) out.push({ t: t.id, h: hl(p2) }); walk(it.l); }
+        });
+      })(s.l);
+    });
+  });
+  if (!out.length) return '<p class="note">Nincs találat.</p>';
+  return '<p class="note">' + out.length + ' találat' + (out.length > 30 ? ' (az első 30)' : '') + '</p>' + out.slice(0, 30).map(function (r) {
+    return '<button class="res-i" data-a="topic" data-v="' + r.t + '" data-clear="1">' + tagOf(r.t) + '<span>' + r.h + '</span></button>';
+  }).join('');
+}
+
+/* ---------- idővonal ---------- */
+function vTL() {
+  var T = UI.tl;
+  var h = '<div class="stack"><h1>Idővonal</h1><p class="lead">Fedd le az éveket vagy az eseményeket, és próbáld felidézni őket. Egy sorra kattintva felfedheted.</p></div>';
+  h += topicChips('tlf', function (id) { return T.f === id; }, true);
+  h += '<div class="row"><button class="chip" data-a="tlhy" aria-pressed="' + T.hideY + '">Évek takarva</button><button class="chip" data-a="tlht" aria-pressed="' + T.hideT + '">Események takarva</button><button class="chip" data-a="tlrs">Mindet visszatakar</button></div>';
+  h += '<div class="tl">' + TLS.filter(function (e) { return T.f === 'all' || e.t === T.f; }).map(function (e) {
+    var hid = (T.hideY || T.hideT) && !T.rev[e.id];
+    var y = hid && T.hideY ? '<span class="yr">????</span>' : '<span class="yr">' + e.y + '</span>';
+    var tx = hid && T.hideT ? '<span class="cv">Mi történt?</span>' : '<b>' + esc(e.x) + '</b>';
+    var d = (!hid || !T.hideT) && e.d ? '<span class="d">' + (e.d.indexOf('+ ') === 0 ? esc(e.d.slice(2)) + ' <span class="tag x">kieg.</span>' : esc(e.d)) + '</span>' : '';
+    return '<button class="tli' + (hid ? ' hid' : '') + '" data-a="tlrev" data-v="' + e.id + '"><span class="t">' + y + '</span><span class="t">' + tx + d + '<span>' + tagOf(e.t) + '</span></span></button>';
+  }).join('') + '</div>';
+  return h;
+}
+
+/* ---------- kártyák ---------- */
+function cdeck() {
+  var C = UI.cards;
+  if (!C.deck) {
+    var d = GLOS.filter(function (g) { return C.topic === 'all' || g.t === C.topic; });
+    if (C.only) d = d.filter(function (g) { return !S.known[g.id]; });
+    if (C.shuf) shuffle(d);
+    C.deck = d.map(function (g) { return g.id; }); C.i = 0; C.flip = false;
+  }
+  return C.deck;
+}
+function vCards() {
+  var C = UI.cards, deck = cdeck();
+  var h = '<div class="stack"><h1>Kártyák</h1><p class="lead">Kattints a kártyára a megfordításhoz. Jelöld, hogy tudtad-e.</p></div>';
+  h += '<div class="stack"><span class="lbl">Fejezet</span>' + topicChips('ct', function (id) { return C.topic === id; }, true, function (id) { return GLOS.filter(function (g) { return id === 'all' || g.t === id; }).length; }) + '</div>';
+  h += '<div class="row">' + seg('cdir', [['term', 'Fogalom elöl'], ['def', 'Meghatározás elöl']], C.dir) + '</div>';
+  h += '<div class="row"><button class="chip" data-a="conly" aria-pressed="' + C.only + '">Csak amit még nem tudok</button><button class="chip" data-a="cshuf" aria-pressed="' + C.shuf + '">Keverés</button></div>';
+  if (!deck.length) return h + '<div class="box"><h3>Nincs kártya ebben a szűrésben</h3><p class="note" style="margin:6px 0 12px">Vagy mindent tudsz belőle, vagy üres a fejezet.</p><button class="btn pri" data-a="call">Összes kártya mutatása</button></div>';
+  var g = GMAP[deck[C.i]], term = '<div class="big">' + esc(g.term) + '</div>', def = '<div class="med">' + esc(g.def) + '</div>';
+  var termFirst = C.dir === 'term';
+  var known = GLOS.filter(function (x) { return S.known[x.id]; }).length;
+  h += '<div class="stack"><div class="qh"><span><b>' + (C.i + 1) + ' / ' + deck.length + '</b></span><span>' + known + '/' + GLOS.length + ' fogalom ismert</span></div><div class="bar"><i style="width:' + pct(C.i + 1, deck.length) + '%"></i></div></div>';
+  h += '<div class="stage"><div class="card" id="card" role="button" tabindex="0" aria-label="Tanulókártya, megfordítás: Enter vagy szóköz"><div class="inner' + (C.flip ? ' is-flipped' : '') + '" id="inner">' +
+    '<div class="face front de"><span class="face-label">' + (termFirst ? 'Fogalom' : 'Meghatározás') + '</span>' + (termFirst ? term : def) + '<span>' + tagOf(g.t) + '</span></div>' +
+    '<div class="face back hu"><span class="face-label">' + (termFirst ? 'Meghatározás' : 'Fogalom') + '</span>' + (termFirst ? def : term) + '</div></div></div></div>';
+  h += '<div class="nav"><button type="button" data-a="cprev">‹ Előző</button><button type="button" class="pri" data-a="cflip">Megfordítás</button><button type="button" data-a="cnext">Következő ›</button></div>';
+  h += '<div class="rate"><button class="no" data-a="crate" data-v="0">Még nem tudom' + (S.known[g.id] === false ? ' ✓' : '') + '</button><button class="yes" data-a="crate" data-v="1">Tudtam' + (S.known[g.id] ? ' ✓' : '') + '</button></div>';
+  return h;
+}
+
+/* ---------- kvíz ---------- */
+function prep(q) {
+  if (q.k === 'mc') { var o = shuffle(q.opts.slice()); return Object.assign({}, q, { o: o, ai: o.indexOf(q.opts[0]) }); }
+  if (q.k === 'tf') return Object.assign({}, q, { o: ['Igaz', 'Hamis'], ai: q.val ? 0 : 1 });
+  return Object.assign({}, q);
+}
+function corr(q) { return q.k === 'y' ? String(q.a) : q.o[q.ai]; }
+function pool(type, sel, wrongOnly) {
+  var arr = QB.slice();
+  if (type === 'mc') arr = arr.filter(function (q) { return q.k === 'mc'; });
+  else if (type === 'tf') arr = arr.filter(function (q) { return q.k === 'tf'; });
+  else if (type === 'y') arr = arr.filter(function (q) { return q.k === 'y'; }).concat(YQ);
+  var keys = Object.keys(sel);
+  if (keys.length) arr = arr.filter(function (q) { return sel[q.t]; });
+  if (wrongOnly) arr = arr.concat(type === 'mix' ? YQ.filter(function (q) { return S.wrong[q.id]; }) : []).filter(function (q) { return S.wrong[q.id]; });
+  return arr;
+}
+function resultsHTML(res) {
+  var ok = res.filter(function (r) { return r.ok; }).length, bt = {};
+  res.forEach(function (r) { var b = bt[r.q.t] || (bt[r.q.t] = { a: 0, c: 0 }); b.a++; if (r.ok) b.c++; });
+  var miss = res.filter(function (r) { return !r.ok; });
+  var h = '<div class="box stack"><span class="lbl">Eredmény</span><div class="score">' + ok + ' / ' + res.length + '</div><div class="bar"><i style="width:' + pct(ok, res.length) + '%"></i></div><p>' + pct(ok, res.length) + '%</p></div>';
+  h += '<div class="box"><h3>Fejezetenként</h3><div class="tbl"><div class="hd"><span>Fejezet</span><span>Pontosság</span><span>Jó</span></div>' + Object.keys(bt).map(function (k) {
+    return '<div><span>' + TOP[k].n + '. ' + esc(TOP[k].t) + '</span><span class="bar"><i style="width:' + pct(bt[k].c, bt[k].a) + '%"></i></span><span>' + bt[k].c + '/' + bt[k].a + '</span></div>';
+  }).join('') + '</div></div>';
+  if (miss.length) h += '<div class="box stack"><h3>Ezt nézd át (' + miss.length + ')</h3>' + miss.map(function (r) {
+    return '<div class="miss"><b>' + esc(r.q.q) + '</b><span>Helyes: <b>' + esc(corr(r.q)) + '</b></span><span class="note">Te: ' + (r.given === '' || r.given == null ? 'nem válaszoltál' : esc(r.q.k === 'y' ? r.given : r.q.o[r.given])) + '</span>' + (r.q.exp ? '<span class="note">' + esc(r.q.exp) + '</span>' : '') + '</div>';
+  }).join('') + '</div>';
+  else h += '<div class="box"><b>Hibátlan! Szép munka.</b></div>';
+  return h;
+}
+function vQuiz() {
+  var Q = UI.quiz;
+  if (Q.ph === 'run') return vQuizRun();
+  if (Q.ph === 'done') return '<div class="stack"><h1>Kvíz vége</h1></div>' + resultsHTML(Q.res) + '<div class="row"><button class="btn pri" data-a="qagain">Új kvíz</button>' + (Object.keys(S.wrong).length ? '<button class="btn" data-a="qwrong">Hibák gyakorlása (' + Object.keys(S.wrong).length + ')</button>' : '') + '</div>';
+  var size = pool(Q.type, Q.sel, Q.wrongOnly).length, nw = Object.keys(S.wrong).length;
+  var h = '<div class="stack"><h1>Kvíz</h1><p class="lead">Válaszolj, és azonnal látod a helyes választ a magyarázattal. A hibás kérdések bekerülnek a hibafüzetbe.</p></div>';
+  h += '<div class="stack"><span class="lbl">Fejezetek (ha egyet sem jelölsz, mind)</span>' + topicChips('qt', function (id) { return id === 'all' ? !Object.keys(Q.sel).length : !!Q.sel[id]; }, true) + '</div>';
+  h += '<div class="stack"><span class="lbl">Kérdéstípus</span>' + seg('qtype', [['mix', 'Vegyes'], ['mc', 'Választós'], ['tf', 'Igaz–hamis'], ['y', 'Évszám']], Q.type) + '</div>';
+  h += '<div class="stack"><span class="lbl">Hossz</span>' + seg('qn', [[10, '10'], [20, '20'], [999, 'Mind']], Q.n) + '</div>';
+  h += '<div class="row"><button class="chip" data-a="qwo" aria-pressed="' + Q.wrongOnly + '">Csak a hibásan megválaszoltak (' + nw + ')</button></div>';
+  h += '<div class="row"><button class="btn pri" data-a="qstart"' + (size ? '' : ' disabled') + '>Indítás</button><span class="note">' + size + ' kérdés a szűrésben</span></div>';
+  return h;
+}
+function vQuizRun() {
+  var Q = UI.quiz, q = Q.qs[Q.i], h = '';
+  h += '<div class="stack"><div class="qh"><span>Kérdés <b>' + (Q.i + 1) + ' / ' + Q.qs.length + '</b></span><span>' + tagOf(q.t) + '</span></div><div class="bar"><i style="width:' + pct(Q.i + (Q.done ? 1 : 0), Q.qs.length) + '%"></i></div></div>';
+  h += '<p class="q">' + esc(q.q) + '</p>';
+  if (q.k === 'y') {
+    h += '<div class="yin"><input id="yin" type="number" inputmode="numeric" placeholder="évszám" aria-label="Évszám"' + (Q.done ? ' disabled value="' + esc(Q.given) + '"' : '') + '>' + (Q.done ? '' : '<button class="btn pri" data-a="yans">Ellenőrzés</button>') + '</div>';
+  } else {
+    h += '<div class="opts">' + q.o.map(function (o, i) {
+      var c = '';
+      if (Q.done) c = i === q.ai ? ' ok' : (i === Q.given ? ' bad' : '');
+      return '<button class="opt' + c + '" data-a="ans" data-v="' + i + '"' + (Q.done ? ' disabled' : '') + '><span class="k">' + 'ABCD'[i] + '</span><span>' + esc(o) + '</span></button>';
+    }).join('') + '</div>';
+  }
+  if (Q.done) {
+    h += '<div class="fb ' + (Q.ok ? 'ok' : 'bad') + '" role="status"><b>' + (Q.ok ? 'Helyes!' : 'Nem egészen.') + '</b>' + (Q.ok ? '' : '<span>Helyes válasz: <b>' + esc(corr(q)) + '</b></span>') + (q.exp ? '<span>' + esc(q.exp) + '</span>' : '') + '</div>';
+    h += '<div class="row"><button class="btn pri" data-a="qnext">' + (Q.i + 1 >= Q.qs.length ? 'Eredmény' : 'Következő') + '</button></div>';
+  }
+  h += '<div class="row"><button class="btn sm" data-a="qquit">Kilépés</button></div>';
+  return h;
+}
+function qAnswer(given) {
+  var Q = UI.quiz, q = Q.qs[Q.i], ok;
+  if (q.k === 'y') { var n = parseInt(given, 10); if (isNaN(n)) return; ok = n === q.a; Q.given = String(n); } else { ok = given === q.ai; Q.given = given; }
+  Q.ok = ok; Q.done = true; Q.res.push({ q: q, ok: ok, given: Q.given });
+  record(q, ok); save(); render();
+}
+
+/* ---------- játékok ---------- */
+function newOrd(id) {
+  var set, items;
+  if (id === 'rand') {
+    var seen = {}, pick = shuffle(TLS.slice()).filter(function (e) { if (seen[e.y]) return false; seen[e.y] = 1; return true; }).slice(0, 5).sort(function (a, b) { return a.y - b.y; });
+    set = { id: 'rand', t: 'Véletlen időrend', years: pick.map(function (e) { return e.y; }) }; items = pick.map(function (e) { return e.x; });
+  } else { set = ORD.filter(function (o) { return o.id === id; })[0]; items = set.items; }
+  var order, n = items.length;
+  do { order = shuffle(items.map(function (_, i) { return i; })); } while (order.every(function (v, i) { return v === i; }) && n > 1);
+  UI.g.ord = { id: id, set: set, items: items, order: order, checked: false };
+}
+function newMat(id) {
+  var set = MATCH.filter(function (m) { return m.id === id; })[0], idx = shuffle(set.p.map(function (_, i) { return i; })).slice(0, 6);
+  UI.g.mat = { id: id, set: set, pairs: idx.map(function (i) { return set.p[i]; }), L: shuffle([0, 1, 2, 3, 4, 5].slice(0, idx.length)), R: shuffle([0, 1, 2, 3, 4, 5].slice(0, idx.length)), sel: null, done: {}, miss: 0, flash: null };
+}
+function newClz() {
+  var items = shuffle(CLOZE.slice()).slice(0, 8);
+  UI.g.clz = { items: items, bank: shuffle(items.map(function (x, i) { return { w: x[1], i: i }; })), fill: {}, sel: null, checked: false };
+}
+function vGames() {
+  var G = UI.g;
+  var h = '<div class="stack"><h1>Játékok</h1><p class="lead">Más módon gyakorolhatod ugyanazt az anyagot.</p></div>';
+  h += seg('gtab', [['ord', 'Időrend'], ['mat', 'Párosítás'], ['clz', 'Hiányzó szavak']], G.tab);
+  if (G.tab === 'ord') {
+    if (!G.ord) newOrd(ORD[0].id);
+    var O = G.ord, ok = 0;
+    h += '<div class="stack"><span class="lbl">Feladat</span><div class="chips">' + ORD.map(function (o) { return '<button class="chip" data-a="oset" data-v="' + o.id + '" aria-pressed="' + (O.id === o.id) + '">' + esc(o.t) + '</button>'; }).join('') + '<button class="chip" data-a="oset" data-v="rand" aria-pressed="' + (O.id === 'rand') + '">Véletlen időrend</button></div></div>';
+    h += '<h2>' + esc(O.set.t) + '</h2><p class="note">Állítsd sorrendbe a ▲ ▼ gombokkal, majd ellenőrizd.</p><ol class="ord">';
+    O.order.forEach(function (it, pos) {
+      var c = ''; if (O.checked) { c = it === pos ? ' class="ok"' : ' class="bad"'; if (it === pos) ok++; }
+      h += '<li' + c + '><span>' + esc(O.items[it]) + (O.checked && O.set.years ? ' <span class="yr">' + O.set.years[it] + '</span>' : '') + '</span><span class="mv"><button data-a="omv" data-v="' + pos + '" data-d="-1" aria-label="Feljebb"' + (pos === 0 ? ' disabled' : '') + '>▲</button><button data-a="omv" data-v="' + pos + '" data-d="1" aria-label="Lejjebb"' + (pos === O.order.length - 1 ? ' disabled' : '') + '>▼</button></span></li>';
+    });
+    h += '</ol>';
+    if (O.checked) {
+      h += '<div class="fb ' + (ok === O.order.length ? 'ok' : 'bad') + '"><b>' + ok + ' / ' + O.order.length + ' a helyén van.</b>' + (ok === O.order.length ? '' : '<span>Helyes sorrend:</span><ol style="margin:4px 0 0;padding-left:1.3em">' + O.items.map(function (x, i) { return '<li>' + esc(x) + (O.set.years ? ' (' + O.set.years[i] + ')' : '') + '</li>'; }).join('') + '</ol>') + '</div>';
+    }
+    h += '<div class="row"><button class="btn pri" data-a="ocheck">Ellenőrzés</button><button class="btn" data-a="oset" data-v="' + O.id + '">Újra keverés</button></div>';
+  } else if (G.tab === 'mat') {
+    if (!G.mat) newMat(MATCH[0].id);
+    var M = G.mat, n = M.pairs.length, dn = Object.keys(M.done).length;
+    h += '<div class="stack"><span class="lbl">Téma</span><div class="chips">' + MATCH.map(function (m) { return '<button class="chip" data-a="mset" data-v="' + m.id + '" aria-pressed="' + (M.id === m.id) + '">' + esc(m.t) + '</button>'; }).join('') + '</div></div>';
+    h += '<h2>' + esc(M.set.t) + '</h2><p class="note">Válassz a bal oldalon, majd a hozzá tartozót a jobb oldalon. Tévesztések: <b>' + M.miss + '</b></p><div class="mat"><div>';
+    M.L.forEach(function (i) { h += '<button class="mbtn' + (M.done[i] ? ' done' : '') + (M.sel === i ? ' sel' : '') + (M.flash && M.flash.l === i ? ' shake' : '') + '" data-a="ml" data-v="' + i + '">' + esc(M.pairs[i][0]) + '</button>'; });
+    h += '</div><div>';
+    M.R.forEach(function (i) { h += '<button class="mbtn' + (M.done[i] ? ' done' : '') + (M.flash && M.flash.r === i ? ' shake' : '') + '" data-a="mr" data-v="' + i + '">' + esc(M.pairs[i][1]) + '</button>'; });
+    h += '</div></div>';
+    if (dn === n) h += '<div class="fb ok"><b>Kész!</b><span>' + (M.miss ? M.miss + ' tévesztéssel.' : 'Egyetlen tévesztés nélkül.') + '</span></div>';
+    h += '<div class="row"><button class="btn pri" data-a="mset" data-v="' + M.id + '">Új kör</button></div>';
+  } else {
+    if (!G.clz) newClz();
+    var C = G.clz, okc = 0;
+    h += '<p class="note">Válassz egy szót a lenti szóbankból, majd kattints a kihagyott helyre. Egy kitöltött helyre kattintva a szó visszakerül.</p><div class="clz">';
+    C.items.forEach(function (it, i) {
+      var parts = it[0].split('___'), f = C.fill[i], cls = 'blank', txt = '';
+      if (f !== undefined) { cls += ' f'; txt = C.bank[f].w; if (C.checked) { var good = norm(txt) === norm(it[1]); cls += good ? ' ok' : ' bad'; if (good) okc++; } }
+      h += '<div class="cl">' + esc(parts[0]) + '<button class="' + cls + '" data-a="cb" data-v="' + i + '" aria-label="Kihagyott szó">' + esc(txt) + '</button>' + esc(parts[1] || '') + (C.checked && f !== undefined && norm(txt) !== norm(it[1]) ? ' <span class="note">→ ' + esc(it[1]) + '</span>' : '') + (C.checked && f === undefined ? ' <span class="note">→ ' + esc(it[1]) + '</span>' : '') + '</div>';
+    });
+    h += '</div>';
+    if (C.checked) h += '<div class="fb ' + (okc === C.items.length ? 'ok' : 'bad') + '"><b>' + okc + ' / ' + C.items.length + ' helyes.</b></div>';
+    var used = {}; for (var k in C.fill) used[C.fill[k]] = 1;
+    h += '<div class="bank"><div class="chips">' + C.bank.map(function (b, i) { return '<button class="chip' + (used[i] ? ' used' : '') + (C.sel === i ? ' on' : '') + '" data-a="cw" data-v="' + i + '">' + esc(b.w) + '</button>'; }).join('') + '</div></div>';
+    h += '<div class="row"><button class="btn pri" data-a="ccheck">Ellenőrzés</button><button class="btn" data-a="cnew">Új feladat</button></div>';
+  }
+  return h;
+}
+
+/* ---------- kifejtős ---------- */
+function wc(s) { var m = String(s).trim().match(/\S+/g); return m ? m.length : 0; }
+function vEssay() {
+  var E = UI.essay;
+  if (!E.open) {
+    var h = '<div class="stack"><h1>Kifejtős feladatok</h1><p class="lead">Írd meg a választ saját szavaiddal, majd vesd össze a kulcspontokkal. Amit kiírsz, a böngésző megőrzi.</p></div><div class="tlist">';
+    ESSAYS.forEach(function (e, i) {
+      var p = S.pts[e.id] || {}, c = Object.keys(p).filter(function (k) { return p[k]; }).length;
+      h += '<button class="trow" data-a="eopen" data-v="' + e.id + '"><span class="num">' + (i + 1) + '</span><span><b>' + esc(e.t) + '</b><br><span class="note">' + TOP[e.topic].t + (S.essay[e.id] ? ' · ' + wc(S.essay[e.id]) + ' szó' : '') + '</span></span><span class="pg"><span class="bar"><i style="width:' + pct(c, e.pts.length) + '%"></i></span></span></button>';
+    });
+    return h + '</div>';
+  }
+  var es = ESSAYS.filter(function (x) { return x.id === E.open; })[0], p2 = S.pts[es.id] || {}, c2 = Object.keys(p2).filter(function (k) { return p2[k]; }).length;
+  var h2 = '<div class="row"><button class="btn sm" data-a="eclose">‹ Vissza a feladatokhoz</button></div><div class="stack"><span class="lbl">Kifejtős feladat</span><h1>' + esc(es.t) + '</h1></div>';
+  h2 += '<div class="box stack"><span class="lbl">Javasolt szerkezet</span><p>Bevezetés (egy mondat a témáról) → kifejtés (évszámok, nevek, okok és következmények) → összegzés (mi volt a jelentősége).</p></div>';
+  h2 += '<div class="stack"><textarea id="essay" placeholder="Írd ide a válaszodat…" aria-label="Válasz">' + esc(S.essay[es.id] || '') + '</textarea><span class="note" id="wc">' + wc(S.essay[es.id] || '') + ' szó</span></div>';
+  if (!E.show[es.id]) h2 += '<div class="row"><button class="btn pri" data-a="epts">Kulcspontok mutatása</button><button class="btn" data-a="etopic" data-v="' + es.topic + '">Fejezet megnyitása</button></div>';
+  else {
+    h2 += '<div class="box"><h3>Kulcspontok: ' + c2 + ' / ' + es.pts.length + ' (' + pct(c2, es.pts.length) + '%)</h3><div class="bar" style="margin:8px 0"><i style="width:' + pct(c2, es.pts.length) + '%"></i></div><p class="note">Pipáld ki, amit a válaszodban megírtál.</p>';
+    es.pts.forEach(function (pt, i) {
+      var isx = pt.indexOf('+ ') === 0, txt = isx ? pt.slice(2) : pt;
+      h2 += '<div class="pt"><input type="checkbox" id="pt' + i + '" data-a="pt" data-v="' + i + '"' + (p2[i] ? ' checked' : '') + '><label for="pt' + i + '"' + (isx ? ' class="note"' : '') + '>' + esc(txt) + (isx ? ' <span class="tag x">kieg.</span>' : '') + '</label></div>';
+    });
+    h2 += '</div><div class="row"><button class="btn" data-a="etopic" data-v="' + es.topic + '">Fejezet megnyitása</button></div>';
+  }
+  return h2;
+}
+
+/* ---------- dolgozat ---------- */
+function grade(p) { return p >= 90 ? [5, 'jeles'] : p >= 75 ? [4, 'jó'] : p >= 60 ? [3, 'közepes'] : p >= 40 ? [2, 'elégséges'] : [1, 'elégtelen']; }
+function fmt(s) { s = Math.max(0, s); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+function vTest() {
+  var T = UI.test;
+  if (T.ph === 'intro') {
+    var h = '<div class="stack"><h1>Próbadolgozat</h1><p class="lead">20 kérdés az összes fejezetből (fejezetenként 2), 20 perc. Visszalapozhatsz, a helyes válaszokat csak a beadás után látod.</p></div>';
+    h += '<div class="box stack"><span class="lbl">Értékelés (tájékoztató)</span><div class="kv"><b>5 jeles</b><span>90% felett</span><b>4 jó</b><span>75–89%</span><b>3 közepes</b><span>60–74%</span><b>2 elégséges</b><span>40–59%</span><b>1 elégtelen</b><span>40% alatt</span></div></div>';
+    if (S.tests.length) h += '<div class="box"><h3>Korábbi próbálkozások</h3><div class="tbl">' + S.tests.slice(-5).reverse().map(function (t) { return '<div><span>' + esc(t.d) + '</span><span>' + t.p + '%</span><span>' + t.g + '-es</span></div>'; }).join('') + '</div></div>';
+    return h + '<div class="row"><button class="btn pri" data-a="tstart">Dolgozat indítása</button></div>';
+  }
+  if (T.ph === 'done') {
+    var gr = grade(T.p);
+    return '<div class="stack"><h1>Dolgozat eredménye</h1></div><div class="box row"><span class="grade">' + gr[0] + '</span><div class="stack"><b style="font-size:1.2rem">' + gr[1] + '</b><span>' + T.ok + ' / ' + T.qs.length + ' helyes (' + T.p + '%)</span><span class="note">Tájékoztató érdemjegy</span></div></div>' + resultsHTML(T.res) + '<div class="row"><button class="btn pri" data-a="tstart">Új dolgozat</button>' + (Object.keys(S.wrong).length ? '<button class="btn" data-a="qwrong">Hibák gyakorlása</button>' : '') + '</div>';
+  }
+  var q = T.qs[T.i], a = T.ans[T.i], rem = Math.round((T.end - Date.now()) / 1000);
+  var h3 = '<div class="row"><span class="qh">Kérdés <b>' + (T.i + 1) + ' / ' + T.qs.length + '</b></span><span class="sp"></span><span class="timer" id="tm" aria-label="Hátralévő idő">' + fmt(rem) + '</span></div>';
+  h3 += '<div class="dots">' + T.qs.map(function (_, i) { return '<button class="dot' + (T.ans[i] !== undefined && T.ans[i] !== '' ? ' ans' : '') + (i === T.i ? ' cur' : '') + '" data-a="tgo" data-v="' + i + '" aria-label="Ugrás a ' + (i + 1) + '. kérdésre">' + (i + 1) + '</button>'; }).join('') + '</div>';
+  h3 += '<p class="q">' + esc(q.q) + '</p>';
+  if (q.k === 'y') h3 += '<div class="yin"><input id="tyin" type="number" inputmode="numeric" placeholder="évszám" aria-label="Évszám" value="' + (a === undefined ? '' : esc(a)) + '"></div>';
+  else h3 += '<div class="opts">' + q.o.map(function (o, i) { return '<button class="opt' + (a === i ? ' sel' : '') + '" data-a="tans" data-v="' + i + '"><span class="k">' + 'ABCD'[i] + '</span><span>' + esc(o) + '</span></button>'; }).join('') + '</div>';
+  h3 += '<div class="row"><button class="btn" data-a="tgo" data-v="' + (T.i - 1) + '"' + (T.i === 0 ? ' disabled' : '') + '>‹ Előző</button><button class="btn" data-a="tgo" data-v="' + (T.i + 1) + '"' + (T.i === T.qs.length - 1 ? ' disabled' : '') + '>Következő ›</button><span class="sp"></span>';
+  var un = T.qs.filter(function (_, i) { return T.ans[i] === undefined || T.ans[i] === ''; }).length;
+  if (!T.confirm) h3 += '<button class="btn pri" data-a="tsubmit">Beadás</button></div>';
+  else h3 += '</div><div class="fb bad"><b>' + (un ? un + ' kérdés megválaszolatlan.' : 'Minden kérdésre válaszoltál.') + '</b><span>Biztosan beadod?</span><div class="row" style="margin-top:6px"><button class="btn pri" data-a="tfinal">Igen, beadom</button><button class="btn" data-a="tback">Folytatom</button></div></div>';
+  return h3;
+}
+function tStart() {
+  var qs = [];
+  TOPICS.forEach(function (t) { qs = qs.concat(shuffle(QB.filter(function (q) { return q.t === t.id; })).slice(0, 2)); });
+  qs = shuffle(qs).map(prep);
+  UI.test = { ph: 'run', qs: qs, ans: {}, i: 0, end: Date.now() + 20 * 60 * 1000, confirm: false };
+  render();
+}
+function tFinal() {
+  var T = UI.test, res = [], ok = 0;
+  T.qs.forEach(function (q, i) {
+    var a = T.ans[i], good = false, given = '';
+    if (q.k === 'y') { var n = parseInt(a, 10); good = !isNaN(n) && n === q.a; given = a === undefined ? '' : String(a); }
+    else { good = a === q.ai; given = a === undefined ? '' : a; }
+    if (good) ok++;
+    if (a !== undefined && a !== '') record(q, good); else { S.wrong[q.id] = 1; }
+    res.push({ q: q, ok: good, given: given });
+  });
+  var p = pct(ok, T.qs.length), g = grade(p)[0], d = new Date();
+  S.tests.push({ d: d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.', p: p, g: g }); S.tests = S.tests.slice(-10); save();
+  UI.test = { ph: 'done', qs: T.qs, res: res, ok: ok, p: p };
+  render();
+}
+function tick() {
+  var T = UI.test; if (T.ph !== 'run') return;
+  var r = Math.round((T.end - Date.now()) / 1000), el = $('#tm');
+  if (el) el.textContent = fmt(r);
+  if (r <= 0) tFinal();
+}
+
+/* ---------- haladás ---------- */
+function vProg() {
+  var kn = GLOS.filter(function (g) { return S.known[g.id]; }).length, ts = tot(), rd = TOPICS.filter(function (t) { return S.read[t.id]; }).length;
+  var h = '<div class="stack"><h1>Haladás</h1><p class="lead">Az eredményeid ezen az eszközön, ebben a böngészőben tárolódnak.</p></div>';
+  h += '<div class="tiles"><div class="tile"><b>' + rd + ' / ' + TOPICS.length + '</b><span>elolvasott fejezet</span></div><div class="tile"><b>' + kn + ' / ' + GLOS.length + '</b><span>ismert kártya</span></div><div class="tile"><b>' + (ts.a ? pct(ts.c, ts.a) + '%' : '–') + '</b><span>kvízpontosság (' + ts.a + ' válasz)</span></div></div>';
+  h += '<div class="box"><h3>Fejezetenként</h3><div class="tbl"><div class="hd"><span>Fejezet</span><span>Kártyák</span><span>Kvíz</span></div>' + TOPICS.map(function (t) {
+    var tg = GLOS.filter(function (g) { return g.t === t.id; }), k = tg.filter(function (g) { return S.known[g.id]; }).length, s = S.stats[t.id];
+    return '<div><span>' + (S.read[t.id] ? '✓ ' : '') + t.n + '. ' + esc(t.t) + '</span><span class="bar"><i style="width:' + pct(k, tg.length) + '%"></i></span><span>' + (s ? pct(s.c, s.a) + '%' : '–') + '</span></div>';
+  }).join('') + '</div></div>';
+  var wr = Object.keys(S.wrong).map(function (id) { return QMAP[id]; }).filter(Boolean);
+  h += '<div class="box stack"><h3>Hibafüzet (' + wr.length + ')</h3>';
+  if (!wr.length) h += '<p class="note">Még nincs hibásan megválaszolt kérdésed.</p>';
+  else {
+    h += wr.slice(0, 15).map(function (q) { return '<div class="miss"><b>' + esc(q.q) + '</b><span class="note">' + esc(q.exp || '') + '</span></div>'; }).join('');
+    if (wr.length > 15) h += '<p class="note">… és még ' + (wr.length - 15) + ' kérdés.</p>';
+    h += '<div class="row"><button class="btn pri" data-a="qwrong">Hibák gyakorlása</button></div>';
+  }
+  h += '</div>';
+  if (S.tests.length) h += '<div class="box"><h3>Dolgozatok</h3><div class="tbl">' + S.tests.slice().reverse().map(function (t) { return '<div><span>' + esc(t.d) + '</span><span>' + t.p + '%</span><span>' + t.g + '-es</span></div>'; }).join('') + '</div></div>';
+  h += '<div class="box stack"><h3>Nullázás</h3>' + (UI.reset ? '<p>Minden mentett eredmény és kifejtős szöveg törlődik. Biztos?</p><div class="row"><button class="btn pri" data-a="rsure">Igen, törlöm</button><button class="btn" data-a="rno">Mégsem</button></div>' : '<div class="row"><button class="btn" data-a="rask">Eredmények törlése</button></div>') + '</div>';
+  return h;
+}
+
+/* ---------- útvonalkezelés és események ---------- */
+var VIEWS = { kezdolap: vHome, tananyag: vTopics, idovonal: vTL, kartyak: vCards, kviz: vQuiz, jatekok: vGames, kifejtos: vEssay, dolgozat: vTest, haladas: vProg };
+function curRoute() { var h = location.hash.replace('#', ''); return VIEWS[h] ? h : 'kezdolap'; }
+function render() {
+  var r = curRoute();
+  tabsEl.innerHTML = ROUTES.map(function (x) { return '<a class="tab" href="#' + x[0] + '"' + (x[0] === r ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('');
+  app.innerHTML = VIEWS[r]();
+  var cur = $('.tab[aria-current]'); if (cur && cur.scrollIntoView) { try { cur.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {} }
+  if (r === 'dolgozat' && UI.test.ph === 'run') { if (!timer) timer = setInterval(tick, 1000); }
+  else if (timer) { clearInterval(timer); timer = null; }
+  if (r === 'tananyag' && UI.q.length >= 2) showSearch();
+}
+function go(r) { if (location.hash === '#' + r) render(); else location.hash = '#' + r; }
+function toTop() { window.scrollTo(0, 0); }
+function showSearch() {
+  var s = $('#sres'), b = $('#tbody'); if (!s) return;
+  if (UI.q.length < 2) { s.hidden = true; b.hidden = false; return; }
+  s.innerHTML = searchHTML(UI.q); s.hidden = false; b.hidden = true;
+}
+window.addEventListener('hashchange', function () { if (timer) { clearInterval(timer); timer = null; } render(); toTop(); });
+
+function startQuiz(wrongOnly) {
+  var Q = UI.quiz, p = pool(Q.type, Q.sel, wrongOnly || Q.wrongOnly);
+  if (!p.length) return;
+  var qs = shuffle(p.slice()).slice(0, Q.n).map(prep);
+  UI.quiz = Object.assign(Q, { ph: 'run', qs: qs, i: 0, done: false, res: [], given: null });
+}
+
+var ACT = {
+  go: function (v) { go(v); },
+  openTopic: function (v) { UI.topic = v; UI.q = ''; go('tananyag'); toTop(); },
+  topic: function (v, b) { if (!v) return; UI.topic = v; if (b.dataset.clear) UI.q = ''; render(); toTop(); },
+  read: function () { S.read[UI.topic] = !S.read[UI.topic]; save(); render(); },
+  cardsTopic: function (v) { UI.cards.topic = v; UI.cards.deck = null; go('kartyak'); toTop(); },
+  quizTopic: function (v) { UI.quiz = { ph: 'setup', sel: (function () { var o = {}; o[v] = 1; return o; })(), type: 'mix', n: 10, wrongOnly: false }; go('kviz'); toTop(); },
+  tlf: function (v) { UI.tl.f = v; render(); },
+  tlhy: function () { UI.tl.hideY = !UI.tl.hideY; UI.tl.rev = {}; render(); },
+  tlht: function () { UI.tl.hideT = !UI.tl.hideT; UI.tl.rev = {}; render(); },
+  tlrs: function () { UI.tl.rev = {}; render(); },
+  tlrev: function (v) { if (UI.tl.hideY || UI.tl.hideT) { UI.tl.rev[v] = !UI.tl.rev[v]; render(); } },
+  /* kártyák */
+  ct: function (v) { UI.cards.topic = v; UI.cards.deck = null; render(); },
+  cdir: function (v) { UI.cards.dir = v; UI.cards.flip = false; render(); },
+  conly: function () { UI.cards.only = !UI.cards.only; UI.cards.deck = null; render(); },
+  cshuf: function () { UI.cards.shuf = !UI.cards.shuf; UI.cards.deck = null; render(); },
+  call: function () { UI.cards.only = false; UI.cards.topic = 'all'; UI.cards.deck = null; render(); },
+  cflip: function () { var C = UI.cards, el = $('#inner'); C.flip = !C.flip; if (el) el.classList.toggle('is-flipped', C.flip); },
+  cnext: function () { var C = UI.cards, n = cdeck().length; C.i = (C.i + 1) % n; C.flip = false; render(); },
+  cprev: function () { var C = UI.cards, n = cdeck().length; C.i = (C.i - 1 + n) % n; C.flip = false; render(); },
+  crate: function (v) { var C = UI.cards, id = cdeck()[C.i]; S.known[id] = v === '1'; save(); ACT.cnext(); },
+  /* kvíz */
+  qt: function (v) { var Q = UI.quiz; if (v === 'all') Q.sel = {}; else if (Q.sel[v]) delete Q.sel[v]; else Q.sel[v] = 1; render(); },
+  qtype: function (v) { UI.quiz.type = v; render(); },
+  qn: function (v) { UI.quiz.n = +v; render(); },
+  qwo: function () { UI.quiz.wrongOnly = !UI.quiz.wrongOnly; render(); },
+  qstart: function () { startQuiz(); render(); toTop(); },
+  qwrong: function () { UI.quiz = { ph: 'setup', sel: {}, type: 'mix', n: 999, wrongOnly: true }; startQuiz(true); go('kviz'); toTop(); },
+  qagain: function () { UI.quiz.ph = 'setup'; render(); toTop(); },
+  qquit: function () { UI.quiz.ph = 'setup'; render(); toTop(); },
+  ans: function (v) { if (!UI.quiz.done) qAnswer(+v); },
+  yans: function () { var el = $('#yin'); if (el && !UI.quiz.done) qAnswer(el.value); },
+  qnext: function () { var Q = UI.quiz; Q.i++; Q.done = false; if (Q.i >= Q.qs.length) Q.ph = 'done'; render(); toTop(); },
+  /* játékok */
+  gtab: function (v) { UI.g.tab = v; render(); },
+  oset: function (v) { newOrd(v); render(); },
+  omv: function (v, b) { var O = UI.g.ord, p = +v, d = +b.dataset.d, t = O.order[p]; O.order[p] = O.order[p + d]; O.order[p + d] = t; O.checked = false; render(); },
+  ocheck: function () { UI.g.ord.checked = true; render(); },
+  mset: function (v) { newMat(v); render(); },
+  ml: function (v) { var M = UI.g.mat; if (M.done[+v]) return; M.sel = +v; M.flash = null; render(); },
+  mr: function (v) {
+    var M = UI.g.mat; v = +v; if (M.done[v] || M.sel === null) return;
+    if (M.sel === v) { M.done[v] = true; M.sel = null; M.flash = null; render(); }
+    else { M.miss++; M.flash = { l: M.sel, r: v }; M.sel = null; render(); setTimeout(function () { if (UI.g.mat === M) { M.flash = null; if (curRoute() === 'jatekok') render(); } }, 800); }
+  },
+  cw: function (v) { var C = UI.g.clz, used = false; for (var k in C.fill) if (C.fill[k] === +v) used = true; if (used || C.checked) return; C.sel = +v; render(); },
+  cb: function (v) { var C = UI.g.clz; if (C.checked) return; v = +v; if (C.sel !== null) { C.fill[v] = C.sel; C.sel = null; } else if (C.fill[v] !== undefined) delete C.fill[v]; render(); },
+  ccheck: function () { UI.g.clz.checked = true; UI.g.clz.sel = null; render(); },
+  cnew: function () { newClz(); render(); },
+  /* kifejtős */
+  eopen: function (v) { UI.essay.open = v; render(); toTop(); },
+  eclose: function () { UI.essay.open = null; render(); toTop(); },
+  epts: function () { UI.essay.show[UI.essay.open] = true; render(); },
+  etopic: function (v) { ACT.openTopic(v); },
+  pt: function (v, b) { var id = UI.essay.open, p = S.pts[id] || (S.pts[id] = {}); p[v] = b.checked; save(); var y = window.scrollY; render(); window.scrollTo(0, y); },
+  /* dolgozat */
+  tstart: function () { tStart(); toTop(); },
+  tans: function (v) { UI.test.ans[UI.test.i] = +v; UI.test.confirm = false; render(); },
+  tgo: function (v) { var T = UI.test; v = +v; if (v < 0 || v >= T.qs.length) return; T.i = v; T.confirm = false; render(); toTop(); },
+  tsubmit: function () { UI.test.confirm = true; render(); },
+  tback: function () { UI.test.confirm = false; render(); },
+  tfinal: function () { tFinal(); toTop(); },
+  /* haladás */
+  rask: function () { UI.reset = true; render(); },
+  rno: function () { UI.reset = false; render(); },
+  rsure: function () { S = { read: {}, known: {}, stats: {}, wrong: {}, essay: {}, pts: {}, tests: [] }; save(); UI.reset = false; UI.cards.deck = null; render(); }
+};
+
+app.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
+  if (b.dataset.a === 'pt') return; /* a jelölőnégyzetet a change esemény kezeli */
+  var f = ACT[b.dataset.a]; if (f) f(b.dataset.v, b);
+});
+app.addEventListener('change', function (e) {
+  var b = e.target.closest('[data-a="pt"]'); if (b) ACT.pt(b.dataset.v, b);
+});
+app.addEventListener('input', function (e) {
+  var t = e.target;
+  if (t.id === 'q') { UI.q = t.value.trim(); showSearch(); }
+  else if (t.id === 'essay') { S.essay[UI.essay.open] = t.value; save(); var w = $('#wc'); if (w) w.textContent = wc(t.value) + ' szó'; }
+  else if (t.id === 'tyin') { UI.test.ans[UI.test.i] = t.value; }
+});
+app.addEventListener('keydown', function (e) {
+  if (e.key === 'Enter' && e.target.id === 'yin') { e.preventDefault(); ACT.yans(); }
+});
+document.addEventListener('keydown', function (e) {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  var tn = e.target && e.target.tagName;
+  if (tn === 'INPUT' || tn === 'TEXTAREA' || tn === 'SELECT') return;
+  if (curRoute() === 'kartyak' && cdeck().length) {
+    if (e.key === 'ArrowRight') ACT.cnext();
+    else if (e.key === 'ArrowLeft') ACT.cprev();
+    else if ((e.key === ' ' || e.key === 'Enter') && (e.target === document.body || e.target.id === 'card')) { e.preventDefault(); ACT.cflip(); }
+  }
+});
+app.addEventListener('click', function (e) { if (e.target.closest('#card')) ACT.cflip(); });
+
+render();
+</script>
+
+</body></html>
