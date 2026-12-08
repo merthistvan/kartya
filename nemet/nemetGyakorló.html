@@ -1,0 +1,1234 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Gyakorló</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap">
+<style>
+/* Layout: sticky header with a scrollable row of section tabs; every view is one centred column (max 800px).
+   Flip cards keep the earlier project's look: ruled paper (front) and ink (back). Years are amber, correct is teal, wrong is red. */
+:root {
+  --bg: #EDF0F6;
+  --surface: #FFFFFF;
+  --ink: #141C33;
+  --muted: #566080;
+  --line: #D3D9E7;
+  --accent: #3552D4;
+  --soft: #E3E8F5;
+  --year-bg: #FCE7C8;
+  --year-fg: #8A3F05;
+  --ok-bg: #CDEEE8;
+  --ok-fg: #0B5750;
+  --ok-line: #5BB8AA;
+  --bad-bg: #F9DAD6;
+  --bad-fg: #8C2018;
+  --bad-line: #E08C82;
+  --face-de-bg: #FFFFFF;
+  --face-de-line: #EBEEF6;
+  --face-hu-bg: #17224A;
+  --face-hu-fg: #F1F3FA;
+  --shadow: 0 1px 2px rgba(20, 28, 51, .08), 0 14px 32px -14px rgba(20, 28, 51, .3);
+  --display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --body: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C1224; --surface: #151D36; --ink: #EAEEF9; --muted: #9AA5C4; --line: #28335A; --accent: #8DA2FB; --soft: #1D2748;
+    --year-bg: #4A2F0C; --year-fg: #FAD9A8; --ok-bg: #0F3B37; --ok-fg: #A7EADF; --ok-line: #2F7F75;
+    --bad-bg: #4A1D19; --bad-fg: #F7C3BD; --bad-line: #9B4A41;
+    --face-de-bg: #18213D; --face-de-line: #212B4E; --face-hu-bg: #E9EDF8; --face-hu-fg: #141C33;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 32px -14px rgba(0, 0, 0, .65);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C1224; --surface: #151D36; --ink: #EAEEF9; --muted: #9AA5C4; --line: #28335A; --accent: #8DA2FB; --soft: #1D2748;
+  --year-bg: #4A2F0C; --year-fg: #FAD9A8; --ok-bg: #0F3B37; --ok-fg: #A7EADF; --ok-line: #2F7F75;
+  --bad-bg: #4A1D19; --bad-fg: #F7C3BD; --bad-line: #9B4A41;
+  --face-de-bg: #18213D; --face-de-line: #212B4E; --face-hu-bg: #E9EDF8; --face-hu-fg: #141C33;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 14px 32px -14px rgba(0, 0, 0, .65);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 16px; line-height: 1.5;
+  padding-block: 0 64px;
+  padding-left: 0; padding-right: 0;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 30; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; line-height: 1.15; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(1.7rem, 6.2vw, 2.4rem); }
+h2 { font-size: clamp(1.3rem, 4.6vw, 1.6rem); }
+h3 { font-size: 1.08rem; }
+p { margin: 0; }
+a { color: var(--accent); }
+b, strong { font-weight: 700; }
+
+/* Header */
+.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.top-in { max-width: 800px; margin: 0 auto; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); }
+.brand { display: flex; align-items: baseline; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--display); font-weight: 700; font-size: 1.1rem; }
+.brand span { font-family: var(--body); font-weight: 400; font-size: .85rem; color: var(--muted); }
+.tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-top: 6px; padding-bottom: 0; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex: 0 0 auto; border: 0; background: transparent; padding: 10px 12px; min-height: 44px; font-weight: 700; color: var(--muted); border-bottom: 3px solid transparent; text-decoration: none; display: inline-flex; align-items: center; }
+.tab[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+
+.wrap { max-width: 800px; margin: 0 auto; padding: 22px max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px)); display: flex; flex-direction: column; gap: 20px; }
+.wrap > * { min-width: 0; }
+.lead { color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.stack { display: flex; flex-direction: column; gap: 12px; }
+.sp { flex: 1; }
+
+/* Generic bits */
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+.box > h2, .box > h3 { margin-bottom: 10px; }
+.lbl { font-size: .76rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 99px; background: var(--surface); }
+.chip[aria-pressed="true"], .chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chip .n { color: var(--muted); font-size: .85em; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] .n { color: inherit; opacity: .75; }
+.btn { min-height: 46px; padding: 8px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-weight: 700; }
+.btn.pri { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.sm { min-height: 38px; padding: 4px 12px; font-size: .92rem; }
+.btn[disabled] { opacity: .45; cursor: default; }
+.bar { height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .3s; }
+.tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .04em; padding: 2px 9px; border-radius: 99px; background: var(--soft); color: var(--muted); white-space: nowrap; }
+.tag.x { background: transparent; border: 1px dashed var(--line); }
+.yr { display: inline-block; font-family: var(--display); font-weight: 700; padding: 2px 10px; border-radius: 8px; background: var(--year-bg); color: var(--year-fg); font-variant-numeric: tabular-nums; }
+.note { color: var(--muted); font-size: .92rem; }
+select, input[type="text"], input[type="number"], input[type="search"], textarea { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-height: 46px; width: 100%; }
+textarea { min-height: 180px; resize: vertical; line-height: 1.5; }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 4px; gap: 4px; }
+.seg button { min-height: 42px; border: 0; border-radius: 9px; background: transparent; font-weight: 700; padding: 4px 10px; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+/* Home */
+.hero h1 { margin-bottom: 8px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.tile { text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ink); min-height: 92px; }
+.tile b { font-family: var(--display); font-size: 1.08rem; }
+.tile span { color: var(--muted); font-size: .92rem; }
+.tile:hover { border-color: var(--accent); }
+.steps { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+.tlist { display: flex; flex-direction: column; gap: 8px; }
+.trow { display: grid; grid-template-columns: 2rem 1fr auto; gap: 12px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; text-align: left; width: 100%; }
+.trow .num { font-family: var(--display); font-weight: 700; color: var(--accent); font-size: 1.2rem; }
+.trow .pg { width: 70px; }
+
+/* Notes */
+.notes { display: flex; flex-direction: column; gap: 14px; }
+.sec { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
+.sec h3 { margin-bottom: 8px; }
+ul.nl { margin: 0; padding-left: 1.15em; display: flex; flex-direction: column; gap: 6px; }
+ul.nl ul { margin-top: 6px; padding-left: 1.1em; display: flex; flex-direction: column; gap: 4px; }
+ul.nl li::marker { color: var(--accent); }
+li.x { color: var(--muted); font-style: italic; }
+li.x .tag { margin-left: 6px; font-style: normal; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; align-items: baseline; }
+.gl { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.gl div { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 4px 14px; }
+.gl dt { font-weight: 700; }
+.gl dd { margin: 0; color: var(--muted); }
+@media (max-width: 560px) { .gl div { grid-template-columns: 1fr; } }
+.res-i { width: 100%; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; display: flex; flex-direction: column; gap: 2px; }
+.hl { background: var(--year-bg); color: var(--year-fg); border-radius: 3px; }
+
+/* Figures */
+.pyr-wrap { max-width: 520px; margin: 6px auto 0; }
+.pyr { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(8, minmax(34px, auto)); clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%); gap: 2px; }
+.pyr div { display: flex; align-items: center; justify-content: center; text-align: center; padding: 4px 6px; font-size: .74rem; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; hyphens: auto; }
+.pyr .l { background: var(--year-bg); color: var(--year-fg); }
+.pyr .r { background: var(--soft); color: var(--ink); }
+.pyr-cap { display: flex; justify-content: space-between; margin-top: 8px; font-size: .8rem; color: var(--muted); }
+.mon { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 10px; }
+.mon > div { border-radius: 14px; padding: 12px; font-size: .9rem; display: flex; flex-direction: column; gap: 4px; }
+.mon h4 { font-size: .98rem; }
+.mon .a { background: var(--soft); }
+.mon .c { background: var(--ink); color: var(--bg); }
+.mon .h { background: var(--year-bg); color: var(--year-fg); }
+.mon ul { margin: 0; padding-left: 1.1em; }
+@media (max-width: 600px) { .mon { grid-template-columns: 1fr; } }
+.chain { display: flex; flex-direction: column; gap: 0; }
+.chain > div { display: grid; grid-template-columns: 4.2rem 1fr; gap: 12px; padding: 8px 0 8px 0; border-top: 1px dashed var(--line); }
+.chain > div:first-child { border-top: 0; }
+
+/* Timeline */
+.tl { display: flex; flex-direction: column; gap: 8px; }
+.tli { display: grid; grid-template-columns: 4.6rem 1fr; gap: 12px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; text-align: left; width: 100%; }
+.tli .t { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.tli .d { color: var(--muted); font-size: .92rem; }
+.tli .cv { color: var(--muted); font-style: italic; }
+.tli.hid { cursor: pointer; }
+
+/* Flip card */
+.stage { perspective: 1400px; }
+.card { height: 340px; position: relative; cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; border-radius: 20px; }
+@media (min-width: 560px) { .card { height: 380px; } }
+.inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.3, .7, .2, 1); }
+.inner.is-flipped { transform: rotateY(180deg); }
+.inner.no-anim { transition: none; }
+.face { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: safe center; align-items: center; gap: 14px; padding: 44px 22px 24px; border-radius: 20px; text-align: center; box-shadow: var(--shadow); overflow: auto; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.face.back { transform: rotateY(180deg); }
+.face.de { background-color: var(--face-de-bg); background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, var(--face-de-line) 31px, var(--face-de-line) 32px); border: 1px solid var(--line); }
+.face.hu { background: var(--face-hu-bg); color: var(--face-hu-fg); }
+.face-label { position: absolute; top: 16px; left: 20px; font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .65; }
+.face .big { font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 6.4vw, 2.3rem); line-height: 1.12; text-wrap: balance; overflow-wrap: anywhere; }
+.face .med { font-size: clamp(1.05rem, 4.2vw, 1.3rem); line-height: 1.4; text-wrap: pretty; }
+.nav { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 10px; }
+.nav button { min-height: 52px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-weight: 700; }
+.nav button.pri { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.rate { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.rate button { min-height: 52px; border-radius: 12px; font-weight: 700; border: 1px solid var(--line); }
+.rate .yes { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-line); }
+.rate .no { background: var(--bad-bg); color: var(--bad-fg); border-color: var(--bad-line); }
+
+/* Quiz */
+.qh { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: .9rem; color: var(--muted); }
+.qh b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.q { font-family: var(--display); font-weight: 500; font-size: clamp(1.25rem, 4.8vw, 1.6rem); line-height: 1.25; text-wrap: pretty; }
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt { text-align: left; min-height: 54px; padding: 12px 16px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--surface); display: flex; gap: 12px; align-items: center; width: 100%; }
+.opt .k { flex: 0 0 auto; width: 28px; height: 28px; border-radius: 8px; background: var(--soft); display: grid; place-items: center; font-weight: 700; font-size: .85rem; }
+.opt.sel { border-color: var(--accent); }
+.opt.ok { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-line); }
+.opt.bad { background: var(--bad-bg); color: var(--bad-fg); border-color: var(--bad-line); }
+.opt[disabled] { cursor: default; }
+.yin { display: flex; gap: 10px; flex-wrap: wrap; }
+.yin input { max-width: 180px; font-size: 1.3rem; font-family: var(--display); font-variant-numeric: tabular-nums; }
+.fb { border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.fb.ok { background: var(--ok-bg); color: var(--ok-fg); }
+.fb.bad { background: var(--bad-bg); color: var(--bad-fg); }
+.score { font-family: var(--display); font-weight: 700; font-size: clamp(2.4rem, 12vw, 3.6rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.miss { border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 4px; }
+.miss:first-child { border-top: 0; padding-top: 0; }
+.tbl { display: flex; flex-direction: column; }
+.tbl > div { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) 70px; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); align-items: center; font-size: .92rem; }
+.tbl > div:first-child { border-top: 0; }
+.tbl .hd { font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* Games */
+.ord { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ord li { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; padding: 8px 8px 8px 14px; }
+.ord li.ok { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-fg); }
+.ord li.bad { background: var(--bad-bg); border-color: var(--bad-line); color: var(--bad-fg); }
+.ord .mv { display: flex; gap: 6px; }
+.ord .mv button { width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); font-size: 1rem; }
+.mat { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.mat > div { display: flex; flex-direction: column; gap: 8px; }
+.mbtn { min-height: 56px; padding: 8px 10px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); text-align: left; font-size: .94rem; line-height: 1.25; overflow-wrap: anywhere; }
+.mbtn.sel { border-color: var(--accent); background: var(--soft); }
+.mbtn.done { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-line); cursor: default; }
+.mbtn.shake { background: var(--bad-bg); border-color: var(--bad-line); color: var(--bad-fg); }
+.clz { display: flex; flex-direction: column; gap: 10px; }
+.cl { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; line-height: 2.1; }
+.blank { display: inline-block; min-width: 7.5em; min-height: 36px; padding: 2px 10px; border-radius: 10px; border: 2px dashed var(--line); background: var(--bg); vertical-align: middle; text-align: center; line-height: 1.7; }
+.blank.f { border-style: solid; border-color: var(--accent); font-weight: 700; }
+.blank.ok { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok-line); }
+.blank.bad { background: var(--bad-bg); color: var(--bad-fg); border-color: var(--bad-line); }
+.bank { position: sticky; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 10px; box-shadow: var(--shadow); }
+.bank .chip.used { opacity: .35; }
+
+/* Essay */
+.pt { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; padding: 8px 0; border-top: 1px solid var(--line); }
+.pt:first-child { border-top: 0; }
+.pt input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--accent); min-height: 0; padding: 0; }
+.pt label { cursor: pointer; }
+
+/* Test */
+.timer { font-family: var(--display); font-weight: 700; font-variant-numeric: tabular-nums; }
+.dots { display: flex; flex-wrap: wrap; gap: 6px; }
+.dot { width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface); font-size: .82rem; font-weight: 700; padding: 0; font-variant-numeric: tabular-nums; }
+.dot.ans { background: var(--soft); }
+.dot.cur { border-color: var(--accent); border-width: 2px; }
+.grade { display: inline-grid; place-items: center; width: 84px; height: 84px; border-radius: 22px; background: var(--year-bg); color: var(--year-fg); font-family: var(--display); font-weight: 700; font-size: 3rem; }
+
+.foot { color: var(--muted); font-size: .85rem; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .inner, .bar i { transition: none; } }
+i.x { color: var(--muted); font-style: italic; }
+mark.hl { background: rgba(245,158,11,.35); color: inherit; border-radius: 3px; padding: 0 2px; }
+</style>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#kezdolap"><span id="brandname" style="font:inherit;color:inherit"></span> <span id="brandsub"></span></a>
+    <nav class="tabs" id="tabs" aria-label="Szakaszok"></nav>
+  </div>
+</header>
+<main class="wrap" id="app" aria-live="off"></main>
+<script>
+/* Német Perfekt gyakorló – tartalom. Forrás: "A német Perfekt igeidő képzése" PDF + füzetlap (rendhagyó igék listája, kézzel írt magyar jelentésekkel). */
+var META = {
+  title: 'Német Perfekt gyakorló',
+  sub: 'Német nyelvtan',
+  key: 'nemet-perfekt-gyakorlo',
+  hero: 'A német Perfekt (összetett múlt idő)',
+  lead: 'Gyakorlóoldal a Perfekt képzéséhez: szabályok, igék, kártyák, kvíz, játékok és dolgozat.'
+};
+
+var TOPICS = [
+  { id: 'alap', t: 'A Perfekt alapképlete', y: 'Alapok', b: 'Segédige a 2. helyen, Partizip Perfekt a mondat végén.' },
+  { id: 'segedige', t: 'Haben vagy sein?', y: '1. lépés', b: 'Melyik segédigével képezzük a Perfektet?' },
+  { id: 'gyenge', t: 'Szabályos (gyenge) igék', y: '2. lépés', b: 'ge- + igető + -(e)t.' },
+  { id: 'eros', t: 'Rendhagyó (erős) és vegyes igék', y: '2. lépés', b: 'ge- + esetleges tőhangváltás + -en, illetve a vegyes igék alakjai.' },
+  { id: 'nincsge', t: 'Mikor nincs ge- előtag?', y: '2. lépés', b: 'El nem váló igekötők és az -ieren végű igék.' },
+  { id: 'elvalo', t: 'Elváló igekötős igék', y: '2. lépés', b: 'A ge- az igekötő és az igető közé ékelődik.' },
+  { id: 'keret', t: 'A mondatkeret (Satzklammer)', y: '3. lépés', b: 'Kijelentő mondat és eldöntendő kérdés szórendje.' },
+  { id: 'lsein', t: 'Igelista I.: sein-nel képzett igék', y: 'Füzet', b: 'A füzet igelistájának sein-es (és i./h.) igéi magyar jelentéssel.' },
+  { id: 'lhaben', t: 'Igelista II.: haben-nel képzett igék', y: 'Füzet', b: 'A füzet igelistájának haben-es igéi magyar jelentéssel.' }
+];
+
+var NOTES = {
+  alap: { secs: [
+    { h: 'Az alapképlet', l: [
+      'A Perfekt a német <b>összetett múlt idő</b>.',
+      'Két részből áll: <b>haben / sein</b> (ragozott segédige) + <b>Partizip Perfekt</b>.',
+      { s: 'Szórend', l: ['a ragozott segédige a <b>2. helyen</b> áll', 'a Partizip Perfekt a <b>mondat végén</b> áll'] },
+      'Példa: <i>Ich habe gestern ein Buch gelesen.</i>',
+      '+ A beszélt nyelvben a múlt időt leggyakrabban Perfekttel fejezzük ki.'
+    ] },
+    { h: 'Két lépés', l: [
+      '<b>1. lépés:</b> melyik segédigét használjuk, haben-t vagy sein-t?',
+      '<b>2. lépés:</b> hogyan képezzük a Partizip Perfektet? (szabályos, rendhagyó, igekötős igék)'
+    ] }
+  ] },
+  segedige: { secs: [
+    { h: 'HABEN (kb. 90%)', l: [
+      '<b>Tárgyas igék:</b> kaufen, essen, lesen',
+      '<b>Visszaható igék:</b> sich freuen',
+      '<b>Állapotot jelölő igék:</b> schlafen, wohnen',
+      '<b>Módbeli segédigék:</b> können, müssen …'
+    ] },
+    { h: 'SEIN (kb. 10%)', l: [
+      '<b>Mozgásváltoztatás:</b> gehen, fahren, fliegen',
+      '<b>Állapotváltozás:</b> aufstehen, einschlafen',
+      '<b>Tárgyatlan, létigék:</b> sein, bleiben, werden',
+      '<b>Történések:</b> passieren, geschehen',
+      '+ A fahren és fliegen tárgyas használatban haben-nel áll: <i>Er hat das Auto gefahren.</i> (ezért szerepel a füzetben „i./h.”)'
+    ] }
+  ] },
+  gyenge: { secs: [
+    { h: 'A képzés', l: [
+      'Képlet: <b>ge-</b> (előtag) + <b>igető</b> (változatlan) + <b>-(e)t</b> (végződés).',
+      'machen → <b>gemacht</b>',
+      'arbeiten → <b>gearbeitet</b>',
+      'Más néven: gyenge igék. A tő nem változik.'
+    ] }
+  ] },
+  eros: { secs: [
+    { h: 'A képzés', l: ['Képlet: <b>ge-</b> + esetleges tőhangváltás + <b>-en</b>.'] },
+    { h: 'Csoportok', l: [
+      { s: 'Tőhangváltás nélkül', l: ['lesen → gelesen', 'fahren → gefahren'] },
+      { s: 'Tőhangváltással (i → u)', l: ['trinken → getrunken', 'finden → gefunden'] },
+      { s: 'Tőhangváltással (ei → ie)', l: ['schreiben → geschrieben', 'bleiben → geblieben'] },
+      { s: 'Vegyes igék (-t végződés)', l: ['denken → gedacht', 'bringen → gebracht'] }
+    ] }
+  ] },
+  nincsge: { secs: [
+    { h: 'Nincs ge-', l: [
+      '<b>El nem váló igekötők:</b> be-, ge-, emp-, ent-, er-, miss-, ver-, zer-',
+      'besuchen → <b>besucht</b>; verstehen → <b>verstanden</b>',
+      '<b>-ieren végű igék:</b> studieren → <b>studiert</b>, telefonieren → <b>telefoniert</b>'
+    ] },
+    { h: 'A füzet példái', l: [
+      'beginnen, h. begonnen', 'bekommen, h. bekommen', 'beschreiben, h. beschrieben', 'besprechen, h. besprochen',
+      '+ Ezek mind el nem váló igekötős (be-) igék, ezért nincs bennük ge-.'
+    ] }
+  ] },
+  elvalo: { secs: [
+    { h: 'A ge- középre kerül', l: [
+      'Elváló igekötős igéknél a <b>ge-</b> az igekötő és az igető közé ékelődik.',
+      'einkaufen → <b>ein</b>ge<b>kauft</b>',
+      'aufstehen → <b>auf</b>ge<b>standen</b>',
+      'anrufen → <b>an</b>ge<b>rufen</b>',
+      '+ Ugyanígy: abfahren → abgefahren, ankommen → angekommen, fernsehen → ferngesehen.'
+    ] }
+  ] },
+  keret: { secs: [
+    { h: 'Satzklammer', l: [
+      '<b>Kijelentő mondat:</b> <i>Wir sind am Wochenende nach Wien gefahren.</i>',
+      '<b>Eldöntendő kérdés:</b> <i>Hast du deine Hausaufgaben schon gemacht?</i>',
+      'A segédige és a Partizip Perfekt „keretet” alkot a mondat többi része körül.'
+    ] },
+    { h: 'Aranyszabály', l: ['<b>Ragozott segédige a 2. helyen, Partizip Perfekt a mondat végén!</b>', '+ Eldöntendő kérdésben a segédige az 1. helyre kerül, a Partizip marad a mondat végén.'] }
+  ] },
+  lsein: { secs: [
+    { h: 'Sein-nel képzett igék a füzetből', l: [
+      'abfahren, i. abgefahren – elindulni',
+      'ankommen, i. angekommen – megérkezni',
+      'aufstehen, i. aufgestanden – felkelni / felállni',
+      'ausgehen, i. ausgegangen – kimenni / szórakozni menni',
+      'bleiben, i. geblieben – maradni',
+      'einschlafen, i. eingeschlafen – elaludni',
+      'fahren, i./h. gefahren – utazni / vezetni',
+      'fliegen, i./h. geflogen – repülni',
+      'gehen, i. gegangen – menni',
+      'kaputtgehen, i. kaputtgegangen – tönkremenni',
+      'kommen, i. gekommen – jönni',
+      'laufen, i. gelaufen – futni'
+    ] }
+  ] },
+  lhaben: { secs: [
+    { h: 'Haben-nel képzett igék a füzetből', l: [
+      'anfangen, h. angefangen – megkezdeni',
+      'anrufen, h. angerufen – felhívni telefonon',
+      'bringen, h. gebracht – hozni',
+      'denken, h. gedacht – gondolni',
+      'einladen, h. eingeladen – meghívni',
+      'essen, h. gegessen – enni',
+      'fernsehen, h. ferngesehen – tévézni',
+      'finden, h. gefunden – találni',
+      'gefallen, h. gefallen – tetszeni',
+      'genießen, h. genossen – élvezni',
+      'heißen, h. geheißen – hívni / nevezni valakit',
+      'kennen, h. gekannt – ismerni'
+    ] }
+  ] }
+};
+
+/* „Idővonal” = a Perfekt-képzés lépései (itt a számok lépéssorszámok, nem évszámok). */
+var TL = [
+  [1, 'Döntsd el: haben vagy sein?', 'segedige', 0, 'Tárgyas, visszaható, állapotot jelölő, módbeli: haben. Mozgás- vagy állapotváltozás, létige, történés: sein.'],
+  [2, 'Ragozd a segédigét, és tedd a 2. helyre', 'alap', 0, 'Pl. ich habe, wir sind.'],
+  [3, 'Nézd meg: van-e el nem váló igekötő vagy -ieren végződés?', 'nincsge', 0, 'Ha igen, nincs ge-.'],
+  [4, 'Szabályos ige: ge- + tő + -(e)t', 'gyenge', 0, 'machen → gemacht; arbeiten → gearbeitet.'],
+  [5, 'Rendhagyó ige: ge- + tő (esetleg változik) + -en', 'eros', 0, 'trinken → getrunken; vegyes igéknél -t: denken → gedacht.'],
+  [6, 'Elváló igekötő: ge- az igekötő és a tő közé', 'elvalo', 0, 'aufstehen → aufgestanden.'],
+  [7, 'Tedd a Partizip Perfektet a mondat végére', 'keret', 0, 'Wir sind am Wochenende nach Wien gefahren.']
+];
+
+var GL = [
+  ['alap', 'Perfekt', 'Összetett múlt idő: haben/sein (ragozva, 2. helyen) + Partizip Perfekt (a mondat végén).'],
+  ['alap', 'Partizip Perfekt', 'Az ige múlt idejű melléknévi igeneve, a Perfektben a mondat végén áll.'],
+  ['alap', 'Hilfsverb (segédige)', 'A haben vagy sein ragozott alakja a Perfektben.'],
+  ['segedige', 'haben (kb. 90%)', 'Tárgyas, visszaható, állapotot jelölő igék és módbeli segédigék segédigéje.'],
+  ['segedige', 'sein (kb. 10%)', 'Mozgás- és állapotváltozást, történést, létet kifejező igék segédigéje.'],
+  ['segedige', 'passieren, geschehen', 'Történést kifejező igék, a Perfektjük sein-nel készül.'],
+  ['gyenge', 'ge- + tő + -(e)t', 'A szabályos (gyenge) igék Partizip Perfektjének képlete.'],
+  ['gyenge', 'machen → gemacht', 'csinálni; szabályos ige.'],
+  ['gyenge', 'arbeiten → gearbeitet', 'dolgozni; szabályos ige.'],
+  ['eros', 'ge- + (tőhangváltás) + -en', 'A rendhagyó (erős) igék Partizip Perfektjének képlete.'],
+  ['eros', 'trinken → getrunken', 'inni; tőhangváltás i → u.'],
+  ['eros', 'schreiben → geschrieben', 'írni; tőhangváltás ei → ie.'],
+  ['eros', 'Vegyes igék', 'Tőhangváltás és -t végződés együtt: denken → gedacht, bringen → gebracht.'],
+  ['nincsge', 'El nem váló igekötők', 'be-, ge-, emp-, ent-, er-, miss-, ver-, zer-: a Partizip Perfektben nincs ge-.'],
+  ['nincsge', 'besuchen → besucht', 'meglátogatni; el nem váló igekötő (be-).'],
+  ['nincsge', 'verstehen → verstanden', 'érteni; el nem váló igekötő (ver-).'],
+  ['nincsge', 'studieren → studiert', 'tanulni (egyetemen); -ieren végű ige, nincs ge-.'],
+  ['nincsge', 'telefonieren → telefoniert', 'telefonálni; -ieren végű ige, nincs ge-.'],
+  ['nincsge', 'beginnen → hat begonnen', 'elkezdeni'],
+  ['nincsge', 'bekommen → hat bekommen', 'kapni'],
+  ['nincsge', 'beschreiben → hat beschrieben', 'leírni valamit'],
+  ['nincsge', 'besprechen → hat besprochen', 'megbeszélni valamit'],
+  ['elvalo', 'Elváló igekötő', 'A Partizip Perfektben a ge- az igekötő és az igető közé kerül.'],
+  ['elvalo', 'einkaufen → eingekauft', 'bevásárolni'],
+  ['elvalo', 'aufstehen → aufgestanden', 'felkelni'],
+  ['elvalo', 'anrufen → angerufen', 'felhívni'],
+  ['keret', 'Satzklammer (mondatkeret)', 'A ragozott segédige (2. hely) és a Partizip Perfekt (mondat vége) által alkotott keret.'],
+  ['keret', 'Aranyszabály', 'Ragozott segédige a 2. helyen, Partizip Perfekt a mondat végén.'],
+  ['lsein', 'abfahren → ist abgefahren', 'elindulni'],
+  ['lsein', 'ankommen → ist angekommen', 'megérkezni'],
+  ['lsein', 'aufstehen → ist aufgestanden', 'felkelni / felállni'],
+  ['lsein', 'ausgehen → ist ausgegangen', 'kimenni / szórakozni menni'],
+  ['lsein', 'bleiben → ist geblieben', 'maradni'],
+  ['lsein', 'einschlafen → ist eingeschlafen', 'elaludni'],
+  ['lsein', 'fahren → ist/hat gefahren', 'utazni / vezetni'],
+  ['lsein', 'fliegen → ist/hat geflogen', 'repülni'],
+  ['lsein', 'gehen → ist gegangen', 'menni'],
+  ['lsein', 'kaputtgehen → ist kaputtgegangen', 'tönkremenni'],
+  ['lsein', 'kommen → ist gekommen', 'jönni'],
+  ['lsein', 'laufen → ist gelaufen', 'futni'],
+  ['lhaben', 'anfangen → hat angefangen', 'megkezdeni'],
+  ['lhaben', 'anrufen → hat angerufen', 'felhívni telefonon'],
+  ['lhaben', 'bringen → hat gebracht', 'hozni'],
+  ['lhaben', 'denken → hat gedacht', 'gondolni'],
+  ['lhaben', 'einladen → hat eingeladen', 'meghívni'],
+  ['lhaben', 'essen → hat gegessen', 'enni'],
+  ['lhaben', 'fernsehen → hat ferngesehen', 'tévézni'],
+  ['lhaben', 'finden → hat gefunden', 'találni'],
+  ['lhaben', 'gefallen → hat gefallen', 'tetszeni'],
+  ['lhaben', 'genießen → hat genossen', 'élvezni'],
+  ['lhaben', 'heißen → hat geheißen', 'hívni / nevezni valakit'],
+  ['lhaben', 'kennen → hat gekannt', 'ismerni']
+];
+
+var QB = [];
+(function () {
+  var cnt = {};
+  function id(t) { cnt[t] = (cnt[t] || 0) + 1; return t + '-' + cnt[t]; }
+  function mc(t, q, opts, exp) { QB.push({ id: id(t), t: t, k: 'mc', q: q, opts: opts, exp: exp || '' }); }
+  function tf(t, q, val, exp) { QB.push({ id: id(t), t: t, k: 'tf', q: q, val: val, exp: exp || '' }); }
+
+  /* alap */
+  mc('alap', 'Hányadik helyen áll a ragozott segédige a kijelentő mondatban?', ['A 2. helyen', 'Az 1. helyen', 'A mondat végén', 'A 3. helyen'], 'A ragozott haben/sein mindig a 2. helyen áll.');
+  mc('alap', 'Hol áll a Partizip Perfekt a mondatban?', ['A mondat végén', 'A 2. helyen', 'A mondat elején', 'Közvetlenül az alany után'], 'A Partizip Perfekt a mondat végére kerül.');
+  mc('alap', 'Melyik a helyes Perfekt-mondat?', ['Ich habe gestern ein Buch gelesen.', 'Ich habe gelesen gestern ein Buch.', 'Ich gelesen habe gestern ein Buch.', 'Ich gestern habe ein Buch gelesen.'], 'Segédige a 2. helyen, Partizip a végén.');
+  mc('alap', 'Mit jelent a „Perfekt” megnevezés magyarul?', ['Összetett múlt idő', 'Jövő idő', 'Feltételes mód', 'Felszólító mód'], 'A Perfekt a német összetett múlt idő.');
+  mc('alap', 'Mely két részből áll a Perfekt?', ['Ragozott haben/sein + Partizip Perfekt', 'werden + Infinitiv', 'haben + Infinitiv', 'sein + Präteritum'], 'Alapképlet: segédige + Partizip Perfekt.');
+  mc('alap', 'Ich ___ gestern ein Buch gelesen. Mi hiányzik?', ['habe', 'bin', 'werde', 'hat'], 'A lesen tárgyas ige, ezért haben; az ich-hez habe tartozik.');
+  mc('alap', 'Melyik rész ragozódik a Perfektben?', ['A segédige (haben/sein)', 'A Partizip Perfekt', 'Mindkettő', 'Egyik sem'], 'A segédige ragozódik, a Partizip Perfekt változatlan marad.');
+  tf('alap', 'A Perfektben a ragozott segédige a 2. helyen áll.', true, 'Ez az alapképlet első fele.');
+  tf('alap', 'A Perfektben a Partizip Perfekt a 2. helyen áll.', false, 'A 2. helyen a segédige áll, a Partizip a mondat végén.');
+
+  /* segedige */
+  mc('segedige', 'Melyik segédigét használjuk a tárgyas igékkel (pl. kaufen, essen, lesen)?', ['haben', 'sein', 'werden', 'Nem kell segédige'], 'A tárgyas igék haben-nel képezik a Perfektet.');
+  mc('segedige', 'Melyik segédigét használjuk a visszaható igékkel (pl. sich freuen)?', ['haben', 'sein', 'werden', 'Mindkettőt'], 'A visszaható igék haben-nel állnak.');
+  mc('segedige', 'Melyik segédigét használjuk a gehen igével?', ['sein', 'haben', 'werden', 'Mindegy'], 'Mozgásváltoztatás: sein (ist gegangen).');
+  mc('segedige', 'Er ___ nach Rom geflogen. Mi hiányzik?', ['ist', 'hat', 'wird', 'sind'], 'A fliegen mozgásváltoztatást fejez ki, ezért ist; az er-hez ist tartozik.');
+  mc('segedige', 'Melyik ige tartozik a sein-es csoportba?', ['aufstehen', 'schlafen', 'wohnen', 'kaufen'], 'Az aufstehen állapotváltozás (felkelni), ezért sein.');
+  mc('segedige', 'Melyik ige haben-nel képezi a Perfektet?', ['schlafen', 'einschlafen', 'bleiben', 'gehen'], 'A schlafen állapotot jelöl (haben), az einschlafen állapotváltozás (sein).');
+  mc('segedige', 'Melyik segédigével állnak a módbeli segédigék (können, müssen …)?', ['haben', 'sein', 'werden', 'Nincs Perfektjük'], 'A módbeli segédigék haben-nel állnak.');
+  mc('segedige', 'Melyik ige jelöl történést, és áll sein-nel?', ['passieren', 'lesen', 'essen', 'sich freuen'], 'A passieren és a geschehen történést jelöl: sein.');
+  mc('segedige', 'Wir ___ nach Hause gegangen. Mi hiányzik?', ['sind', 'haben', 'hat', 'seid'], 'A gehen sein-es ige; a wir-hez sind tartozik.');
+  tf('segedige', 'Az igék kb. 90%-a haben-nel képezi a Perfektet.', true, 'A haben a gyakoribb segédige, a sein kb. 10%.');
+  tf('segedige', 'A bleiben haben-nel képezi a Perfektet.', false, 'A bleiben létige jellegű: ist geblieben.');
+
+  /* gyenge */
+  mc('gyenge', 'Mi a szabályos (gyenge) igék Partizip Perfektjének képlete?', ['ge- + igető + -(e)t', 'ge- + igető + -en', 'Igető + -t, ge- nélkül', 'ge- + változó tő + -en'], 'ge- + változatlan tő + -(e)t.');
+  mc('gyenge', 'Mi a machen Partizip Perfektje?', ['gemacht', 'gemachen', 'gemachte', 'macht'], 'ge + mach + t.');
+  mc('gyenge', 'Mi az arbeiten Partizip Perfektje?', ['gearbeitet', 'gearbeit', 'gearbeiten', 'gearbeitt'], 'ge + arbeit + et.');
+  mc('gyenge', 'Mi a gyenge igék Partizip Perfektjének végződése?', ['-(e)t', '-en', '-ung', '-ge'], 'Szabályos igéknél -(e)t.');
+  mc('gyenge', 'Mi a kaufen Partizip Perfektje?', ['gekauft', 'gekaufen', 'gekauf', 'kauft'], 'ge + kauf + t.');
+  mc('gyenge', 'Mi a spielen Partizip Perfektje?', ['gespielt', 'gespielen', 'gespiel', 'spielt'], 'ge + spiel + t.');
+  mc('gyenge', 'Mi a lernen Partizip Perfektje?', ['gelernt', 'gelernen', 'gelern', 'lernt'], 'ge + lern + t.');
+  mc('gyenge', 'Ich habe lange ___. (arbeiten)', ['gearbeitet', 'gearbeiten', 'gearbeit', 'arbeitet'], 'A szabályos igék végződése -(e)t.');
+  tf('gyenge', 'A szabályos igék töve változik a Partizip Perfektben.', false, 'A tő változatlan marad.');
+  tf('gyenge', 'A wohnen Partizip Perfektje gewohnt.', true, 'ge + wohn + t.');
+  tf('gyenge', 'A szabályos igék Partizip Perfektje -en végződésű.', false, 'Az -en az erős igék jellemzője.');
+
+  /* eros */
+  mc('eros', 'Mi a rendhagyó (erős) igék Partizip Perfektjének képlete?', ['ge- + esetleges tőhangváltás + -en', 'ge- + tő + -t', 'Tő + -en, ge- nélkül', 'ge- + tő + -et'], 'ge- + (változó) tő + -en.');
+  mc('eros', 'Mi a lesen Partizip Perfektje?', ['gelesen', 'gelest', 'geliest', 'gelasen'], 'Tőhangváltás nélkül: gelesen.');
+  mc('eros', 'Mi a fahren Partizip Perfektje?', ['gefahren', 'gefahrt', 'gefuhren', 'gefährt'], 'Tőhangváltás nélkül: gefahren.');
+  mc('eros', 'Mi a trinken Partizip Perfektje?', ['getrunken', 'getrinken', 'getrinkt', 'getrankt'], 'Tőhangváltás i → u: getrunken.');
+  mc('eros', 'Mi a finden Partizip Perfektje?', ['gefunden', 'gefinden', 'gefindet', 'gefundet'], 'Tőhangváltás i → u: gefunden.');
+  mc('eros', 'Mi a schreiben Partizip Perfektje?', ['geschrieben', 'geschreibt', 'geschreiben', 'geschriebt'], 'Tőhangváltás ei → ie: geschrieben.');
+  mc('eros', 'Mi a bleiben Partizip Perfektje?', ['geblieben', 'gebleibt', 'gebleiben', 'gebliebt'], 'Tőhangváltás ei → ie: geblieben.');
+  mc('eros', 'Mi a denken Partizip Perfektje?', ['gedacht', 'gedenkt', 'gedenken', 'gedachen'], 'Vegyes ige: tőváltás + -t: gedacht.');
+  mc('eros', 'Mi a bringen Partizip Perfektje?', ['gebracht', 'gebringt', 'gebringen', 'gebrachen'], 'Vegyes ige: gebracht.');
+  mc('eros', 'Melyik tőhangváltás van a trinken → getrunken alakban?', ['i → u', 'ei → ie', 'a → ä', 'Nincs változás'], 'A tő i hangja u-ra változik.');
+  mc('eros', 'Melyik ige vegyes ragozású?', ['denken', 'lesen', 'trinken', 'bleiben'], 'A denken és a bringen vegyes: tőváltás és -t végződés.');
+  tf('eros', 'A lesen Partizip Perfektjében nincs tőhangváltás.', true, 'lesen → gelesen.');
+  tf('eros', 'A vegyes igék -en végződést kapnak.', false, 'A vegyes igék -t végződésűek (gedacht, gebracht).');
+
+  /* nincsge */
+  mc('nincsge', 'Melyik előtag el nem váló igekötő?', ['be-', 'auf-', 'ein-', 'an-'], 'El nem válók: be-, ge-, emp-, ent-, er-, miss-, ver-, zer-.');
+  mc('nincsge', 'Mi a besuchen Partizip Perfektje?', ['besucht', 'gebesucht', 'begesucht', 'besuchen'], 'El nem váló igekötő (be-): nincs ge-.');
+  mc('nincsge', 'Mi a verstehen Partizip Perfektje?', ['verstanden', 'geverstanden', 'verstehen', 'vergestanden'], 'El nem váló igekötő (ver-): verstanden.');
+  mc('nincsge', 'Mi a studieren Partizip Perfektje?', ['studiert', 'gestudiert', 'studieren', 'gestudieren'], '-ieren végű ige: nincs ge-.');
+  mc('nincsge', 'Mi a telefonieren Partizip Perfektje?', ['telefoniert', 'getelefoniert', 'telefonieren', 'getelefonieren'], '-ieren végű ige: nincs ge-.');
+  mc('nincsge', 'Melyik végződésű igéknél nincs ge- a Partizip Perfektben?', ['-ieren', '-en', '-eln', '-igen'], 'Az -ieren végű igéknél nincs ge-.');
+  mc('nincsge', 'Melyik NEM tartozik az el nem váló igekötők közé?', ['auf-', 'be-', 'ent-', 'zer-'], 'Az auf- elváló igekötő.');
+  mc('nincsge', 'Mi a bekommen Partizip Perfektje?', ['bekommen', 'gebekommen', 'bekommt', 'begekommen'], 'Be- előtag miatt nincs ge-; az alak megegyezik az infinitivvel.');
+  mc('nincsge', 'Mi a beginnen Partizip Perfektje?', ['begonnen', 'gebeginnt', 'gebegonnen', 'beginnt'], 'Erős ige, nincs ge-: begonnen.');
+  mc('nincsge', 'Mi a beschreiben Partizip Perfektje?', ['beschrieben', 'gebeschrieben', 'beschreibt', 'begeschrieben'], 'Be- előtag, ei → ie: beschrieben.');
+  mc('nincsge', 'Mi a besprechen Partizip Perfektje?', ['besprochen', 'gebesprochen', 'besprecht', 'begesprochen'], 'Be- előtag: besprochen.');
+  tf('nincsge', 'A be-, ge-, emp-, ent-, er-, miss-, ver-, zer- el nem váló igekötők.', true, 'Ezeknél nincs ge- a Partizip Perfektben.');
+  tf('nincsge', 'A telefonieren Partizip Perfektje getelefoniert.', false, 'Az -ieren végű igéknél nincs ge-: telefoniert.');
+
+  /* elvalo */
+  mc('elvalo', 'Hová kerül a ge- az elváló igekötős igéknél?', ['Az igekötő és az igető közé', 'Az ige elé', 'Az ige végére', 'Sehová'], 'Pl. auf + ge + standen.');
+  mc('elvalo', 'Mi az einkaufen Partizip Perfektje?', ['eingekauft', 'geeinkauft', 'einkauft', 'eingekaufen'], 'ein + ge + kauft.');
+  mc('elvalo', 'Mi az aufstehen Partizip Perfektje?', ['aufgestanden', 'geaufstanden', 'aufstanden', 'aufgestehen'], 'auf + ge + standen.');
+  mc('elvalo', 'Mi az anrufen Partizip Perfektje?', ['angerufen', 'geanrufen', 'anrufen', 'angerufet'], 'an + ge + rufen.');
+  mc('elvalo', 'Mi az abfahren Partizip Perfektje?', ['abgefahren', 'geabfahren', 'abfahren', 'abgefahrt'], 'ab + ge + fahren.');
+  mc('elvalo', 'Mi az ankommen Partizip Perfektje?', ['angekommen', 'geankommen', 'ankommen', 'angekommt'], 'an + ge + kommen.');
+  mc('elvalo', 'Mi az einschlafen Partizip Perfektje?', ['eingeschlafen', 'geeinschlafen', 'einschlafen', 'eingeschlaft'], 'ein + ge + schlafen.');
+  mc('elvalo', 'Mi a fernsehen Partizip Perfektje?', ['ferngesehen', 'geferngesehen', 'fernsehen', 'ferngesieht'], 'fern + ge + sehen.');
+  mc('elvalo', 'Melyik segédigével képezi a Perfektet az aufstehen?', ['sein', 'haben', 'werden', 'Egyikkel sem'], 'Állapotváltozás: ist aufgestanden.');
+  mc('elvalo', 'Melyik segédigével képezi a Perfektet az anrufen?', ['haben', 'sein', 'werden', 'Egyikkel sem'], 'Az anrufen tárgyas ige: hat angerufen.');
+  tf('elvalo', 'Az ausgehen Partizip Perfektje ausgegangen.', true, 'aus + ge + gangen.');
+  tf('elvalo', 'Az anfangen Partizip Perfektje geangefangen.', false, 'Helyesen: angefangen (an + ge + fangen).');
+
+  /* keret */
+  mc('keret', 'Mi a Satzklammer lényege Perfektben?', ['A ragozott segédige a 2. helyen, a Partizip Perfekt a mondat végén áll', 'A Partizip Perfekt a mondat elején áll', 'A segédige a mondat végére kerül', 'Vessző áll az alany és az állítmány között'], 'A segédige és a Partizip keretbe fogja a mondatot.');
+  mc('keret', 'Melyik a helyes mondat?', ['Wir sind am Wochenende nach Wien gefahren.', 'Wir sind gefahren am Wochenende nach Wien.', 'Wir gefahren sind am Wochenende nach Wien.', 'Am Wochenende wir sind nach Wien gefahren.'], 'Wir (1) sind (2) … gefahren (vég).');
+  mc('keret', 'Mivel kezdődik az eldöntendő kérdés Perfektben?', ['A ragozott segédigével', 'Az alannyal', 'A Partizip Perfekttel', 'A tagadószóval'], 'Hast du …? Sind Sie …?');
+  mc('keret', 'Melyik a helyes kérdés?', ['Hast du deine Hausaufgaben schon gemacht?', 'Hast du gemacht deine Hausaufgaben schon?', 'Gemacht hast du deine Hausaufgaben schon?', 'Du hast gemacht deine Hausaufgaben schon?'], 'Segédige elöl, Partizip a végén.');
+  mc('keret', 'Hányadik helyen áll a segédige: „Gestern bin ich nach Wien gefahren.”?', ['A 2. helyen', 'Az 1. helyen', 'A 3. helyen', 'A 4. helyen'], 'Gestern (1) bin (2): a segédige akkor is a 2. helyen áll, ha nem az alany az 1.');
+  mc('keret', 'Hol áll a Partizip: „Ich habe gestern im Park mit meinen Freunden Fußball gespielt.”?', ['A mondat végén', 'A 3. helyen', 'Az 5. helyen', 'A segédige előtt'], 'Mindig a mondat végén.');
+  mc('keret', 'Wir ___ am Wochenende nach Wien gefahren. Mi hiányzik?', ['sind', 'haben', 'hat', 'bin'], 'A fahren mozgást jelöl, a wir-hez sind tartozik.');
+  tf('keret', 'Aranyszabály: a ragozott segédige a 2. helyen, a Partizip Perfekt a mondat végén áll.', true, 'Ez a Satzklammer szabálya.');
+  tf('keret', 'Eldöntendő kérdésben a Partizip Perfekt a 2. helyen áll.', false, 'A Partizip itt is a mondat végén áll.');
+
+  /* lsein */
+  mc('lsein', 'Mit jelent: ankommen?', ['megérkezni', 'elindulni', 'maradni', 'futni'], 'ankommen, i. angekommen.');
+  mc('lsein', 'Mit jelent: bleiben?', ['maradni', 'jönni', 'menni', 'elaludni'], 'bleiben, i. geblieben.');
+  mc('lsein', 'Mit jelent: laufen?', ['futni', 'repülni', 'maradni', 'tönkremenni'], 'laufen, i. gelaufen.');
+  mc('lsein', 'Mit jelent: kaputtgehen?', ['tönkremenni', 'kimenni', 'elaludni', 'felkelni'], 'kaputtgehen, i. kaputtgegangen.');
+  mc('lsein', 'Melyik német ige jelentése: elaludni?', ['einschlafen', 'aufstehen', 'abfahren', 'ausgehen'], 'einschlafen, i. eingeschlafen.');
+  mc('lsein', 'Mi a kommen Partizip Perfektje?', ['gekommen', 'gekomt', 'gekommt', 'kommen'], 'kommen, i. gekommen.');
+  mc('lsein', 'Mi a laufen Partizip Perfektje?', ['gelaufen', 'gelauft', 'gelaufet', 'gelieffen'], 'laufen, i. gelaufen.');
+  mc('lsein', 'Mi a gehen Partizip Perfektje?', ['gegangen', 'gegeht', 'gegehen', 'gegong'], 'gehen, i. gegangen.');
+  mc('lsein', 'Mi a kaputtgehen Partizip Perfektje?', ['kaputtgegangen', 'gekaputtgangen', 'kaputtgeht', 'kaputtgegehen'], 'A kaputt- elváló előtag: kaputt + ge + gangen.');
+  mc('lsein', 'Melyik segédigével képezhető a fahren és a fliegen Perfektje a füzet szerint?', ['sein vagy haben (i./h.)', 'Csak sein-nel', 'Csak haben-nel', 'werden-nel'], 'Mozgásnál sein (ist gefahren), tárgyas használatnál haben (hat das Auto gefahren).');
+  mc('lsein', 'Ich ___ gestern ausgegangen. Mi hiányzik?', ['bin', 'habe', 'hat', 'wird'], 'ausgehen, i. ausgegangen; az ich-hez bin tartozik.');
+  tf('lsein', 'A kommen Perfektje: ist gekommen.', true, 'kommen, i. gekommen.');
+  tf('lsein', 'Az abfahren Partizip Perfektje: gabgefahren.', false, 'Helyesen: abgefahren.');
+
+  /* lhaben */
+  mc('lhaben', 'Mit jelent: einladen?', ['meghívni', 'bemenni', 'kapni', 'beszélni'], 'einladen, h. eingeladen.');
+  mc('lhaben', 'Mit jelent: essen?', ['enni', 'inni', 'találni', 'hozni'], 'essen, h. gegessen.');
+  mc('lhaben', 'Mit jelent: gefallen?', ['tetszeni', 'elesni', 'találni', 'megkezdeni'], 'gefallen, h. gefallen.');
+  mc('lhaben', 'Mit jelent: genießen?', ['élvezni', 'tudni', 'kapni', 'ismerni'], 'genießen, h. genossen.');
+  mc('lhaben', 'Mit jelent: kennen?', ['ismerni', 'tudni', 'találni', 'gondolni'], 'kennen, h. gekannt.');
+  mc('lhaben', 'Mit jelent: finden?', ['találni', 'keresni', 'kapni', 'hozni'], 'finden, h. gefunden.');
+  mc('lhaben', 'Mit jelent: denken?', ['gondolni', 'kérni', 'enni', 'hozni'], 'denken, h. gedacht.');
+  mc('lhaben', 'Mit jelent: anrufen?', ['felhívni telefonon', 'megkezdeni', 'meghívni', 'leírni'], 'anrufen, h. angerufen.');
+  mc('lhaben', 'Mi a genießen Partizip Perfektje?', ['genossen', 'gegenossen', 'genießt', 'genoßen'], 'A ge- el nem váló igekötő, ezért nincs újabb ge-: genossen.');
+  mc('lhaben', 'Mi a kennen Partizip Perfektje?', ['gekannt', 'gekennt', 'gekennen', 'gekannen'], 'Vegyes ige: gekannt.');
+  mc('lhaben', 'Mi a heißen Partizip Perfektje?', ['geheißen', 'geheißt', 'geheissen', 'gehießen'], 'heißen, h. geheißen.');
+  mc('lhaben', 'Wir ___ den ganzen Abend ferngesehen. Mi hiányzik?', ['haben', 'sind', 'hat', 'ist'], 'A fernsehen haben-nel áll; a wir-hez haben tartozik.');
+  mc('lhaben', 'Melyik ige vegyes ragozású a listában (-t végződés)?', ['kennen', 'essen', 'finden', 'einladen'], 'kennen → gekannt (mint denken → gedacht).');
+  tf('lhaben', 'Az essen Perfektje: hat gegessen.', true, 'essen, h. gegessen.');
+})();
+
+var MATCH = [
+  { id: 'm1', t: 'Szabályos igék: Infinitiv – Partizip Perfekt', p: [['machen', 'gemacht'], ['arbeiten', 'gearbeitet'], ['kaufen', 'gekauft'], ['lernen', 'gelernt'], ['spielen', 'gespielt'], ['wohnen', 'gewohnt']] },
+  { id: 'm2', t: 'Rendhagyó igék: Infinitiv – Partizip Perfekt', p: [['trinken', 'getrunken'], ['finden', 'gefunden'], ['schreiben', 'geschrieben'], ['bleiben', 'geblieben'], ['lesen', 'gelesen'], ['fahren', 'gefahren'], ['denken', 'gedacht'], ['bringen', 'gebracht']] },
+  { id: 'm3', t: 'Elváló igekötős igék: Infinitiv – Partizip Perfekt', p: [['einkaufen', 'eingekauft'], ['aufstehen', 'aufgestanden'], ['anrufen', 'angerufen'], ['abfahren', 'abgefahren'], ['ankommen', 'angekommen'], ['einschlafen', 'eingeschlafen'], ['fernsehen', 'ferngesehen']] },
+  { id: 'm4', t: 'Ge- nélküli alakok', p: [['besuchen', 'besucht'], ['verstehen', 'verstanden'], ['studieren', 'studiert'], ['telefonieren', 'telefoniert'], ['beginnen', 'begonnen'], ['beschreiben', 'beschrieben'], ['besprechen', 'besprochen']] },
+  { id: 'm5', t: 'Igék és magyar jelentésük (füzet)', p: [['gehen', 'menni'], ['bleiben', 'maradni'], ['bringen', 'hozni'], ['essen', 'enni'], ['finden', 'találni'], ['kennen', 'ismerni'], ['laufen', 'futni'], ['kommen', 'jönni']] },
+  { id: 'm6', t: 'Segédige-választás: ige – ok', p: [['kaufen', 'tárgyas ige (haben)'], ['sich freuen', 'visszaható ige (haben)'], ['schlafen', 'állapotot jelölő ige (haben)'], ['müssen', 'módbeli segédige (haben)'], ['fliegen', 'mozgásváltoztatás (sein)'], ['aufstehen', 'állapotváltozás (sein)'], ['passieren', 'történés (sein)']] }
+];
+
+var ORD = [
+  { id: 'o1', t: 'A Perfekt-képzés lépései', items: ['Segédige kiválasztása (haben vagy sein)', 'Segédige ragozása, 2. helyre tétele', 'Igetípus felismerése (szabályos, rendhagyó, igekötős)', 'Partizip Perfekt képzése', 'Partizip Perfekt a mondat végére'] },
+  { id: 'o2', t: 'Ich habe gestern ein Buch gelesen.', items: ['Ich', 'habe', 'gestern', 'ein Buch', 'gelesen'] },
+  { id: 'o3', t: 'Wir sind am Wochenende nach Wien gefahren.', items: ['Wir', 'sind', 'am Wochenende', 'nach Wien', 'gefahren'] },
+  { id: 'o4', t: 'Hast du deine Hausaufgaben schon gemacht?', items: ['Hast', 'du', 'deine Hausaufgaben', 'schon', 'gemacht'] },
+  { id: 'o5', t: 'Az aufstehen Partizip Perfektjének felépítése', items: ['auf (igekötő)', 'ge (beékelt előtag)', 'standen (az ige töve és végződése)'] }
+];
+
+var CLOZE = [
+  ['Ich habe gestern ein Buch ___.', 'gelesen'],
+  ['Wir sind am Wochenende nach Wien ___.', 'gefahren'],
+  ['Hast du deine Hausaufgaben schon ___?', 'gemacht'],
+  ['Er ___ gestern spät eingeschlafen.', 'ist'],
+  ['Sie ___ einen Kaffee getrunken.', 'hat'],
+  ['Ich bin um sieben Uhr ___.', 'aufgestanden'],
+  ['Gestern habe ich meine Oma ___.', 'angerufen'],
+  ['Wir sind zu Hause ___.', 'geblieben'],
+  ['Er hat mir ein Geschenk ___.', 'gebracht'],
+  ['Ich habe an dich ___.', 'gedacht'],
+  ['Sie hat einen Brief ___.', 'geschrieben'],
+  ['Wann bist du in Budapest ___?', 'angekommen'],
+  ['Ich habe gestern Fußball ___.', 'gespielt'],
+  ['Er hat den ganzen Tag ___.', 'gearbeitet'],
+  ['Wir haben gestern Deutsch ___.', 'gelernt'],
+  ['Wir haben gestern Oma ___.', 'besucht'],
+  ['Wir haben den ganzen Abend ___.', 'ferngesehen'],
+  ['Sie hat in Wien Medizin ___.', 'studiert'],
+  ['Der Bus ist um acht Uhr ___.', 'abgefahren'],
+  ['Wir haben dich zur Party ___.', 'eingeladen'],
+  ['Ich habe einen Brief ___.', 'bekommen'],
+  ['Er ist nach Berlin ___.', 'geflogen'],
+  ['Sie hat Pizza ___.', 'gegessen'],
+  ['Das Handy ist ___.', 'kaputtgegangen'],
+  ['Ich habe das Problem mit dem Lehrer ___.', 'besprochen']
+];
+
+var ESSAYS = [
+  { id: 'e1', t: 'Mutasd be a Perfekt felépítését példamondattal!', topic: 'alap', pts: ['Összetett múlt idő', 'Ragozott haben/sein a 2. helyen', 'Partizip Perfekt a mondat végén', 'Példa: Ich habe gestern ein Buch gelesen.', '+ Csak a segédige ragozódik, a Partizip nem'] },
+  { id: 'e2', t: 'Mikor használunk haben-t, és mikor sein-t? Hozz példákat!', topic: 'segedige', pts: ['Haben (kb. 90%): tárgyas, visszaható, állapotot jelölő igék, módbeli segédigék', 'Sein (kb. 10%): mozgás- és állapotváltozás, létigék, történések', 'Példák: kaufen, sich freuen, schlafen; gehen, aufstehen, bleiben, passieren', 'Példamondat mindkét típusra'] },
+  { id: 'e3', t: 'Hogyan képezzük a szabályos igék Partizip Perfektjét?', topic: 'gyenge', pts: ['Képlet: ge- + igető + -(e)t', 'A tő nem változik', 'machen → gemacht', 'arbeiten → gearbeitet'] },
+  { id: 'e4', t: 'Mutasd be a rendhagyó (erős) és a vegyes igék Partizip Perfektjét!', topic: 'eros', pts: ['Képlet: ge- + esetleges tőhangváltás + -en', 'Tőhangváltás nélkül: lesen → gelesen', 'i → u: trinken → getrunken', 'ei → ie: schreiben → geschrieben', 'Vegyes igék -t végződéssel: denken → gedacht, bringen → gebracht'] },
+  { id: 'e5', t: 'Mikor nincs ge- a Partizip Perfektben?', topic: 'nincsge', pts: ['El nem váló igekötők: be-, ge-, emp-, ent-, er-, miss-, ver-, zer-', 'besuchen → besucht, verstehen → verstanden', '-ieren végű igék: studieren → studiert', 'telefonieren → telefoniert'] },
+  { id: 'e6', t: 'Hogyan képezzük az elváló igekötős igék Partizip Perfektjét?', topic: 'elvalo', pts: ['A ge- az igekötő és az igető közé kerül', 'einkaufen → eingekauft', 'aufstehen → aufgestanden', 'anrufen → angerufen', '+ A segédige az ige jelentésétől függ: ist aufgestanden, hat angerufen'] },
+  { id: 'e7', t: 'Ismertesd a Satzklammer szabályát kijelentő mondatban és kérdésben!', topic: 'keret', pts: ['Ragozott segédige a 2. helyen', 'Partizip Perfekt a mondat végén', 'Kijelentő: Wir sind am Wochenende nach Wien gefahren.', 'Eldöntendő kérdés: Hast du deine Hausaufgaben schon gemacht?', '+ Kérdésben a segédige az 1. helyen áll'] },
+  { id: 'e8', t: 'Hasonlítsd össze a gehen, bleiben és fahren Perfektjét!', topic: 'lsein', pts: ['gehen: ist gegangen (mozgás)', 'bleiben: ist geblieben (létige jellegű)', 'fahren: ist/hat gefahren (i./h.)', 'Mindhárom erős ige', 'Példamondatok'] },
+  { id: 'e9', t: 'Írj Perfekt-mondatokat a füzet haben-es igéivel!', topic: 'lhaben', pts: ['Legalább négy ige: pl. essen, einladen, anrufen, fernsehen', 'Segédige a 2. helyen', 'Helyes Partizip: gegessen, eingeladen, angerufen, ferngesehen', 'Partizip a mondat végén'] }
+];
+
+/* ========= ALKALMAZÁS ========= */
+var M = window.META || {}; var KEY = (M.key || 'gyakorlo') + '-v1';
+var S = { read: {}, known: {}, stats: {}, wrong: {}, essay: {}, pts: {}, tests: [] };
+try { var _j = JSON.parse(localStorage.getItem(KEY) || '{}'); for (var _k in _j) S[_k] = _j[_k]; } catch (e) {}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+var $ = function (s, r) { return (r || document).querySelector(s); };
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function norm(s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+function plain(s) { return String(s).replace(/<[^>]+>/g, ''); }
+function pct(a, b) { return b ? Math.round(a / b * 100) : 0; }
+
+var TOP = {};
+TOPICS.forEach(function (t, i) { t.n = i + 1; TOP[t.id] = t; });
+var GLOS = GL.map(function (g, i) { return { id: 'g' + i, t: g[0], term: g[1], def: g[2] }; });
+var GMAP = {}; GLOS.forEach(function (g) { GMAP[g.id] = g; });
+var TLS = TL.map(function (e, i) { return { id: 't' + i, y: e[0], x: e[1], t: e[2], q: e[3], d: e[4] }; }).sort(function (a, b) { return a.y - b.y; });
+var YQ = TLS.filter(function (e) { return e.q; }).map(function (e) {
+  return { id: 'ty-' + e.id, t: e.t, k: 'y', q: 'Melyik évben történt: ' + e.x + '?', a: e.y, exp: e.y + ': ' + e.x + '.' };
+});
+var QMAP = {}; QB.concat(YQ).forEach(function (q) { QMAP[q.id] = q; });
+
+var ROUTES = [['kezdolap', 'Kezdőlap'], ['tananyag', 'Tananyag'], ['idovonal', 'Idővonal'], ['kartyak', 'Kártyák'], ['kviz', 'Kvíz'], ['jatekok', 'Játékok'], ['kifejtos', 'Kifejtős'], ['dolgozat', 'Dolgozat'], ['haladas', 'Haladás']];
+var app = $('#app'), tabsEl = $('#tabs'), timer = null;
+
+var UI = {
+  topic: TOPICS[0].id, q: '',
+  tl: { f: 'all', hideY: false, hideT: false, rev: {} },
+  cards: { topic: 'all', dir: 'term', only: false, shuf: false, deck: null, i: 0, flip: false },
+  quiz: { ph: 'setup', sel: {}, type: 'mix', n: 10, wrongOnly: false },
+  g: { tab: 'ord', ord: null, mat: null, clz: null },
+  essay: { open: null, show: {} },
+  test: { ph: 'intro', confirm: false }
+};
+
+/* ---------- közös ---------- */
+function topicChips(attr, selFn, withAll, extra) {
+  var h = '<div class="chips">';
+  if (withAll) h += '<button type="button" class="chip" data-a="' + attr + '" data-v="all" aria-pressed="' + selFn('all') + '">Mind' + (extra ? ' <span class="n">' + extra('all') + '</span>' : '') + '</button>';
+  TOPICS.forEach(function (t) {
+    h += '<button type="button" class="chip" data-a="' + attr + '" data-v="' + t.id + '" aria-pressed="' + selFn(t.id) + '">' + t.n + '. ' + esc(t.t) + (extra ? ' <span class="n">' + extra(t.id) + '</span>' : '') + '</button>';
+  });
+  return h + '</div>';
+}
+function seg(attr, opts, cur) {
+  return '<div class="seg" role="group">' + opts.map(function (o) { return '<button type="button" data-a="' + attr + '" data-v="' + o[0] + '" aria-pressed="' + (String(cur) === String(o[0])) + '">' + o[1] + '</button>'; }).join('') + '</div>';
+}
+function tot() { var a = 0, c = 0; for (var k in S.stats) { a += S.stats[k].a; c += S.stats[k].c; } return { a: a, c: c }; }
+function record(q, ok) {
+  var s = S.stats[q.t] || (S.stats[q.t] = { a: 0, c: 0 });
+  s.a++; if (ok) s.c++;
+  if (ok) delete S.wrong[q.id]; else S.wrong[q.id] = 1;
+}
+function tagOf(id) { return '<span class="tag">' + TOP[id].n + '. ' + esc(TOP[id].t) + '</span>'; }
+function liHTML(it) {
+  if (typeof it === 'string') {
+    if (it.indexOf('+ ') === 0) return '<li class="x">' + it.slice(2).replace(/<\/?i>/g, '') + '<span class="tag x">kieg.</span></li>';
+    return '<li>' + it.replace(/ \+ <i>(.*?)<\/i>/, ' <i class="x">$1</i><span class="tag x">kieg.</span>') + '</li>';
+  }
+  return '<li>' + it.s + '<ul>' + it.l.map(liHTML).join('') + '</ul></li>';
+}
+
+/* ---------- kezdőlap ---------- */
+function suggest() {
+  var best = null, bv = 2;
+  TOPICS.forEach(function (t) { var s = S.stats[t.id]; if (s && s.a >= 3) { var v = s.c / s.a; if (v < bv) { bv = v; best = t; } } });
+  if (best && bv < 0.8) return { txt: 'Leggyengébb fejezeted: ' + best.n + '. ' + best.t + ' (' + Math.round(bv * 100) + '%). Gyakoroljuk át!', btn: 'Kvíz ebből a fejezetből', act: 'quizTopic', arg: best.id };
+  var un = TOPICS.filter(function (t) { return !S.read[t.id]; })[0];
+  if (un) return { txt: 'Következő olvasatlan fejezet: ' + un.n + '. ' + un.t, btn: 'Fejezet megnyitása', act: 'openTopic', arg: un.id };
+  return { txt: 'Minden fejezetet elolvastál. Jöhet a próbadolgozat!', btn: 'Dolgozat indítása', act: 'go', arg: 'dolgozat' };
+}
+function vHome() {
+  var kn = GLOS.filter(function (g) { return S.known[g.id]; }).length, ts = tot(), sg = suggest();
+  var h = '<section class="hero stack"><h1>' + esc(M.hero || M.title || 'Gyakorló') + '</h1><p class="lead">' + esc(M.lead || '') + '</p></section>';
+  h += '<div class="box"><span class="lbl">Javasolt következő lépés</span><p style="margin:6px 0 12px"><b>' + esc(sg.txt) + '</b></p><div class="row"><button class="btn pri" data-a="' + sg.act + '" data-v="' + sg.arg + '">' + sg.btn + '</button><span class="note">' + kn + '/' + GLOS.length + ' kártya ismert · ' + (ts.a ? pct(ts.c, ts.a) + '% kvízpontosság' : 'még nem kvíztél') + '</span></div></div>';
+  var tiles = [
+    ['tananyag', 'Tananyag', TOPICS.length + ' fejezet, keresővel'],
+    ['idovonal', 'Idővonal', 'Évszámok, takarható szöveggel'],
+    ['kartyak', 'Kártyák', GLOS.length + ' fogalom, „tudtam / még nem” jelöléssel'],
+    ['kviz', 'Kvíz', (QB.length + YQ.length) + ' kérdés, azonnali magyarázattal'],
+    ['jatekok', 'Játékok', 'Időrend, párosítás, hiányzó szavak'],
+    ['kifejtos', 'Kifejtős', ESSAYS.length + ' feladat kulcspont-ellenőrzéssel'],
+    ['dolgozat', 'Dolgozat', '20 kérdés, 20 perc, érdemjegy'],
+    ['haladas', 'Haladás', 'Fejezetenkénti eredmény, hibafüzet']
+  ];
+  h += '<div class="tiles">' + tiles.map(function (t) { return '<a class="tile" href="#' + t[0] + '"><b>' + t[1] + '</b><span>' + t[2] + '</span></a>'; }).join('') + '</div>';
+  h += '<div class="box"><h2>Így tanulj</h2><ol class="steps"><li>Olvasd el a fejezet vázlatát a <b>Tananyag</b> részben.</li><li>Fedd le a szöveget az <b>Idővonalon</b>, és próbáld felidézni az eseményeket.</li><li>Gyakorold a fogalmakat <b>kártyákkal</b>. Ami nem megy, azt jelöld „még nem”-nek.</li><li>Oldj meg egy <b>kvízt</b>, és olvasd el a magyarázatokat.</li><li>Próbáld ki a <b>játékokat</b>, majd írj <b>kifejtős</b> választ saját szavaiddal.</li><li>A végén jöhet a <b>dolgozat</b>. Ismételd a <b>hibafüzet</b> kérdéseit.</li></ol></div>';
+  h += '<div class="stack"><h2>Fejezetek</h2><div class="tlist">' + TOPICS.map(function (t) {
+    var tg = GLOS.filter(function (g) { return g.t === t.id; }), k = tg.filter(function (g) { return S.known[g.id]; }).length;
+    return '<button class="trow" data-a="openTopic" data-v="' + t.id + '"><span class="num">' + t.n + '</span><span><b>' + esc(t.t) + '</b><br><span class="note">' + t.y + (S.read[t.id] ? ' · elolvasva' : '') + '</span></span><span class="pg"><span class="bar"><i style="width:' + pct(k, tg.length) + '%"></i></span></span></button>';
+  }).join('') + '</div></div>';
+  h += '<p class="foot">Az eredményeid ezen az eszközön, ebben a böngészőben tárolódnak. Más eszközön újra kell kezdeni.</p>';
+  return h;
+}
+
+/* ---------- tananyag ---------- */
+function figPyr() {
+  var L = ['Arisztokrácia', 'Birtokos nemesség', 'Dzsentri', 'Gazdagparasztság', 'Középparasztság', 'Szegényparasztság', 'Agrárproletárok', 'Uradalmi cselédség'];
+  var R = [['Nagypolgárság', 1, 3], ['Középpolgárság', 3, 5], ['Kispolgárság', 5, 6], ['Alkalmazott értelmiség', 6, 8], ['Munkásság', 8, 9]];
+  var h = '<div class="sec"><h3>Dualizmus kori társadalmi csoportok (piramis)</h3><div class="pyr-wrap"><div class="pyr" role="img" aria-label="Társadalmi piramis">';
+  L.forEach(function (x, i) { h += '<div class="l" style="grid-column:1;grid-row:' + (i + 1) + '">' + x + '</div>'; });
+  R.forEach(function (r) { h += '<div class="r" style="grid-column:2;grid-row:' + r[1] + '/' + r[2] + '">' + r[0] + '</div>'; });
+  return h + '</div><div class="pyr-cap"><span>Földbirtokos–paraszti oldal</span><span>Polgári oldal</span></div></div></div>';
+}
+function figMon() {
+  return '<div class="sec"><h3>Az Osztrák–Magyar Monarchia szerkezete</h3><div class="mon">' +
+    '<div class="a"><h4>Ausztria</h4><ul><li>császár</li><li>birodalmi gyűlés</li><li>osztrák kormány</li></ul></div>' +
+    '<div class="c"><h4>Közös ügyek</h4><ul><li>közös uralkodó</li><li>külügy, hadügy, pénzügy</li><li>közös hadsereg</li><li>delegációk (nincs közös parlament)</li></ul></div>' +
+    '<div class="h"><h4>Magyarország</h4><ul><li>király</li><li>országgyűlés</li><li>magyar kormány</li><li>belügy, gazdaság, oktatás, közlekedés</li></ul></div></div></div>';
+}
+function specialSec(k) {
+  if (k === 'pm') return '<div class="chain">' + PMS.map(function (p) { return '<div><span class="yr">' + p[1] + '</span><span><b>' + p[0] + '</b>' + (p[2] ? '<br><span class="note">' + p[2] + '</span>' : '') + '</span></div>'; }).join('') + '</div>';
+  if (k === 'pop') return '<div class="chain"><div><span class="yr">1850</span><span><b>13 millió</b></span></div><div><span class="yr">1869</span><span><b>15,4 millió</b></span></div><div><span class="yr">1910</span><span><b>18,3 millió</b></span></div></div>';
+  if (k === 'sporttl') return '<div class="chain">' + [[1867, 'Kiegyezés, a sport fejlődése'], [1875, 'Magyar Atlétikai Club'], [1885, 'Magyarországi Tornaegyletek Szövetsége'], [1896, 'Első újkori olimpia'], [1901, 'Magyar Labdarúgó Szövetség']].map(function (p) { return '<div><span class="yr">' + p[0] + '</span><span>' + p[1] + '</span></div>'; }).join('') + '</div>';
+  return '';
+}
+function topicBody(id) {
+  var t = TOP[id], N = NOTES[id], i = TOPICS.indexOf(t);
+  var h = '<div class="box"><span class="lbl">' + t.n + '. fejezet · ' + t.y + '</span><h2 style="margin-top:4px">' + esc(t.t) + '</h2><p class="lead" style="margin-top:6px">' + esc(t.b) + '</p></div>';
+  if (N.fig === 'mon') h += figMon();
+  h += '<div class="notes">' + N.secs.map(function (s) {
+    return '<section class="sec"><h3>' + s.h + '</h3>' + (s.k ? specialSec(s.k) : '<ul class="nl">' + s.l.map(liHTML).join('') + '</ul>') + '</section>';
+  }).join('') + '</div>';
+  if (N.fig === 'pyr') h += figPyr();
+  var ev = TLS.filter(function (e) { return e.t === id; });
+  if (ev.length) h += '<section class="sec"><h3>Évszámok</h3><div class="chain">' + ev.map(function (e) { return '<div><span class="yr">' + e.y + '</span><span>' + esc(e.x) + '</span></div>'; }).join('') + '</div></section>';
+  var gl = GLOS.filter(function (g) { return g.t === id; });
+  if (gl.length) h += '<section class="sec"><h3>Fogalmak</h3><dl class="gl">' + gl.map(function (g) { return '<div><dt>' + esc(g.term) + '</dt><dd>' + esc(g.def) + '</dd></div>'; }).join('') + '</dl></section>';
+  h += '<div class="box"><div class="row"><button class="btn ' + (S.read[id] ? '' : 'pri') + '" data-a="read">' + (S.read[id] ? '✓ Elolvastam' : 'Megjelölöm elolvasottnak') + '</button><button class="btn" data-a="cardsTopic" data-v="' + id + '">Kártyák</button><button class="btn" data-a="quizTopic" data-v="' + id + '">Kvíz</button></div></div>';
+  h += '<div class="row"><button class="btn sm" data-a="topic" data-v="' + (i > 0 ? TOPICS[i - 1].id : '') + '"' + (i > 0 ? '' : ' disabled') + '>‹ Előző fejezet</button><span class="sp"></span><button class="btn sm" data-a="topic" data-v="' + (i < TOPICS.length - 1 ? TOPICS[i + 1].id : '') + '"' + (i < TOPICS.length - 1 ? '' : ' disabled') + '>Következő fejezet ›</button></div>';
+  return h;
+}
+function vTopics() {
+  var h = '<div class="stack"><h1>Tananyag</h1><p class="lead">A füzetvázlataid fejezetenként. A halványabb, dőlt sorok a vázlaton kívüli kiegészítések.</p></div>';
+  h += '<input id="q" type="search" placeholder="Keresés a fogalmak és a vázlat között…" value="' + esc(UI.q) + '" aria-label="Keresés">';
+  h += '<div id="sres" class="stack" hidden></div><div id="tbody" class="stack">';
+  h += topicChips('topic', function (id) { return UI.topic === id; }, false) + topicBody(UI.topic) + '</div>';
+  return h;
+}
+function searchHTML(q) {
+  var nq = norm(q), out = [];
+  function hl(text) {
+    var i = norm(text).indexOf(nq);
+    if (i < 0) return esc(text);
+    return esc(text.slice(0, i)) + '<mark class="hl">' + esc(text.slice(i, i + q.length)) + '</mark>' + esc(text.slice(i + q.length));
+  }
+  GLOS.forEach(function (g) { if (norm(g.term + ' ' + g.def).indexOf(nq) >= 0) out.push({ t: g.t, h: '<b>' + hl(g.term) + '</b>: ' + hl(g.def) }); });
+  TOPICS.forEach(function (t) {
+    NOTES[t.id].secs.forEach(function (s) {
+      (function walk(arr) {
+        (arr || []).forEach(function (it) {
+          if (typeof it === 'string') { var p = plain(it); if (norm(p).indexOf(nq) >= 0) out.push({ t: t.id, h: hl(p) }); }
+          else { var p2 = plain(it.s); if (norm(p2).indexOf(nq) >= 0) out.push({ t: t.id, h: hl(p2) }); walk(it.l); }
+        });
+      })(s.l);
+    });
+  });
+  if (!out.length) return '<p class="note">Nincs találat.</p>';
+  return '<p class="note">' + out.length + ' találat' + (out.length > 30 ? ' (az első 30)' : '') + '</p>' + out.slice(0, 30).map(function (r) {
+    return '<button class="res-i" data-a="topic" data-v="' + r.t + '" data-clear="1">' + tagOf(r.t) + '<span>' + r.h + '</span></button>';
+  }).join('');
+}
+
+/* ---------- idővonal ---------- */
+function vTL() {
+  var T = UI.tl;
+  var h = '<div class="stack"><h1>Idővonal</h1><p class="lead">Fedd le az éveket vagy az eseményeket, és próbáld felidézni őket. Egy sorra kattintva felfedheted.</p></div>';
+  h += topicChips('tlf', function (id) { return T.f === id; }, true);
+  h += '<div class="row"><button class="chip" data-a="tlhy" aria-pressed="' + T.hideY + '">Évek takarva</button><button class="chip" data-a="tlht" aria-pressed="' + T.hideT + '">Események takarva</button><button class="chip" data-a="tlrs">Mindet visszatakar</button></div>';
+  h += '<div class="tl">' + TLS.filter(function (e) { return T.f === 'all' || e.t === T.f; }).map(function (e) {
+    var hid = (T.hideY || T.hideT) && !T.rev[e.id];
+    var y = hid && T.hideY ? '<span class="yr">????</span>' : '<span class="yr">' + e.y + '</span>';
+    var tx = hid && T.hideT ? '<span class="cv">Mi történt?</span>' : '<b>' + esc(e.x) + '</b>';
+    var d = (!hid || !T.hideT) && e.d ? '<span class="d">' + (e.d.indexOf('+ ') === 0 ? esc(e.d.slice(2)) + ' <span class="tag x">kieg.</span>' : esc(e.d)) + '</span>' : '';
+    return '<button class="tli' + (hid ? ' hid' : '') + '" data-a="tlrev" data-v="' + e.id + '"><span class="t">' + y + '</span><span class="t">' + tx + d + '<span>' + tagOf(e.t) + '</span></span></button>';
+  }).join('') + '</div>';
+  return h;
+}
+
+/* ---------- kártyák ---------- */
+function cdeck() {
+  var C = UI.cards;
+  if (!C.deck) {
+    var d = GLOS.filter(function (g) { return C.topic === 'all' || g.t === C.topic; });
+    if (C.only) d = d.filter(function (g) { return !S.known[g.id]; });
+    if (C.shuf) shuffle(d);
+    C.deck = d.map(function (g) { return g.id; }); C.i = 0; C.flip = false;
+  }
+  return C.deck;
+}
+function vCards() {
+  var C = UI.cards, deck = cdeck();
+  var h = '<div class="stack"><h1>Kártyák</h1><p class="lead">Kattints a kártyára a megfordításhoz. Jelöld, hogy tudtad-e.</p></div>';
+  h += '<div class="stack"><span class="lbl">Fejezet</span>' + topicChips('ct', function (id) { return C.topic === id; }, true, function (id) { return GLOS.filter(function (g) { return id === 'all' || g.t === id; }).length; }) + '</div>';
+  h += '<div class="row">' + seg('cdir', [['term', 'Fogalom elöl'], ['def', 'Meghatározás elöl']], C.dir) + '</div>';
+  h += '<div class="row"><button class="chip" data-a="conly" aria-pressed="' + C.only + '">Csak amit még nem tudok</button><button class="chip" data-a="cshuf" aria-pressed="' + C.shuf + '">Keverés</button></div>';
+  if (!deck.length) return h + '<div class="box"><h3>Nincs kártya ebben a szűrésben</h3><p class="note" style="margin:6px 0 12px">Vagy mindent tudsz belőle, vagy üres a fejezet.</p><button class="btn pri" data-a="call">Összes kártya mutatása</button></div>';
+  var g = GMAP[deck[C.i]], term = '<div class="big">' + esc(g.term) + '</div>', def = '<div class="med">' + esc(g.def) + '</div>';
+  var termFirst = C.dir === 'term';
+  var known = GLOS.filter(function (x) { return S.known[x.id]; }).length;
+  h += '<div class="stack"><div class="qh"><span><b>' + (C.i + 1) + ' / ' + deck.length + '</b></span><span>' + known + '/' + GLOS.length + ' fogalom ismert</span></div><div class="bar"><i style="width:' + pct(C.i + 1, deck.length) + '%"></i></div></div>';
+  h += '<div class="stage"><div class="card" id="card" role="button" tabindex="0" aria-label="Tanulókártya, megfordítás: Enter vagy szóköz"><div class="inner' + (C.flip ? ' is-flipped' : '') + '" id="inner">' +
+    '<div class="face front de"><span class="face-label">' + (termFirst ? 'Fogalom' : 'Meghatározás') + '</span>' + (termFirst ? term : def) + '<span>' + tagOf(g.t) + '</span></div>' +
+    '<div class="face back hu"><span class="face-label">' + (termFirst ? 'Meghatározás' : 'Fogalom') + '</span>' + (termFirst ? def : term) + '</div></div></div></div>';
+  h += '<div class="nav"><button type="button" data-a="cprev">‹ Előző</button><button type="button" class="pri" data-a="cflip">Megfordítás</button><button type="button" data-a="cnext">Következő ›</button></div>';
+  h += '<div class="rate"><button class="no" data-a="crate" data-v="0">Még nem tudom' + (S.known[g.id] === false ? ' ✓' : '') + '</button><button class="yes" data-a="crate" data-v="1">Tudtam' + (S.known[g.id] ? ' ✓' : '') + '</button></div>';
+  return h;
+}
+
+/* ---------- kvíz ---------- */
+function prep(q) {
+  if (q.k === 'mc') { var o = shuffle(q.opts.slice()); return Object.assign({}, q, { o: o, ai: o.indexOf(q.opts[0]) }); }
+  if (q.k === 'tf') return Object.assign({}, q, { o: ['Igaz', 'Hamis'], ai: q.val ? 0 : 1 });
+  return Object.assign({}, q);
+}
+function corr(q) { return q.k === 'y' ? String(q.a) : q.o[q.ai]; }
+function pool(type, sel, wrongOnly) {
+  var arr = QB.slice();
+  if (type === 'mc') arr = arr.filter(function (q) { return q.k === 'mc'; });
+  else if (type === 'tf') arr = arr.filter(function (q) { return q.k === 'tf'; });
+  else if (type === 'y') arr = arr.filter(function (q) { return q.k === 'y'; }).concat(YQ);
+  var keys = Object.keys(sel);
+  if (keys.length) arr = arr.filter(function (q) { return sel[q.t]; });
+  if (wrongOnly) arr = arr.concat(type === 'mix' ? YQ.filter(function (q) { return S.wrong[q.id]; }) : []).filter(function (q) { return S.wrong[q.id]; });
+  return arr;
+}
+function resultsHTML(res) {
+  var ok = res.filter(function (r) { return r.ok; }).length, bt = {};
+  res.forEach(function (r) { var b = bt[r.q.t] || (bt[r.q.t] = { a: 0, c: 0 }); b.a++; if (r.ok) b.c++; });
+  var miss = res.filter(function (r) { return !r.ok; });
+  var h = '<div class="box stack"><span class="lbl">Eredmény</span><div class="score">' + ok + ' / ' + res.length + '</div><div class="bar"><i style="width:' + pct(ok, res.length) + '%"></i></div><p>' + pct(ok, res.length) + '%</p></div>';
+  h += '<div class="box"><h3>Fejezetenként</h3><div class="tbl"><div class="hd"><span>Fejezet</span><span>Pontosság</span><span>Jó</span></div>' + Object.keys(bt).map(function (k) {
+    return '<div><span>' + TOP[k].n + '. ' + esc(TOP[k].t) + '</span><span class="bar"><i style="width:' + pct(bt[k].c, bt[k].a) + '%"></i></span><span>' + bt[k].c + '/' + bt[k].a + '</span></div>';
+  }).join('') + '</div></div>';
+  if (miss.length) h += '<div class="box stack"><h3>Ezt nézd át (' + miss.length + ')</h3>' + miss.map(function (r) {
+    return '<div class="miss"><b>' + esc(r.q.q) + '</b><span>Helyes: <b>' + esc(corr(r.q)) + '</b></span><span class="note">Te: ' + (r.given === '' || r.given == null ? 'nem válaszoltál' : esc(r.q.k === 'y' ? r.given : r.q.o[r.given])) + '</span>' + (r.q.exp ? '<span class="note">' + esc(r.q.exp) + '</span>' : '') + '</div>';
+  }).join('') + '</div>';
+  else h += '<div class="box"><b>Hibátlan! Szép munka.</b></div>';
+  return h;
+}
+function vQuiz() {
+  var Q = UI.quiz;
+  if (Q.ph === 'run') return vQuizRun();
+  if (Q.ph === 'done') return '<div class="stack"><h1>Kvíz vége</h1></div>' + resultsHTML(Q.res) + '<div class="row"><button class="btn pri" data-a="qagain">Új kvíz</button>' + (Object.keys(S.wrong).length ? '<button class="btn" data-a="qwrong">Hibák gyakorlása (' + Object.keys(S.wrong).length + ')</button>' : '') + '</div>';
+  var size = pool(Q.type, Q.sel, Q.wrongOnly).length, nw = Object.keys(S.wrong).length;
+  var h = '<div class="stack"><h1>Kvíz</h1><p class="lead">Válaszolj, és azonnal látod a helyes választ a magyarázattal. A hibás kérdések bekerülnek a hibafüzetbe.</p></div>';
+  h += '<div class="stack"><span class="lbl">Fejezetek (ha egyet sem jelölsz, mind)</span>' + topicChips('qt', function (id) { return id === 'all' ? !Object.keys(Q.sel).length : !!Q.sel[id]; }, true) + '</div>';
+  h += '<div class="stack"><span class="lbl">Kérdéstípus</span>' + seg('qtype', [['mix', 'Vegyes'], ['mc', 'Választós'], ['tf', 'Igaz–hamis'], ['y', 'Évszám']], Q.type) + '</div>';
+  h += '<div class="stack"><span class="lbl">Hossz</span>' + seg('qn', [[10, '10'], [20, '20'], [999, 'Mind']], Q.n) + '</div>';
+  h += '<div class="row"><button class="chip" data-a="qwo" aria-pressed="' + Q.wrongOnly + '">Csak a hibásan megválaszoltak (' + nw + ')</button></div>';
+  h += '<div class="row"><button class="btn pri" data-a="qstart"' + (size ? '' : ' disabled') + '>Indítás</button><span class="note">' + size + ' kérdés a szűrésben</span></div>';
+  return h;
+}
+function vQuizRun() {
+  var Q = UI.quiz, q = Q.qs[Q.i], h = '';
+  h += '<div class="stack"><div class="qh"><span>Kérdés <b>' + (Q.i + 1) + ' / ' + Q.qs.length + '</b></span><span>' + tagOf(q.t) + '</span></div><div class="bar"><i style="width:' + pct(Q.i + (Q.done ? 1 : 0), Q.qs.length) + '%"></i></div></div>';
+  h += '<p class="q">' + esc(q.q) + '</p>';
+  if (q.k === 'y') {
+    h += '<div class="yin"><input id="yin" type="number" inputmode="numeric" placeholder="évszám" aria-label="Évszám"' + (Q.done ? ' disabled value="' + esc(Q.given) + '"' : '') + '>' + (Q.done ? '' : '<button class="btn pri" data-a="yans">Ellenőrzés</button>') + '</div>';
+  } else {
+    h += '<div class="opts">' + q.o.map(function (o, i) {
+      var c = '';
+      if (Q.done) c = i === q.ai ? ' ok' : (i === Q.given ? ' bad' : '');
+      return '<button class="opt' + c + '" data-a="ans" data-v="' + i + '"' + (Q.done ? ' disabled' : '') + '><span class="k">' + 'ABCD'[i] + '</span><span>' + esc(o) + '</span></button>';
+    }).join('') + '</div>';
+  }
+  if (Q.done) {
+    h += '<div class="fb ' + (Q.ok ? 'ok' : 'bad') + '" role="status"><b>' + (Q.ok ? 'Helyes!' : 'Nem egészen.') + '</b>' + (Q.ok ? '' : '<span>Helyes válasz: <b>' + esc(corr(q)) + '</b></span>') + (q.exp ? '<span>' + esc(q.exp) + '</span>' : '') + '</div>';
+    h += '<div class="row"><button class="btn pri" data-a="qnext">' + (Q.i + 1 >= Q.qs.length ? 'Eredmény' : 'Következő') + '</button></div>';
+  }
+  h += '<div class="row"><button class="btn sm" data-a="qquit">Kilépés</button></div>';
+  return h;
+}
+function qAnswer(given) {
+  var Q = UI.quiz, q = Q.qs[Q.i], ok;
+  if (q.k === 'y') { var n = parseInt(given, 10); if (isNaN(n)) return; ok = n === q.a; Q.given = String(n); } else { ok = given === q.ai; Q.given = given; }
+  Q.ok = ok; Q.done = true; Q.res.push({ q: q, ok: ok, given: Q.given });
+  record(q, ok); save(); render();
+}
+
+/* ---------- játékok ---------- */
+function newOrd(id) {
+  var set, items;
+  if (id === 'rand') {
+    var seen = {}, pick = shuffle(TLS.slice()).filter(function (e) { if (seen[e.y]) return false; seen[e.y] = 1; return true; }).slice(0, 5).sort(function (a, b) { return a.y - b.y; });
+    set = { id: 'rand', t: 'Véletlen időrend', years: pick.map(function (e) { return e.y; }) }; items = pick.map(function (e) { return e.x; });
+  } else { set = ORD.filter(function (o) { return o.id === id; })[0]; items = set.items; }
+  var order, n = items.length;
+  do { order = shuffle(items.map(function (_, i) { return i; })); } while (order.every(function (v, i) { return v === i; }) && n > 1);
+  UI.g.ord = { id: id, set: set, items: items, order: order, checked: false };
+}
+function newMat(id) {
+  var set = MATCH.filter(function (m) { return m.id === id; })[0], idx = shuffle(set.p.map(function (_, i) { return i; })).slice(0, 6);
+  UI.g.mat = { id: id, set: set, pairs: idx.map(function (i) { return set.p[i]; }), L: shuffle([0, 1, 2, 3, 4, 5].slice(0, idx.length)), R: shuffle([0, 1, 2, 3, 4, 5].slice(0, idx.length)), sel: null, done: {}, miss: 0, flash: null };
+}
+function newClz() {
+  var items = shuffle(CLOZE.slice()).slice(0, 8);
+  UI.g.clz = { items: items, bank: shuffle(items.map(function (x, i) { return { w: x[1], i: i }; })), fill: {}, sel: null, checked: false };
+}
+function vGames() {
+  var G = UI.g;
+  var h = '<div class="stack"><h1>Játékok</h1><p class="lead">Más módon gyakorolhatod ugyanazt az anyagot.</p></div>';
+  h += seg('gtab', [['ord', 'Időrend'], ['mat', 'Párosítás'], ['clz', 'Hiányzó szavak']], G.tab);
+  if (G.tab === 'ord') {
+    if (!G.ord) newOrd(ORD[0].id);
+    var O = G.ord, ok = 0;
+    h += '<div class="stack"><span class="lbl">Feladat</span><div class="chips">' + ORD.map(function (o) { return '<button class="chip" data-a="oset" data-v="' + o.id + '" aria-pressed="' + (O.id === o.id) + '">' + esc(o.t) + '</button>'; }).join('') + '<button class="chip" data-a="oset" data-v="rand" aria-pressed="' + (O.id === 'rand') + '">Véletlen időrend</button></div></div>';
+    h += '<h2>' + esc(O.set.t) + '</h2><p class="note">Állítsd sorrendbe a ▲ ▼ gombokkal, majd ellenőrizd.</p><ol class="ord">';
+    O.order.forEach(function (it, pos) {
+      var c = ''; if (O.checked) { c = it === pos ? ' class="ok"' : ' class="bad"'; if (it === pos) ok++; }
+      h += '<li' + c + '><span>' + esc(O.items[it]) + (O.checked && O.set.years ? ' <span class="yr">' + O.set.years[it] + '</span>' : '') + '</span><span class="mv"><button data-a="omv" data-v="' + pos + '" data-d="-1" aria-label="Feljebb"' + (pos === 0 ? ' disabled' : '') + '>▲</button><button data-a="omv" data-v="' + pos + '" data-d="1" aria-label="Lejjebb"' + (pos === O.order.length - 1 ? ' disabled' : '') + '>▼</button></span></li>';
+    });
+    h += '</ol>';
+    if (O.checked) {
+      h += '<div class="fb ' + (ok === O.order.length ? 'ok' : 'bad') + '"><b>' + ok + ' / ' + O.order.length + ' a helyén van.</b>' + (ok === O.order.length ? '' : '<span>Helyes sorrend:</span><ol style="margin:4px 0 0;padding-left:1.3em">' + O.items.map(function (x, i) { return '<li>' + esc(x) + (O.set.years ? ' (' + O.set.years[i] + ')' : '') + '</li>'; }).join('') + '</ol>') + '</div>';
+    }
+    h += '<div class="row"><button class="btn pri" data-a="ocheck">Ellenőrzés</button><button class="btn" data-a="oset" data-v="' + O.id + '">Újra keverés</button></div>';
+  } else if (G.tab === 'mat') {
+    if (!G.mat) newMat(MATCH[0].id);
+    var M = G.mat, n = M.pairs.length, dn = Object.keys(M.done).length;
+    h += '<div class="stack"><span class="lbl">Téma</span><div class="chips">' + MATCH.map(function (m) { return '<button class="chip" data-a="mset" data-v="' + m.id + '" aria-pressed="' + (M.id === m.id) + '">' + esc(m.t) + '</button>'; }).join('') + '</div></div>';
+    h += '<h2>' + esc(M.set.t) + '</h2><p class="note">Válassz a bal oldalon, majd a hozzá tartozót a jobb oldalon. Tévesztések: <b>' + M.miss + '</b></p><div class="mat"><div>';
+    M.L.forEach(function (i) { h += '<button class="mbtn' + (M.done[i] ? ' done' : '') + (M.sel === i ? ' sel' : '') + (M.flash && M.flash.l === i ? ' shake' : '') + '" data-a="ml" data-v="' + i + '">' + esc(M.pairs[i][0]) + '</button>'; });
+    h += '</div><div>';
+    M.R.forEach(function (i) { h += '<button class="mbtn' + (M.done[i] ? ' done' : '') + (M.flash && M.flash.r === i ? ' shake' : '') + '" data-a="mr" data-v="' + i + '">' + esc(M.pairs[i][1]) + '</button>'; });
+    h += '</div></div>';
+    if (dn === n) h += '<div class="fb ok"><b>Kész!</b><span>' + (M.miss ? M.miss + ' tévesztéssel.' : 'Egyetlen tévesztés nélkül.') + '</span></div>';
+    h += '<div class="row"><button class="btn pri" data-a="mset" data-v="' + M.id + '">Új kör</button></div>';
+  } else {
+    if (!G.clz) newClz();
+    var C = G.clz, okc = 0;
+    h += '<p class="note">Válassz egy szót a lenti szóbankból, majd kattints a kihagyott helyre. Egy kitöltött helyre kattintva a szó visszakerül.</p><div class="clz">';
+    C.items.forEach(function (it, i) {
+      var parts = it[0].split('___'), f = C.fill[i], cls = 'blank', txt = '';
+      if (f !== undefined) { cls += ' f'; txt = C.bank[f].w; if (C.checked) { var good = norm(txt) === norm(it[1]); cls += good ? ' ok' : ' bad'; if (good) okc++; } }
+      h += '<div class="cl">' + esc(parts[0]) + '<button class="' + cls + '" data-a="cb" data-v="' + i + '" aria-label="Kihagyott szó">' + esc(txt) + '</button>' + esc(parts[1] || '') + (C.checked && f !== undefined && norm(txt) !== norm(it[1]) ? ' <span class="note">→ ' + esc(it[1]) + '</span>' : '') + (C.checked && f === undefined ? ' <span class="note">→ ' + esc(it[1]) + '</span>' : '') + '</div>';
+    });
+    h += '</div>';
+    if (C.checked) h += '<div class="fb ' + (okc === C.items.length ? 'ok' : 'bad') + '"><b>' + okc + ' / ' + C.items.length + ' helyes.</b></div>';
+    var used = {}; for (var k in C.fill) used[C.fill[k]] = 1;
+    h += '<div class="bank"><div class="chips">' + C.bank.map(function (b, i) { return '<button class="chip' + (used[i] ? ' used' : '') + (C.sel === i ? ' on' : '') + '" data-a="cw" data-v="' + i + '">' + esc(b.w) + '</button>'; }).join('') + '</div></div>';
+    h += '<div class="row"><button class="btn pri" data-a="ccheck">Ellenőrzés</button><button class="btn" data-a="cnew">Új feladat</button></div>';
+  }
+  return h;
+}
+
+/* ---------- kifejtős ---------- */
+function wc(s) { var m = String(s).trim().match(/\S+/g); return m ? m.length : 0; }
+function vEssay() {
+  var E = UI.essay;
+  if (!E.open) {
+    var h = '<div class="stack"><h1>Kifejtős feladatok</h1><p class="lead">Írd meg a választ saját szavaiddal, majd vesd össze a kulcspontokkal. Amit kiírsz, a böngésző megőrzi.</p></div><div class="tlist">';
+    ESSAYS.forEach(function (e, i) {
+      var p = S.pts[e.id] || {}, c = Object.keys(p).filter(function (k) { return p[k]; }).length;
+      h += '<button class="trow" data-a="eopen" data-v="' + e.id + '"><span class="num">' + (i + 1) + '</span><span><b>' + esc(e.t) + '</b><br><span class="note">' + TOP[e.topic].t + (S.essay[e.id] ? ' · ' + wc(S.essay[e.id]) + ' szó' : '') + '</span></span><span class="pg"><span class="bar"><i style="width:' + pct(c, e.pts.length) + '%"></i></span></span></button>';
+    });
+    return h + '</div>';
+  }
+  var es = ESSAYS.filter(function (x) { return x.id === E.open; })[0], p2 = S.pts[es.id] || {}, c2 = Object.keys(p2).filter(function (k) { return p2[k]; }).length;
+  var h2 = '<div class="row"><button class="btn sm" data-a="eclose">‹ Vissza a feladatokhoz</button></div><div class="stack"><span class="lbl">Kifejtős feladat</span><h1>' + esc(es.t) + '</h1></div>';
+  h2 += '<div class="box stack"><span class="lbl">Javasolt szerkezet</span><p>Bevezetés (egy mondat a témáról) → kifejtés (évszámok, nevek, okok és következmények) → összegzés (mi volt a jelentősége).</p></div>';
+  h2 += '<div class="stack"><textarea id="essay" placeholder="Írd ide a válaszodat…" aria-label="Válasz">' + esc(S.essay[es.id] || '') + '</textarea><span class="note" id="wc">' + wc(S.essay[es.id] || '') + ' szó</span></div>';
+  if (!E.show[es.id]) h2 += '<div class="row"><button class="btn pri" data-a="epts">Kulcspontok mutatása</button><button class="btn" data-a="etopic" data-v="' + es.topic + '">Fejezet megnyitása</button></div>';
+  else {
+    h2 += '<div class="box"><h3>Kulcspontok: ' + c2 + ' / ' + es.pts.length + ' (' + pct(c2, es.pts.length) + '%)</h3><div class="bar" style="margin:8px 0"><i style="width:' + pct(c2, es.pts.length) + '%"></i></div><p class="note">Pipáld ki, amit a válaszodban megírtál.</p>';
+    es.pts.forEach(function (pt, i) {
+      var isx = pt.indexOf('+ ') === 0, txt = isx ? pt.slice(2) : pt;
+      h2 += '<div class="pt"><input type="checkbox" id="pt' + i + '" data-a="pt" data-v="' + i + '"' + (p2[i] ? ' checked' : '') + '><label for="pt' + i + '"' + (isx ? ' class="note"' : '') + '>' + esc(txt) + (isx ? ' <span class="tag x">kieg.</span>' : '') + '</label></div>';
+    });
+    h2 += '</div><div class="row"><button class="btn" data-a="etopic" data-v="' + es.topic + '">Fejezet megnyitása</button></div>';
+  }
+  return h2;
+}
+
+/* ---------- dolgozat ---------- */
+function grade(p) { return p >= 90 ? [5, 'jeles'] : p >= 75 ? [4, 'jó'] : p >= 60 ? [3, 'közepes'] : p >= 40 ? [2, 'elégséges'] : [1, 'elégtelen']; }
+function fmt(s) { s = Math.max(0, s); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+function vTest() {
+  var T = UI.test;
+  if (T.ph === 'intro') {
+    var h = '<div class="stack"><h1>Próbadolgozat</h1><p class="lead">20 kérdés az összes fejezetből (fejezetenként 2), 20 perc. Visszalapozhatsz, a helyes válaszokat csak a beadás után látod.</p></div>';
+    h += '<div class="box stack"><span class="lbl">Értékelés (tájékoztató)</span><div class="kv"><b>5 jeles</b><span>90% felett</span><b>4 jó</b><span>75–89%</span><b>3 közepes</b><span>60–74%</span><b>2 elégséges</b><span>40–59%</span><b>1 elégtelen</b><span>40% alatt</span></div></div>';
+    if (S.tests.length) h += '<div class="box"><h3>Korábbi próbálkozások</h3><div class="tbl">' + S.tests.slice(-5).reverse().map(function (t) { return '<div><span>' + esc(t.d) + '</span><span>' + t.p + '%</span><span>' + t.g + '-es</span></div>'; }).join('') + '</div></div>';
+    return h + '<div class="row"><button class="btn pri" data-a="tstart">Dolgozat indítása</button></div>';
+  }
+  if (T.ph === 'done') {
+    var gr = grade(T.p);
+    return '<div class="stack"><h1>Dolgozat eredménye</h1></div><div class="box row"><span class="grade">' + gr[0] + '</span><div class="stack"><b style="font-size:1.2rem">' + gr[1] + '</b><span>' + T.ok + ' / ' + T.qs.length + ' helyes (' + T.p + '%)</span><span class="note">Tájékoztató érdemjegy</span></div></div>' + resultsHTML(T.res) + '<div class="row"><button class="btn pri" data-a="tstart">Új dolgozat</button>' + (Object.keys(S.wrong).length ? '<button class="btn" data-a="qwrong">Hibák gyakorlása</button>' : '') + '</div>';
+  }
+  var q = T.qs[T.i], a = T.ans[T.i], rem = Math.round((T.end - Date.now()) / 1000);
+  var h3 = '<div class="row"><span class="qh">Kérdés <b>' + (T.i + 1) + ' / ' + T.qs.length + '</b></span><span class="sp"></span><span class="timer" id="tm" aria-label="Hátralévő idő">' + fmt(rem) + '</span></div>';
+  h3 += '<div class="dots">' + T.qs.map(function (_, i) { return '<button class="dot' + (T.ans[i] !== undefined && T.ans[i] !== '' ? ' ans' : '') + (i === T.i ? ' cur' : '') + '" data-a="tgo" data-v="' + i + '" aria-label="Ugrás a ' + (i + 1) + '. kérdésre">' + (i + 1) + '</button>'; }).join('') + '</div>';
+  h3 += '<p class="q">' + esc(q.q) + '</p>';
+  if (q.k === 'y') h3 += '<div class="yin"><input id="tyin" type="number" inputmode="numeric" placeholder="évszám" aria-label="Évszám" value="' + (a === undefined ? '' : esc(a)) + '"></div>';
+  else h3 += '<div class="opts">' + q.o.map(function (o, i) { return '<button class="opt' + (a === i ? ' sel' : '') + '" data-a="tans" data-v="' + i + '"><span class="k">' + 'ABCD'[i] + '</span><span>' + esc(o) + '</span></button>'; }).join('') + '</div>';
+  h3 += '<div class="row"><button class="btn" data-a="tgo" data-v="' + (T.i - 1) + '"' + (T.i === 0 ? ' disabled' : '') + '>‹ Előző</button><button class="btn" data-a="tgo" data-v="' + (T.i + 1) + '"' + (T.i === T.qs.length - 1 ? ' disabled' : '') + '>Következő ›</button><span class="sp"></span>';
+  var un = T.qs.filter(function (_, i) { return T.ans[i] === undefined || T.ans[i] === ''; }).length;
+  if (!T.confirm) h3 += '<button class="btn pri" data-a="tsubmit">Beadás</button></div>';
+  else h3 += '</div><div class="fb bad"><b>' + (un ? un + ' kérdés megválaszolatlan.' : 'Minden kérdésre válaszoltál.') + '</b><span>Biztosan beadod?</span><div class="row" style="margin-top:6px"><button class="btn pri" data-a="tfinal">Igen, beadom</button><button class="btn" data-a="tback">Folytatom</button></div></div>';
+  return h3;
+}
+function tStart() {
+  var qs = [];
+  TOPICS.forEach(function (t) { qs = qs.concat(shuffle(QB.filter(function (q) { return q.t === t.id; })).slice(0, 2)); });
+  qs = shuffle(qs).map(prep);
+  UI.test = { ph: 'run', qs: qs, ans: {}, i: 0, end: Date.now() + 20 * 60 * 1000, confirm: false };
+  render();
+}
+function tFinal() {
+  var T = UI.test, res = [], ok = 0;
+  T.qs.forEach(function (q, i) {
+    var a = T.ans[i], good = false, given = '';
+    if (q.k === 'y') { var n = parseInt(a, 10); good = !isNaN(n) && n === q.a; given = a === undefined ? '' : String(a); }
+    else { good = a === q.ai; given = a === undefined ? '' : a; }
+    if (good) ok++;
+    if (a !== undefined && a !== '') record(q, good); else { S.wrong[q.id] = 1; }
+    res.push({ q: q, ok: good, given: given });
+  });
+  var p = pct(ok, T.qs.length), g = grade(p)[0], d = new Date();
+  S.tests.push({ d: d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '.', p: p, g: g }); S.tests = S.tests.slice(-10); save();
+  UI.test = { ph: 'done', qs: T.qs, res: res, ok: ok, p: p };
+  render();
+}
+function tick() {
+  var T = UI.test; if (T.ph !== 'run') return;
+  var r = Math.round((T.end - Date.now()) / 1000), el = $('#tm');
+  if (el) el.textContent = fmt(r);
+  if (r <= 0) tFinal();
+}
+
+/* ---------- haladás ---------- */
+function vProg() {
+  var kn = GLOS.filter(function (g) { return S.known[g.id]; }).length, ts = tot(), rd = TOPICS.filter(function (t) { return S.read[t.id]; }).length;
+  var h = '<div class="stack"><h1>Haladás</h1><p class="lead">Az eredményeid ezen az eszközön, ebben a böngészőben tárolódnak.</p></div>';
+  h += '<div class="tiles"><div class="tile"><b>' + rd + ' / ' + TOPICS.length + '</b><span>elolvasott fejezet</span></div><div class="tile"><b>' + kn + ' / ' + GLOS.length + '</b><span>ismert kártya</span></div><div class="tile"><b>' + (ts.a ? pct(ts.c, ts.a) + '%' : '–') + '</b><span>kvízpontosság (' + ts.a + ' válasz)</span></div></div>';
+  h += '<div class="box"><h3>Fejezetenként</h3><div class="tbl"><div class="hd"><span>Fejezet</span><span>Kártyák</span><span>Kvíz</span></div>' + TOPICS.map(function (t) {
+    var tg = GLOS.filter(function (g) { return g.t === t.id; }), k = tg.filter(function (g) { return S.known[g.id]; }).length, s = S.stats[t.id];
+    return '<div><span>' + (S.read[t.id] ? '✓ ' : '') + t.n + '. ' + esc(t.t) + '</span><span class="bar"><i style="width:' + pct(k, tg.length) + '%"></i></span><span>' + (s ? pct(s.c, s.a) + '%' : '–') + '</span></div>';
+  }).join('') + '</div></div>';
+  var wr = Object.keys(S.wrong).map(function (id) { return QMAP[id]; }).filter(Boolean);
+  h += '<div class="box stack"><h3>Hibafüzet (' + wr.length + ')</h3>';
+  if (!wr.length) h += '<p class="note">Még nincs hibásan megválaszolt kérdésed.</p>';
+  else {
+    h += wr.slice(0, 15).map(function (q) { return '<div class="miss"><b>' + esc(q.q) + '</b><span class="note">' + esc(q.exp || '') + '</span></div>'; }).join('');
+    if (wr.length > 15) h += '<p class="note">… és még ' + (wr.length - 15) + ' kérdés.</p>';
+    h += '<div class="row"><button class="btn pri" data-a="qwrong">Hibák gyakorlása</button></div>';
+  }
+  h += '</div>';
+  if (S.tests.length) h += '<div class="box"><h3>Dolgozatok</h3><div class="tbl">' + S.tests.slice().reverse().map(function (t) { return '<div><span>' + esc(t.d) + '</span><span>' + t.p + '%</span><span>' + t.g + '-es</span></div>'; }).join('') + '</div></div>';
+  h += '<div class="box stack"><h3>Nullázás</h3>' + (UI.reset ? '<p>Minden mentett eredmény és kifejtős szöveg törlődik. Biztos?</p><div class="row"><button class="btn pri" data-a="rsure">Igen, törlöm</button><button class="btn" data-a="rno">Mégsem</button></div>' : '<div class="row"><button class="btn" data-a="rask">Eredmények törlése</button></div>') + '</div>';
+  return h;
+}
+
+/* ---------- útvonalkezelés és események ---------- */
+var VIEWS = { kezdolap: vHome, tananyag: vTopics, idovonal: vTL, kartyak: vCards, kviz: vQuiz, jatekok: vGames, kifejtos: vEssay, dolgozat: vTest, haladas: vProg };
+function curRoute() { var h = location.hash.replace('#', ''); return VIEWS[h] ? h : 'kezdolap'; }
+function render() {
+  var r = curRoute();
+  tabsEl.innerHTML = ROUTES.map(function (x) { return '<a class="tab" href="#' + x[0] + '"' + (x[0] === r ? ' aria-current="page"' : '') + '>' + x[1] + '</a>'; }).join('');
+  app.innerHTML = VIEWS[r]();
+  var cur = $('.tab[aria-current]'); if (cur && cur.scrollIntoView) { try { cur.scrollIntoView({ block: 'nearest', inline: 'center' }); } catch (e) {} }
+  if (r === 'dolgozat' && UI.test.ph === 'run') { if (!timer) timer = setInterval(tick, 1000); }
+  else if (timer) { clearInterval(timer); timer = null; }
+  if (r === 'tananyag' && UI.q.length >= 2) showSearch();
+}
+function go(r) { if (location.hash === '#' + r) render(); else location.hash = '#' + r; }
+function toTop() { window.scrollTo(0, 0); }
+function showSearch() {
+  var s = $('#sres'), b = $('#tbody'); if (!s) return;
+  if (UI.q.length < 2) { s.hidden = true; b.hidden = false; return; }
+  s.innerHTML = searchHTML(UI.q); s.hidden = false; b.hidden = true;
+}
+window.addEventListener('hashchange', function () { if (timer) { clearInterval(timer); timer = null; } render(); toTop(); });
+
+function startQuiz(wrongOnly) {
+  var Q = UI.quiz, p = pool(Q.type, Q.sel, wrongOnly || Q.wrongOnly);
+  if (!p.length) return;
+  var qs = shuffle(p.slice()).slice(0, Q.n).map(prep);
+  UI.quiz = Object.assign(Q, { ph: 'run', qs: qs, i: 0, done: false, res: [], given: null });
+}
+
+var ACT = {
+  go: function (v) { go(v); },
+  openTopic: function (v) { UI.topic = v; UI.q = ''; go('tananyag'); toTop(); },
+  topic: function (v, b) { if (!v) return; UI.topic = v; if (b.dataset.clear) UI.q = ''; render(); toTop(); },
+  read: function () { S.read[UI.topic] = !S.read[UI.topic]; save(); render(); },
+  cardsTopic: function (v) { UI.cards.topic = v; UI.cards.deck = null; go('kartyak'); toTop(); },
+  quizTopic: function (v) { UI.quiz = { ph: 'setup', sel: (function () { var o = {}; o[v] = 1; return o; })(), type: 'mix', n: 10, wrongOnly: false }; go('kviz'); toTop(); },
+  tlf: function (v) { UI.tl.f = v; render(); },
+  tlhy: function () { UI.tl.hideY = !UI.tl.hideY; UI.tl.rev = {}; render(); },
+  tlht: function () { UI.tl.hideT = !UI.tl.hideT; UI.tl.rev = {}; render(); },
+  tlrs: function () { UI.tl.rev = {}; render(); },
+  tlrev: function (v) { if (UI.tl.hideY || UI.tl.hideT) { UI.tl.rev[v] = !UI.tl.rev[v]; render(); } },
+  /* kártyák */
+  ct: function (v) { UI.cards.topic = v; UI.cards.deck = null; render(); },
+  cdir: function (v) { UI.cards.dir = v; UI.cards.flip = false; render(); },
+  conly: function () { UI.cards.only = !UI.cards.only; UI.cards.deck = null; render(); },
+  cshuf: function () { UI.cards.shuf = !UI.cards.shuf; UI.cards.deck = null; render(); },
+  call: function () { UI.cards.only = false; UI.cards.topic = 'all'; UI.cards.deck = null; render(); },
+  cflip: function () { var C = UI.cards, el = $('#inner'); C.flip = !C.flip; if (el) el.classList.toggle('is-flipped', C.flip); },
+  cnext: function () { var C = UI.cards, n = cdeck().length; C.i = (C.i + 1) % n; C.flip = false; render(); },
+  cprev: function () { var C = UI.cards, n = cdeck().length; C.i = (C.i - 1 + n) % n; C.flip = false; render(); },
+  crate: function (v) { var C = UI.cards, id = cdeck()[C.i]; S.known[id] = v === '1'; save(); ACT.cnext(); },
+  /* kvíz */
+  qt: function (v) { var Q = UI.quiz; if (v === 'all') Q.sel = {}; else if (Q.sel[v]) delete Q.sel[v]; else Q.sel[v] = 1; render(); },
+  qtype: function (v) { UI.quiz.type = v; render(); },
+  qn: function (v) { UI.quiz.n = +v; render(); },
+  qwo: function () { UI.quiz.wrongOnly = !UI.quiz.wrongOnly; render(); },
+  qstart: function () { startQuiz(); render(); toTop(); },
+  qwrong: function () { UI.quiz = { ph: 'setup', sel: {}, type: 'mix', n: 999, wrongOnly: true }; startQuiz(true); go('kviz'); toTop(); },
+  qagain: function () { UI.quiz.ph = 'setup'; render(); toTop(); },
+  qquit: function () { UI.quiz.ph = 'setup'; render(); toTop(); },
+  ans: function (v) { if (!UI.quiz.done) qAnswer(+v); },
+  yans: function () { var el = $('#yin'); if (el && !UI.quiz.done) qAnswer(el.value); },
+  qnext: function () { var Q = UI.quiz; Q.i++; Q.done = false; if (Q.i >= Q.qs.length) Q.ph = 'done'; render(); toTop(); },
+  /* játékok */
+  gtab: function (v) { UI.g.tab = v; render(); },
+  oset: function (v) { newOrd(v); render(); },
+  omv: function (v, b) { var O = UI.g.ord, p = +v, d = +b.dataset.d, t = O.order[p]; O.order[p] = O.order[p + d]; O.order[p + d] = t; O.checked = false; render(); },
+  ocheck: function () { UI.g.ord.checked = true; render(); },
+  mset: function (v) { newMat(v); render(); },
+  ml: function (v) { var M = UI.g.mat; if (M.done[+v]) return; M.sel = +v; M.flash = null; render(); },
+  mr: function (v) {
+    var M = UI.g.mat; v = +v; if (M.done[v] || M.sel === null) return;
+    if (M.sel === v) { M.done[v] = true; M.sel = null; M.flash = null; render(); }
+    else { M.miss++; M.flash = { l: M.sel, r: v }; M.sel = null; render(); setTimeout(function () { if (UI.g.mat === M) { M.flash = null; if (curRoute() === 'jatekok') render(); } }, 800); }
+  },
+  cw: function (v) { var C = UI.g.clz, used = false; for (var k in C.fill) if (C.fill[k] === +v) used = true; if (used || C.checked) return; C.sel = +v; render(); },
+  cb: function (v) { var C = UI.g.clz; if (C.checked) return; v = +v; if (C.sel !== null) { C.fill[v] = C.sel; C.sel = null; } else if (C.fill[v] !== undefined) delete C.fill[v]; render(); },
+  ccheck: function () { UI.g.clz.checked = true; UI.g.clz.sel = null; render(); },
+  cnew: function () { newClz(); render(); },
+  /* kifejtős */
+  eopen: function (v) { UI.essay.open = v; render(); toTop(); },
+  eclose: function () { UI.essay.open = null; render(); toTop(); },
+  epts: function () { UI.essay.show[UI.essay.open] = true; render(); },
+  etopic: function (v) { ACT.openTopic(v); },
+  pt: function (v, b) { var id = UI.essay.open, p = S.pts[id] || (S.pts[id] = {}); p[v] = b.checked; save(); var y = window.scrollY; render(); window.scrollTo(0, y); },
+  /* dolgozat */
+  tstart: function () { tStart(); toTop(); },
+  tans: function (v) { UI.test.ans[UI.test.i] = +v; UI.test.confirm = false; render(); },
+  tgo: function (v) { var T = UI.test; v = +v; if (v < 0 || v >= T.qs.length) return; T.i = v; T.confirm = false; render(); toTop(); },
+  tsubmit: function () { UI.test.confirm = true; render(); },
+  tback: function () { UI.test.confirm = false; render(); },
+  tfinal: function () { tFinal(); toTop(); },
+  /* haladás */
+  rask: function () { UI.reset = true; render(); },
+  rno: function () { UI.reset = false; render(); },
+  rsure: function () { S = { read: {}, known: {}, stats: {}, wrong: {}, essay: {}, pts: {}, tests: [] }; save(); UI.reset = false; UI.cards.deck = null; render(); }
+};
+
+app.addEventListener('click', function (e) {
+  var b = e.target.closest('[data-a]'); if (!b || b.disabled) return;
+  if (b.dataset.a === 'pt') return; /* a jelölőnégyzetet a change esemény kezeli */
+  var f = ACT[b.dataset.a]; if (f) f(b.dataset.v, b);
+});
+app.addEventListener('change', function (e) {
+  var b = e.target.closest('[data-a="pt"]'); if (b) ACT.pt(b.dataset.v, b);
+});
+app.addEventListener('input', function (e) {
+  var t = e.target;
+  if (t.id === 'q') { UI.q = t.value.trim(); showSearch(); }
+  else if (t.id === 'essay') { S.essay[UI.essay.open] = t.value; save(); var w = $('#wc'); if (w) w.textContent = wc(t.value) + ' szó'; }
+  else if (t.id === 'tyin') { UI.test.ans[UI.test.i] = t.value; }
+});
+app.addEventListener('keydown', function (e) {
+  if (e.key === 'Enter' && e.target.id === 'yin') { e.preventDefault(); ACT.yans(); }
+});
+document.addEventListener('keydown', function (e) {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  var tn = e.target && e.target.tagName;
+  if (tn === 'INPUT' || tn === 'TEXTAREA' || tn === 'SELECT') return;
+  if (curRoute() === 'kartyak' && cdeck().length) {
+    if (e.key === 'ArrowRight') ACT.cnext();
+    else if (e.key === 'ArrowLeft') ACT.cprev();
+    else if ((e.key === ' ' || e.key === 'Enter') && (e.target === document.body || e.target.id === 'card')) { e.preventDefault(); ACT.cflip(); }
+  }
+});
+app.addEventListener('click', function (e) { if (e.target.closest('#card')) ACT.cflip(); });
+
+(function(){ document.title = M.title || document.title; var a=document.getElementById('brandname'),b=document.getElementById('brandsub'); if(a)a.textContent=M.title||'Gyakorló'; if(b)b.textContent=M.sub||''; })();
+render();
+
+</script>
+
+</body></html>
