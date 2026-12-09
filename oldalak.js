@@ -2,7 +2,7 @@
    tantargy: a csoport címe · cim: a kártya címe · leiras: egy mondat · url: a mappa (zárójel nélkül, / a végén) */
 var OLDALAK = [
   { tantargy: 'Történelem', cim: 'Dualizmus gyakorló', leiras: 'A dualizmus kora: tananyag, kártyák, kvíz, játékok.', url: 'dualizmus/' },
-  { tantargy: 'Magyar irodalom', cim: 'Az ember tragédiája', leiras: 'Madách Imre, 1–6. szín: tananyag, kártyák, kvíz, játékok, kifejtős.', url: 'madach/' },
+  { tantargy: 'Magyar irodalom', cim: 'Az ember tragédiája', leiras: 'Madách Imre, 1–9. szín: tananyag, kártyák, kvíz, játékok, kifejtős.', url: 'madach/' },
   { tantargy: 'Nemet', cim: 'a claude megadta magat', leiras: 'Madách Imre, 1–6. szín: tananyag, kártyák, kvíz, játékok, kifejtős.', url: 'nemet/' }
 
 ];
