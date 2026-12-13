@@ -21,6 +21,7 @@ p{margin:0}
 [hidden]{display:none!important}
 .view{margin-bottom:12px}
 .code.full{line-height:1.7}
+.foot{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px}
 .head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .sec{margin-top:24px;scroll-margin-top:12px}
 button{font:inherit;color:inherit;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:6px 14px}
@@ -78,6 +79,7 @@ h1{font-size:22px;margin:4px 0 10px}
     <div class="code full" id="setup"></div>
     <div class="chips" id="jump"></div>
     <div id="all"></div>
+    <p class="foot sec">Az eredeti programból kimaradt a namespace / class / Main keret, a Console.ReadKey() és a tételekhez írt megjegyzések, hogy csak a lényeg látsszon. A Gyakorlás nézetben a tömböket kiíró ciklusok sem szerepelnek.</p>
   </div>
   <div id="practice">
   <div class="seg" role="group" aria-label="Nehézség">
@@ -116,7 +118,7 @@ for (int i = 0; [[i < n;;n > i;;i <= n-1]]; [[i++;;++i;;i+=1;;i=i+1]])
 {
     [[sum += A[i];;sum = sum + A[i];;sum = A[i] + sum]];
 }
-Console.WriteLine($"A számok összege {sum}");` },
+Console.WriteLine($"A számok összege {sum}\\n");` },
 { id:'megszamlalas', name:'Megszámlálás', desc:'Számold meg, hány 3-mal osztható szám van a tömbben.',
   wrong:['1','false','A[i] / 3 == 0','oszthdb = A[i]','oszthdb += A[i]'],
   code:`bool vane = [[false]];
@@ -246,8 +248,8 @@ for (int i = 0; i < n; i++)
     Console.Write(A[i] + " ");
 }
 Console.WriteLine();`;
-function printLoop(arr, len) {
-  return 'for (int i = 0; i < ' + len + '; i++)\n{\n    Console.Write(' + arr + '[i] + " ");\n}\nConsole.WriteLine();';
+function printLoop(arr, len, extra) {
+  return 'for (int i = 0; i < ' + len + '; i++)\n{\n    Console.Write(' + arr + '[i] + " ");\n}\nConsole.WriteLine(' + (extra || '') + ');';
 }
 var BEFORE = {
   metszet: `// masik tomb letrehozasa
@@ -262,10 +264,13 @@ for (int i = 0; i < cdb; i++)
 }
 Console.WriteLine();`
 };
+var FOOT = {
+  szetvalogatas: '* Változtatás az eredeti kódhoz képest: a két kiíró ciklus Paros.Length és Paratlan.Length helyett parosi-ig és paratlani-ig megy. Ok: a Length a tömb teljes mérete, így a fel nem töltött helyeken álló nullák is kiíródnának.'
+};
 var AFTER = {
   kivalogatas: 'Console.WriteLine();',
-  szetvalogatas: printLoop('Paros', 'parosi') + '\n' + printLoop('Paratlan', 'paratlani'),
-  buborek: printLoop('A', 'n'),
+  szetvalogatas: printLoop('Paros', 'parosi') + '\n' + printLoop('Paratlan', 'paratlani', '"\\n"'),
+  buborek: printLoop('A', 'n', '"\\n"'),
   metszet: 'Console.Write("A és C metszete: ");\n' + printLoop('M', 'mdb'),
   unio: 'Console.Write("A és C uniója: ");\n' + printLoop('U', 'udb')
 };
@@ -417,6 +422,7 @@ var AFTER = {
       var box = el('div', 'code full');
       codeLines(box, [BEFORE[t.id], solved(t.code), AFTER[t.id]].filter(Boolean).join('\n'));
       sec.appendChild(box);
+      if (FOOT[t.id]) sec.appendChild(el('p', 'foot', FOOT[t.id]));
       $('all').appendChild(sec);
       var c = el('button', '', t.name);
       c.type = 'button';
