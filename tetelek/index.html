@@ -18,6 +18,11 @@ p{margin:0}
 .muted{color:var(--muted)}
 .important{margin-top:10px;padding:10px 12px;background:var(--soft);border:2px solid var(--accent);border-radius:10px;font-weight:700}
 .important[hidden]{display:none}
+[hidden]{display:none!important}
+.view{margin-bottom:12px}
+.code.full{line-height:1.7}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.sec{margin-top:24px;scroll-margin-top:12px}
 button{font:inherit;color:inherit;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:6px 14px}
 button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
@@ -61,6 +66,20 @@ h1{font-size:22px;margin:4px 0 10px}
 <main>
   <a href="../">← Gyakorlóoldalak</a>
   <h1>Programozási tételek C#-ban</h1>
+  <div class="seg view" role="group" aria-label="Nézet">
+    <button type="button" id="vPractice">Gyakorlás</button>
+    <button type="button" id="vFull">Teljes tételek</button>
+  </div>
+  <div id="full" hidden>
+    <div class="head">
+      <h2>Az A tömb előállítása</h2>
+      <button type="button" id="toggle" aria-controls="setup">Elrejtés</button>
+    </div>
+    <div class="code full" id="setup"></div>
+    <div class="chips" id="jump"></div>
+    <div id="all"></div>
+  </div>
+  <div id="practice">
   <div class="seg" role="group" aria-label="Nehézség">
     <button type="button" id="easy">Könnyű: koppintás</button>
     <button type="button" id="hard">Nehéz: gépelés</button>
@@ -82,6 +101,7 @@ h1{font-size:22px;margin:4px 0 10px}
   <div class="nav">
     <button type="button" id="prev">‹ Előző tétel</button>
     <button type="button" id="next">Következő tétel ›</button>
+  </div>
   </div>
 </main>
 <script>
@@ -214,6 +234,42 @@ for (int i = 0; i < cdb; i++)
 }` }
 ];
 
+/* TELJES NÉZET. SETUP: a tömb előállítása. BEFORE / AFTER: a tétel előtti és utáni sorok (csak a teljes nézetben). */
+var SETUP = `// letrehozzuk n-et es n elemu A tombot
+int n = 5;
+int[] A = new int[n];
+Random r = new Random();
+Console.Write("A tömb: ");
+for (int i = 0; i < n; i++)
+{
+    A[i] = r.Next(1, 21);
+    Console.Write(A[i] + " ");
+}
+Console.WriteLine();`;
+function printLoop(arr, len) {
+  return 'for (int i = 0; i < ' + len + '; i++)\n{\n    Console.Write(' + arr + '[i] + " ");\n}\nConsole.WriteLine();';
+}
+var BEFORE = {
+  metszet: `// masik tomb letrehozasa
+int adb = n;
+int cdb = 6;
+int[] C = new int[cdb];
+Console.Write("C tömb: ");
+for (int i = 0; i < cdb; i++)
+{
+    C[i] = r.Next(1, 21);
+    Console.Write(C[i] + " ");
+}
+Console.WriteLine();`
+};
+var AFTER = {
+  kivalogatas: 'Console.WriteLine();',
+  szetvalogatas: printLoop('Paros', 'parosi') + '\n' + printLoop('Paratlan', 'paratlani'),
+  buborek: printLoop('A', 'n'),
+  metszet: 'Console.Write("A és C metszete: ");\n' + printLoop('M', 'mdb'),
+  unio: 'Console.Write("A és C uniója: ");\n' + printLoop('U', 'udb')
+};
+
 (function () {
   'use strict';
   var KEY = 'prog-tetelek-v1';
@@ -341,6 +397,46 @@ for (int i = 0; i < cdb; i++)
     }
   }
 
+  function codeLines(box, text) {
+    text.split('\n').forEach(function (line) {
+      var indent = line.match(/^ */)[0].length;
+      var row = el('div', 'ln' + (line.trim().indexOf('//') === 0 ? ' c' : ''), line.slice(indent) || ' ');
+      row.style.setProperty('--i', indent / 4);
+      box.appendChild(row);
+    });
+  }
+  function solved(code) {
+    return code.replace(/\[ \[\[(.*?)\]\] \]/g, function (m, spec) { return '[' + spec.split(';;')[0] + ']'; }).replace(/\[\[(.*?)\]\](?!\])/g, function (m, spec) { return spec.split(';;')[0]; });
+  }
+  function buildFull() {
+    codeLines($('setup'), SETUP);
+    T.forEach(function (t, i) {
+      var sec = el('section', 'sec');
+      sec.appendChild(el('h2', '', (i + 1) + '. ' + t.name));
+      sec.appendChild(el('p', 'muted', t.desc));
+      var box = el('div', 'code full');
+      codeLines(box, [BEFORE[t.id], solved(t.code), AFTER[t.id]].filter(Boolean).join('\n'));
+      sec.appendChild(box);
+      $('all').appendChild(sec);
+      var c = el('button', '', t.name);
+      c.type = 'button';
+      c.onclick = function () { sec.scrollIntoView(); };
+      $('jump').appendChild(c);
+    });
+  }
+  function showSetup() {
+    $('setup').hidden = !!S.hideSetup;
+    $('toggle').textContent = S.hideSetup ? 'Megjelenítés' : 'Elrejtés';
+    $('toggle').setAttribute('aria-expanded', !S.hideSetup);
+  }
+  function showView() {
+    var full = S.view === 'full';
+    $('full').hidden = !full;
+    $('practice').hidden = full;
+    $('vFull').setAttribute('aria-pressed', full);
+    $('vPractice').setAttribute('aria-pressed', !full);
+  }
+
   function step(d) { S.cur = (S.cur + d + T.length) % T.length; save(); render(); window.scrollTo(0, 0); }
 
   $('easy').onclick = function () { S.mode = 'easy'; save(); render(); };
@@ -353,8 +449,14 @@ for (int i = 0; i < cdb; i++)
     select(-1);
     $('fb').textContent = 'Ez a megoldás. Nézd át, aztán nyomj az „Újra” gombra!';
   };
+  $('vPractice').onclick = function () { S.view = 'practice'; save(); showView(); render(); };
+  $('vFull').onclick = function () { S.view = 'full'; save(); showView(); };
+  $('toggle').onclick = function () { S.hideSetup = !S.hideSetup; save(); showSetup(); };
   $('prev').onclick = function () { step(-1); };
   $('next').onclick = function () { step(1); };
+  buildFull();
+  showSetup();
+  showView();
   render();
 })();
 </script>
