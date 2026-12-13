@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Programozási tételek</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{--bg:#EDF0F6;--surface:#fff;--ink:#141C33;--muted:#566080;--line:#D3D9E7;--accent:#3552D4;--soft:#E3E8F5;--ok:#0B6B45;--okbg:#D5F0E3;--bad:#A3231F;--badbg:#FBE0DF}
+@media (prefers-color-scheme:dark){:root{--bg:#0F1426;--surface:#182040;--ink:#EEF1FA;--muted:#9AA5C8;--line:#2A3563;--accent:#8FA5FF;--soft:#222C58;--ok:#7FE0B4;--okbg:#123A30;--bad:#FFABA6;--badbg:#48202B}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif}
+main{max-width:800px;margin:0 auto;padding:24px 16px 32px}
+a{color:var(--accent)}
+h1{font:700 clamp(26px,6vw,36px)/1.1 "Bricolage Grotesque",system-ui,sans-serif;margin:8px 0 16px}
+h2{font:700 22px/1.2 "Bricolage Grotesque",system-ui,sans-serif;margin:0 0 4px}
+p{margin:0}
+.muted{color:var(--muted)}
+button{font:inherit;color:inherit;cursor:pointer;background:var(--surface);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:6px 14px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.seg button{border:0;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+.chips button{border-radius:99px;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.code{margin:14px 0;padding:14px 10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;font:14px/2.3 "JetBrains Mono",ui-monospace,Consolas,monospace}
+.ln{white-space:pre-wrap;overflow-wrap:anywhere;padding-left:calc(var(--i) * 2ch + 2ch);text-indent:-2ch}
+.ln.c{color:var(--muted)}
+.blank{text-indent:0;display:inline-block;vertical-align:baseline;font:700 14px/1.4 "JetBrains Mono",ui-monospace,Consolas,monospace;min-height:30px;min-width:5ch;max-width:100%;padding:3px 6px;margin:0 1px;border:2px dashed var(--accent);border-radius:8px;background:var(--soft);color:var(--ink)}
+input.blank{font-size:16px;border-style:solid}
+.blank.sel{border-style:solid;box-shadow:0 0 0 3px var(--accent)}
+.blank.ok{border:2px solid var(--ok);background:var(--okbg);color:var(--ok)}
+.blank.bad{border:2px solid var(--bad);background:var(--badbg);color:var(--bad)}
+.dock{position:sticky;bottom:0;margin:0 -16px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;max-height:32vh;overflow:auto}
+.bank button{font:14px "JetBrains Mono",ui-monospace,Consolas,monospace;padding:6px 10px}
+.row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
+.primary{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.fb{font-weight:700;margin-bottom:6px}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.blank{scroll-margin-bottom:45vh}
+.fb:empty{display:none}
+@media (max-width:600px){
+main{padding-top:12px}
+h1{font-size:22px;margin:4px 0 10px}
+.seg button{font-size:14px;min-height:40px}
+.chips{flex-wrap:nowrap;overflow-x:auto;margin:10px -16px 12px;padding:2px 16px 4px}
+.chips button{flex:none;min-height:40px}
+.code{font-size:13px;margin:10px 0;padding:8px 8px}
+.blank{font-size:13px}
+.bank{gap:6px;margin-bottom:8px;max-height:24vh}
+.bank button{min-height:38px;font-size:13px;padding:4px 8px}
+.row button{min-height:42px;padding:4px 8px}
+}
+</style>
+</head>
+<body>
+<main>
+  <a href="../">← Gyakorlóoldalak</a>
+  <h1>Programozási tételek C#-ban</h1>
+  <div class="seg" role="group" aria-label="Nehézség">
+    <button type="button" id="easy">Könnyű: koppintás</button>
+    <button type="button" id="hard">Nehéz: gépelés</button>
+  </div>
+  <div class="chips" id="list"></div>
+  <h2 id="title"></h2>
+  <p class="muted" id="desc"></p>
+  <div class="code" id="code"></div>
+  <div class="dock">
+    <div class="fb" id="fb" aria-live="polite"></div>
+    <div class="bank" id="bank"></div>
+    <div class="row">
+      <button type="button" class="primary" id="check">Ellenőrzés</button>
+      <button type="button" id="reset">Újra</button>
+      <button type="button" id="show">Megoldás</button>
+    </div>
+  </div>
+  <div class="nav">
+    <button type="button" id="prev">‹ Előző tétel</button>
+    <button type="button" id="next">Következő tétel ›</button>
+  </div>
+</main>
+<script>
+/* TARTALOM. A hiányzó rész: [[helyes]] vagy [[helyes;;más elfogadott alak]].
+   A szóközök gépelésnél nem számítanak. wrong: hibás válaszlehetőségek a könnyű szinthez.
+   Új tétel = új elem a tömbben. A behúzás 4 szóköz / szint. */
+var T = [
+{ id:'osszegzes', name:'Összegzés', desc:'Add össze az A tömb n darab elemét.',
+  wrong:['1','i <= n','sum = A[i]','sum += i','i--'],
+  code:`int sum = [[0]];
+for (int i = 0; [[i < n;;n > i;;i <= n-1]]; [[i++;;++i;;i+=1;;i=i+1]])
+{
+    [[sum += A[i];;sum = sum + A[i];;sum = A[i] + sum]];
+}
+Console.WriteLine($"A számok összege {sum}");` },
+{ id:'megszamlalas', name:'Megszámlálás', desc:'Számold meg, hány 3-mal osztható szám van a tömbben.',
+  wrong:['1','false','A[i] / 3 == 0','oszthdb = A[i]','oszthdb += A[i]'],
+  code:`bool vane = [[false]];
+int oszthdb = [[0]];
+for (int i = 0; i < n; i++)
+{
+    if ([[A[i] % 3 == 0;;0 == A[i] % 3]]) { [[oszthdb++;;++oszthdb;;oszthdb+=1;;oszthdb=oszthdb+1]]; vane = [[true]]; }
+}
+if (vane) Console.WriteLine($"A 3-mal osztható számok száma {oszthdb}");
+else Console.WriteLine("Nincs 3-mal osztható szám.");` },
+{ id:'kivalogatas', name:'Kiválogatás', desc:'Gyűjtsd a B tömbbe azokat az elemeket, amelyek 3-mal és 7-tel is oszthatók.',
+  wrong:['||','A[x]','B[i]','i++','x--'],
+  code:`int[] B = new int[n];
+int x = [[0]];
+for (int i = 0; i < n; i++)
+{
+    if (A[i] % 3 == 0 [[&&]] A[i] % 7 == 0)
+    {
+        [[B[x]]] = [[A[i]]];
+        [[x++;;++x;;x+=1;;x=x+1]];
+        Console.Write(A[i] + " ");
+    }
+}` },
+{ id:'szetvalogatas', name:'Szétválogatás', desc:'Válogasd szét az elemeket: a párosak a Paros, a páratlanok a Paratlan tömbbe kerüljenek.',
+  wrong:['A[i] % 2 == 1','Paros[i]','Paratlan[i]','if','i++'],
+  code:`int[] Paros = new int[n];
+int parosi = 0;
+int[] Paratlan = new int[n];
+int paratlani = 0;
+for (int i = 0; i < n; i++)
+{
+    if ([[A[i] % 2 == 0;;0 == A[i] % 2]])
+    {
+        [[Paros[parosi]]] = A[i];
+        [[parosi++;;++parosi;;parosi+=1;;parosi=parosi+1]];
+    }
+    [[else]]
+    {
+        [[Paratlan[paratlani]]] = A[i];
+        [[paratlani++;;++paratlani;;paratlani+=1;;paratlani=paratlani+1]];
+    }
+}` },
+{ id:'eldontes', name:'Eldöntés', desc:'Van-e 50-es a tömbben? Ha igen, hányas indexű helyen?',
+  wrong:['||','y <= n','y > n','A[y] == 50','y--'],
+  code:`int y = [[0]];
+bool vane2 = false;
+while ([[y < n;;n > y]] [[&&]] [[!(A[y] == 50);;A[y] != 50]])
+{
+    [[y++;;++y;;y+=1;;y=y+1]];
+}
+vane2 = [[y < n;;n > y]];
+if (vane2) Console.WriteLine($"Az 50 a {y}. helyen van");
+else Console.WriteLine("Nincs a tömbben 50-es");` },
+{ id:'szelsoertek', name:'Szélsőérték', desc:'Keresd meg a tömb legkisebb értékét.',
+  wrong:['0','A[i] > min','A[min]','i','min < A[i]'],
+  code:`int min = [[A[0]]];
+for (int i = 0; i < n; i++)
+{
+    if ([[A[i] < min;;min > A[i]]]) [[min]] = [[A[i]]];
+}
+Console.WriteLine($"A tömb legkisebb értéke {min}");` },
+{ id:'buborek', name:'Javított buborék', desc:'Rendezd a tömböt növekvő sorrendbe.',
+  wrong:['n-1','k++','b < n','A[b] < A[b + 1]','A[b - 1]'],
+  code:`int seged;
+for (int k = [[n-2]]; [[k >= 0;;0 <= k;;k > -1]]; [[k--;;--k;;k-=1;;k=k-1]])
+{
+    for (int b = 0; [[b <= k;;k >= b;;b < k+1]]; b++)
+    {
+        if ([[A[b] > A[b + 1];;A[b + 1] < A[b]]])
+        {
+            seged = [[A[b]]];
+            A[b] = [[A[b + 1]]];
+            A[b + 1] = [[seged]];
+        }
+    }
+}` },
+{ id:'metszet', name:'Metszet', desc:'Gyűjtsd az M tömbbe azokat a C-beli elemeket, amelyek A-ban is benne vannak. Az A tömb adb, a C tömb cdb elemű.',
+  wrong:['Math.Max(adb, cdb)','z < cdb','A[i] == C[z]','z >= adb','M[i]','A[z]'],
+  code:`int[] M = new int[ [[Math.Min(adb, cdb);;Math.Min(cdb, adb)]] ];
+int mdb = 0;
+int z;
+for (int i = 0; i < cdb; i++)
+{
+    z = [[0]];
+    while ([[z < adb;;adb > z]] && !([[A[z] == C[i];;C[i] == A[z]]]))
+    {
+        z++;
+    }
+    if ([[z < adb;;adb > z]])
+    {
+        [[M[mdb]]] = [[C[i]]];
+        [[mdb++;;++mdb;;mdb+=1;;mdb=mdb+1]];
+    }
+}` },
+{ id:'unio', name:'Unió', desc:'Gyűjtsd az U tömbbe A és C összes elemét úgy, hogy a közösek ne szerepeljenek kétszer.',
+  wrong:['cdb','0','z < adb','U[i]','A[i]','Math.Min(adb, cdb)'],
+  code:`int[] U = new int[ [[adb + cdb;;cdb + adb]] ];
+for (int i = 0; i < adb; i++)
+{
+    U[i] = [[A[i]]];
+}
+int udb = [[adb]];
+for (int i = 0; i < cdb; i++)
+{
+    z = 0;
+    while (z < adb && !([[A[z] == C[i];;C[i] == A[z]]]))
+    {
+        z++;
+    }
+    if ([[!(z < adb);;z >= adb;;z == adb]])
+    {
+        [[U[udb]]] = [[C[i]]];
+        [[udb++;;++udb;;udb+=1;;udb=udb+1]];
+    }
+}` }
+];
+
+(function () {
+  'use strict';
+  var KEY = 'prog-tetelek-v1';
+  var S = { mode: 'easy', cur: 0, done: {} };
+  try { var o = JSON.parse(localStorage.getItem(KEY) || '{}'); for (var k in o) S[k] = o[k]; } catch (e) {}
+  if (!(S.cur >= 0 && S.cur < T.length)) S.cur = 0;
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function norm(s) { return String(s).replace(/\s+/g, ''); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+
+  var blanks = [], sel = 0, shown = false;
+
+  function value(b) { return S.mode === 'easy' ? b.v : b.el.value; }
+  function setValue(b, v) {
+    b.v = v;
+    if (S.mode === 'easy') b.el.textContent = v || ' '; else b.el.value = v;
+    b.el.classList.remove('ok', 'bad');
+    $('fb').textContent = '';
+  }
+  function select(i) {
+    sel = i;
+    blanks.forEach(function (b, j) { b.el.classList.toggle('sel', S.mode === 'easy' && i === j); });
+  }
+
+  function makeBlank(spec) {
+    var i = blanks.length, ans = spec.split(';;');
+    var e = el(S.mode === 'easy' ? 'button' : 'input', 'blank');
+    var b = { el: e, ans: ans, v: '' };
+    e.setAttribute('aria-label', (i + 1) + '. hiányzó rész');
+    if (S.mode === 'easy') {
+      e.type = 'button';
+      e.textContent = ' ';
+      e.onclick = function () { if (b.v) setValue(b, ''); select(i); };
+    } else {
+      e.type = 'text';
+      e.autocomplete = 'off'; e.spellcheck = false;
+      e.setAttribute('autocapitalize', 'off'); e.setAttribute('autocorrect', 'off');
+      e.style.width = 'calc(' + Math.max(6, ans[0].length + 1) + 'ch + 20px)';
+      e.oninput = function () { setValue(b, e.value); };
+      e.onkeydown = function (ev) { if (ev.key === 'Enter') { if (blanks[i + 1]) blanks[i + 1].el.focus(); else check(); } };
+    }
+    blanks.push(b);
+    return e;
+  }
+
+  function render() {
+    var t = T[S.cur];
+    blanks = []; shown = false;
+    $('easy').setAttribute('aria-pressed', S.mode === 'easy');
+    $('hard').setAttribute('aria-pressed', S.mode === 'hard');
+    $('list').textContent = '';
+    T.forEach(function (x, i) {
+      var d = S.done[x.id];
+      var c = el('button', '', (d ? (d === 'hard' ? '★ ' : '✓ ') : '') + x.name);
+      c.type = 'button';
+      c.setAttribute('aria-pressed', i === S.cur);
+      c.onclick = function () { S.cur = i; save(); render(); };
+      $('list').appendChild(c);
+    });
+    var act = $('list').children[S.cur];
+    $('list').scrollLeft = act.offsetLeft - $('list').offsetLeft - 16;
+    $('title').textContent = (S.cur + 1) + '. ' + t.name;
+    $('desc').textContent = t.desc;
+    $('fb').textContent = '';
+
+    var code = $('code'), answers = [];
+    code.textContent = '';
+    t.code.split('\n').forEach(function (line) {
+      var indent = line.match(/^ */)[0].length;
+      var row = el('div', 'ln');
+      row.style.setProperty('--i', indent / 4);
+      var rest = line.slice(indent), re = /\[\[(.*?)\]\](?!\])/g, last = 0, m;
+      while ((m = re.exec(rest))) {
+        row.appendChild(document.createTextNode(rest.slice(last, m.index)));
+        row.appendChild(makeBlank(m[1]));
+        answers.push(m[1].split(';;')[0]);
+        last = re.lastIndex;
+      }
+      row.appendChild(document.createTextNode(rest.slice(last)));
+      code.appendChild(row);
+    });
+
+    var bank = $('bank');
+    bank.textContent = '';
+    bank.hidden = S.mode !== 'easy';
+    if (S.mode === 'easy') {
+      var words = answers.concat(t.wrong).filter(function (w, i, a) { return a.indexOf(w) === i; });
+      for (var i = words.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), tmp = words[i]; words[i] = words[j]; words[j] = tmp; }
+      words.forEach(function (w) {
+        var c = el('button', '', w);
+        c.type = 'button';
+        c.onclick = function () {
+          setValue(blanks[sel], w);
+          for (var n = 1; n <= blanks.length; n++) {
+            var x = (sel + n) % blanks.length;
+            if (!blanks[x].v) { select(x); blanks[x].el.scrollIntoView({ block: 'nearest' }); return; }
+          }
+          select(-1 + blanks.length);
+        };
+        bank.appendChild(c);
+      });
+    }
+    select(0);
+  }
+
+  function check() {
+    var good = 0, empty = 0;
+    blanks.forEach(function (b) {
+      var v = norm(value(b));
+      var ok = v !== '' && b.ans.some(function (a) { return norm(a) === v; });
+      b.el.classList.remove('ok', 'bad', 'sel');
+      if (v === '') empty++; else b.el.classList.add(ok ? 'ok' : 'bad');
+      if (ok) good++;
+    });
+    var all = good === blanks.length;
+    $('fb').textContent = all ? 'Hibátlan! Mind a ' + good + ' jó.' : good + ' / ' + blanks.length + ' jó' + (empty ? ', ' + empty + ' még üres.' : '. A pirosakat javítsd.');
+    var id = T[S.cur].id;
+    if (all && !shown && S.done[id] !== 'hard') {
+      S.done[id] = S.mode; save();
+      var chip = $('list').children[S.cur];
+      chip.textContent = (S.mode === 'hard' ? '★ ' : '✓ ') + T[S.cur].name;
+    }
+  }
+
+  function step(d) { S.cur = (S.cur + d + T.length) % T.length; save(); render(); window.scrollTo(0, 0); }
+
+  $('easy').onclick = function () { S.mode = 'easy'; save(); render(); };
+  $('hard').onclick = function () { S.mode = 'hard'; save(); render(); };
+  $('check').onclick = check;
+  $('reset').onclick = render;
+  $('show').onclick = function () {
+    shown = true;
+    blanks.forEach(function (b) { setValue(b, b.ans[0]); });
+    select(-1);
+    $('fb').textContent = 'Ez a megoldás. Nézd át, aztán nyomj az „Újra” gombra!';
+  };
+  $('prev').onclick = function () { step(-1); };
+  $('next').onclick = function () { step(1); };
+  render();
+})();
+</script>
+</body>
+</html>
