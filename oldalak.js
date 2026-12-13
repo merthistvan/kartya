@@ -5,5 +5,5 @@ var OLDALAK = [
   { tantargy: 'Magyar irodalom', cim: 'Az ember tragédiája', leiras: 'Madách Imre, 1–6. szín: tananyag, kártyák, kvíz, játékok, kifejtős.', url: 'madach/' },
   { tantargy: 'Magyar irodalom', cim: 'Az ember tragédiája 7–9.', leiras: 'Madách Imre, 7–9. szín: tananyag, kártyák, kvíz, játékok, kifejtős.', url: 'madach2/' },
   { tantargy: 'Német', cim: 'Perfekt igekártyák', leiras: 'Erős és vegyes ragozású igék a Perfektben, tanulókártyákon.', url: 'nemet/' },
-  { tantargy: 'Programozás', cim: 'Programozási tételek', leiras: 'Kilenc tétel C#-ban: egészítsd ki a hiányzó kódrészeket.', url: 'tetelek/' }
+  { tantargy: 'Programozás', cim: 'Programozási tételek', leiras: 'Kilenc tétel C#-ban: egészítsd ki a hiányzó kódrészeket. Koszi andras a teteleket', url: 'tetelek/' }
 ];
