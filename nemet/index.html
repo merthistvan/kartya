@@ -90,7 +90,7 @@ header p { margin: 0; color: var(--muted); }
 .controls { display: flex; flex-direction: column; gap: 16px; }
 .ctl { display: flex; flex-direction: column; gap: 8px; }
 .ctl-label { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 4px; gap: 4px; }
+.seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 4px; gap: 4px; }
 .seg-btn { min-height: 44px; border: 0; border-radius: 9px; background: transparent; font-weight: 700; }
 .seg-btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -192,6 +192,19 @@ header p { margin: 0; color: var(--muted); }
 .gold { background: var(--face-hu-bg); color: var(--face-hu-fg); border-radius: 16px; padding: 22px 18px; text-align: center; }
 .gold p { font-family: var(--display); font-weight: 700; font-size: 1.25rem; line-height: 1.3; text-wrap: balance; }
 
+/* Quiz */
+.quiz h2 { font-family: var(--display); font-weight: 700; font-size: 1.25rem; line-height: 1.3; margin: 0 0 14px; overflow-wrap: anywhere; }
+.quiz p { margin: 0 0 12px; }
+.q-meta { display: flex; justify-content: space-between; gap: 12px; font-size: .9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.opts { display: flex; flex-direction: column; gap: 10px; }
+.opt { min-height: 50px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); text-align: left; }
+.opt:disabled { cursor: default; color: var(--ink); }
+.opt.good { background: var(--haben-bg); color: var(--haben-fg); border-color: currentColor; font-weight: 700; }
+.opt.bad { background: var(--sein-bg); color: var(--sein-fg); border-color: currentColor; }
+.q-btn { min-height: 52px; width: 100%; margin-top: 12px; border: 1px solid var(--ink); border-radius: 12px; background: var(--ink); color: var(--bg); font-weight: 700; }
+.q-btn.alt { background: var(--surface); color: var(--ink); border-color: var(--line); }
+.score { font-family: var(--display); font-weight: 700; font-size: 2.4rem; }
+
 @media (prefers-reduced-motion: reduce) {
   .inner, .bar i { transition: none; }
 }
@@ -205,7 +218,8 @@ header p { margin: 0; color: var(--muted); }
 
   <nav class="seg" aria-label="Menü">
     <button type="button" class="seg-btn" data-view="cards" aria-pressed="true">Kártyák</button>
-    <button type="button" class="seg-btn" data-view="rules" aria-pressed="false">Perfekt szabályok</button>
+    <button type="button" class="seg-btn" data-view="rules" aria-pressed="false">Szabályok</button>
+    <button type="button" class="seg-btn" data-view="quiz" aria-pressed="false">Teszt</button>
   </nav>
 
   <div class="view" id="view-cards">
@@ -358,6 +372,10 @@ header p { margin: 0; color: var(--muted); }
       <h2>Aranyszabály</h2>
       <p>Ragozott segédige a 2. helyen, Partizip Perfekt a mondat végén!</p>
     </section>
+  </div>
+
+  <div class="view quiz" id="view-quiz" hidden>
+    <section class="box" id="quiz" aria-live="polite"></section>
   </div>
 </div>
 
@@ -570,19 +588,162 @@ header p { margin: 0; color: var(--muted); }
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); }
   });
 
-  // Menü: a #szabalyok horgonnyal a szabályok közvetlenül is linkelhetők.
+  // ── Teszt ──
+  // Hibás Partizip-alakok igénként (a helyes alak a V listából jön).
+  var WRONG = {
+    'ab|fahren': ['geabfahren', 'abfahren', 'abgefahrt'], 'an|kommen': ['geankommen', 'angekommt', 'ankommen'],
+    'an|fangen': ['angefangt', 'geanfangen', 'angefingen'], 'an|rufen': ['geanrufen', 'angeruft', 'anrufen'],
+    'auf|stehen': ['geaufstanden', 'aufgestehen', 'aufgesteht'], 'aus|gehen': ['geausgangen', 'ausgegeht', 'ausgehen'],
+    'beginnen': ['gebeginnen', 'begonnt', 'begannen'], 'bekommen': ['gebekommen', 'bekommt', 'bekam'],
+    'beschreiben': ['gebeschrieben', 'beschreibt', 'beschrieb'], 'besprechen': ['gebesprochen', 'besprecht', 'besprachen'],
+    'bleiben': ['gebleiben', 'gebleibt', 'blieben'], 'bringen': ['gebrungen', 'gebringt', 'gebrachen'],
+    'denken': ['gedenkt', 'gedachen', 'gedunken'], 'ein|laden': ['geeinladen', 'eingeladet', 'einladen'],
+    'ein|schlafen': ['geeinschlafen', 'eingeschlaft', 'eingeschliefen'], 'essen': ['geessen', 'geesst', 'gegesst'],
+    'fahren': ['gefahrt', 'gefuhren', 'fuhren'], 'fern|sehen': ['geferngesehen', 'ferngeseht', 'fernsehen'],
+    'finden': ['gefindet', 'gefinden', 'gefanden'], 'fliegen': ['gefliegt', 'gefliegen', 'geflugen'],
+    'gefallen': ['gegefallen', 'gefallt', 'gefielen'], 'gehen': ['gegeht', 'gegehen', 'gingen'],
+    'genießen': ['gegenießt', 'genießt', 'genießen'], 'heißen': ['geheißt', 'gehießen', 'hießen'],
+    'kaputt|gehen': ['gekaputtgangen', 'kaputtgegeht', 'kaputtgehen'], 'kennen': ['gekennt', 'gekennen', 'kannten'],
+    'kommen': ['gekommt', 'gekamen', 'kamen'], 'laufen': ['gelauft', 'geliefen', 'liefen']
+  };
+  // Hasonló jelentésű igék: egymás válaszlehetőségei között nem szerepelhetnek.
+  var SIMILAR = [['an|fangen', 'beginnen'], ['gehen', 'aus|gehen', 'laufen'], ['kommen', 'an|kommen'], ['fahren', 'ab|fahren']];
+
+  // [kérdés, helyes válasz, hibás válaszok]
+  var RULE_Q = [
+    ['Hol áll a ragozott segédige a kijelentő mondatban?', 'a 2. helyen', ['a mondat végén', 'az 1. helyen', 'a 3. helyen']],
+    ['Hol áll a Partizip Perfekt?', 'a mondat végén', ['a 2. helyen', 'az alany előtt', 'közvetlenül a segédige előtt']],
+    ['Hogyan képezzük a szabályos (gyenge) igék Partizip Perfekt alakját?', 'ge- + igető + -(e)t', ['ge- + igető + -en', 'be- + igető + -(e)t', 'igető + -te']],
+    ['Mire végződik az erős igék Partizip Perfekt alakja?', '-en', ['-(e)t', '-te', '-end']],
+    ['Melyik igénél NINCS „ge-” előtag?', 'besuchen', ['machen', 'einkaufen', 'lesen']],
+    ['Mi a „studieren” Partizip Perfekt alakja?', 'studiert', ['gestudiert', 'studieren', 'gestudieren']],
+    ['Mi az „einkaufen” Partizip Perfekt alakja?', 'eingekauft', ['geeinkauft', 'einkauft', 'eingekaufen']],
+    ['Mi az „arbeiten” Partizip Perfekt alakja?', 'gearbeitet', ['gearbeiten', 'arbeitet', 'gearbeitt']],
+    ['Mi a „verstehen” Partizip Perfekt alakja?', 'verstanden', ['geverstanden', 'vergestanden', 'versteht']],
+    ['Melyik ige Perfektjét képezzük „sein” segédigével?', 'aufstehen', ['kaufen', 'schlafen', 'wohnen']],
+    ['Melyik ige Perfektjét képezzük „haben” segédigével?', 'sich freuen', ['gehen', 'bleiben', 'passieren']],
+    ['Wir ___ am Wochenende nach Wien gefahren.', 'sind', ['haben', 'seid', 'ist']],
+    ['___ du deine Hausaufgaben schon gemacht?', 'Hast', ['Bist', 'Habt', 'Hat']]
+  ];
+
+  function shuffled(a) {
+    var d = a.slice();
+    for (var k = d.length - 1; k > 0; k--) {
+      var j = Math.floor(Math.random() * (k + 1));
+      var t = d[k]; d[k] = d[j]; d[j] = t;
+    }
+    return d;
+  }
+  function plain(s) { return s.replace('|', ''); }
+  function meaning(v) { return v[3].map(function (m) { return Array.isArray(m) ? m[0] : m; }).join(', '); }
+
+  function verbQuestion(v, type) {
+    if (type === 0) return ['Mi a Partizip Perfekt alakja? — ' + plain(v[0]), v[2], WRONG[v[0]]];
+    if (type === 1) {
+      var names = { i: 'sein', h: 'haben', ih: 'mindkettő lehet, a jelentéstől függ' };
+      var others = Object.keys(names).filter(function (k) { return k !== v[1]; }).map(function (k) { return names[k]; });
+      return ['Melyik segédigével képezzük a Perfektet? — ' + plain(v[0]), names[v[1]], others];
+    }
+    var group = SIMILAR.filter(function (g) { return g.indexOf(v[0]) !== -1; })[0] || [];
+    var pool = V.filter(function (o) { return o !== v && group.indexOf(o[0]) === -1; });
+    return ['Mit jelent? — ' + plain(v[0]), meaning(v), shuffled(pool).slice(0, 3).map(meaning)];
+  }
+
+  var TESTS = { verbs: 'Igék (10 kérdés)', rules: 'Szabályok (' + RULE_Q.length + ' kérdés)' };
+  var quiz = null, box = $('quiz');
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function button(cls, text, fn) {
+    var b = el('button', cls, text);
+    b.type = 'button';
+    b.addEventListener('click', fn);
+    return b;
+  }
+
+  function quizMenu() {
+    box.textContent = '';
+    box.appendChild(el('h2', '', 'Teszteld a tudásod!'));
+    box.appendChild(el('p', '', 'Feleletválasztós kérdések, minden válasz után azonnal látod a megoldást.'));
+    Object.keys(TESTS).forEach(function (k) {
+      box.appendChild(button('q-btn', TESTS[k], function () { startQuiz(k); }));
+    });
+  }
+
+  function startQuiz(kind, list) {
+    var qs = list || (kind === 'rules' ? shuffled(RULE_Q)
+      : shuffled(V).slice(0, 10).map(function (v, n) { return verbQuestion(v, n % 3); }));
+    quiz = { kind: kind, qs: qs, n: 0, good: 0, missed: [] };
+    askQuestion();
+  }
+
+  function askQuestion() {
+    var q = quiz.qs[quiz.n], answered = false;
+    box.textContent = '';
+    var meta = el('p', 'q-meta');
+    meta.appendChild(el('span', '', (quiz.n + 1) + ' / ' + quiz.qs.length + '. kérdés'));
+    meta.appendChild(el('span', '', 'Helyes: ' + quiz.good));
+    box.appendChild(meta);
+    box.appendChild(el('h2', '', q[0]));
+    var opts = el('div', 'opts'), right;
+    shuffled([q[1]].concat(q[2])).forEach(function (text) {
+      var b = button('opt', text, function () {
+        if (answered) return;
+        answered = true;
+        var ok = text === q[1];
+        if (ok) quiz.good++; else { quiz.missed.push(q); b.className = 'opt bad'; b.textContent = '✗ ' + text; }
+        right.className = 'opt good';
+        right.textContent = '✓ ' + q[1];
+        opts.querySelectorAll('button').forEach(function (o) { o.disabled = true; });
+        var last = quiz.n === quiz.qs.length - 1;
+        var next = button('q-btn', last ? 'Eredmény' : 'Következő ›', function () {
+          quiz.n++;
+          if (last) showResult(); else askQuestion();
+        });
+        box.appendChild(next);
+        next.focus();
+      });
+      if (text === q[1]) right = b;
+      opts.appendChild(b);
+    });
+    box.appendChild(opts);
+  }
+
+  function showResult() {
+    box.textContent = '';
+    box.appendChild(el('h2', '', 'Eredmény'));
+    box.appendChild(el('p', 'score', quiz.good + ' / ' + quiz.qs.length));
+    var kind = quiz.kind, missed = quiz.missed;
+    if (missed.length) {
+      box.appendChild(button('q-btn', 'A hibásak újra (' + missed.length + ')', function () { startQuiz(kind, shuffled(missed)); }));
+    } else {
+      box.appendChild(el('p', '', 'Hibátlan, sehr gut!'));
+    }
+    box.appendChild(button('q-btn alt', 'Új teszt', quizMenu));
+  }
+  quizMenu();
+
+  // Menü: a #szabalyok és #teszt horgonnyal a fülek közvetlenül is linkelhetők.
+  var HASH = { cards: '', rules: '#szabalyok', quiz: '#teszt' };
   function showView(name) {
     $('view-cards').hidden = name !== 'cards';
     $('view-rules').hidden = name !== 'rules';
+    $('view-quiz').hidden = name !== 'quiz';
     document.querySelectorAll('[data-view]').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-view') === name ? 'true' : 'false');
     });
   }
-  function viewFromHash() { showView(location.hash === '#szabalyok' ? 'rules' : 'cards'); }
+  function viewFromHash() {
+    showView(location.hash === HASH.rules ? 'rules' : location.hash === HASH.quiz ? 'quiz' : 'cards');
+  }
   document.querySelectorAll('[data-view]').forEach(function (b) {
     b.addEventListener('click', function () {
       var name = b.getAttribute('data-view');
-      try { history.replaceState(null, '', name === 'rules' ? '#szabalyok' : location.pathname + location.search); } catch (e) {}
+      try { history.replaceState(null, '', HASH[name] || location.pathname + location.search); } catch (e) {}
       showView(name);
     });
   });
